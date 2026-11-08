@@ -1,0 +1,1561 @@
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Users\pedro\AppData\Roaming\npm\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.10.0
+2 info using node@v24.11.1
+3 silly config load:file:C:\Users\pedro\AppData\Roaming\npm\node_modules\npm\npmrc
+4 silly config load:file:C:\Users\pedro\OneDrive\Documentos\GitHub\HartBook\frontEnd\hart-book\.npmrc
+5 silly config load:file:C:\Users\pedro\.npmrc
+6 silly config load:file:C:\Users\pedro\AppData\Roaming\npm\etc\npmrc
+7 verbose title npm install @radix-ui/react-slot @radix-ui/react-dialog @radix-ui/react-label @radix-ui/react-select @radix-ui/react-tabs @radix-ui/react-tooltip class-variance-authority clsx tailwind-merge lucide-react
+8 verbose argv "install" "@radix-ui/react-slot" "@radix-ui/react-dialog" "@radix-ui/react-label" "@radix-ui/react-select" "@radix-ui/react-tabs" "@radix-ui/react-tooltip" "class-variance-authority" "clsx" "tailwind-merge" "lucide-react" "--cache" "C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\.npm-cache" "--prefer-offline" "false"
+9 verbose logfile logs-max:10 dir:C:\Users\pedro\OneDrive\Documentos\GitHub\HartBook\frontEnd\hart-book\.npm-cache\_logs\2026-11-08T15_44_21_164Z-
+10 verbose logfile C:\Users\pedro\OneDrive\Documentos\GitHub\HartBook\frontEnd\hart-book\.npm-cache\_logs\2026-11-08T15_44_21_164Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:4496293888 maxSize:1124073472 maxEntrySize:562036736
+13 silly idealTree buildDeps
+14 silly fetch manifest @radix-ui/react-slot@*
+15 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-slot cache-miss
+16 http fetch GET 200 https://registry.npmjs.org/npm 289ms
+17 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-slot 125ms (cache miss)
+18 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-slot set size:undefined disposed:false
+19 silly fetch manifest @types/react@^19
+20 silly packumentCache full:https://registry.npmjs.org/@types%2freact cache-miss
+21 http fetch GET 200 https://registry.npmjs.org/@types%2freact 94ms (cache miss)
+22 silly packumentCache full:https://registry.npmjs.org/@types%2freact set size:undefined disposed:false
+23 silly fetch manifest react@19.3.0
+24 silly packumentCache full:https://registry.npmjs.org/react cache-miss
+25 http fetch GET 200 https://registry.npmjs.org/react 198ms (cache miss)
+26 silly packumentCache full:https://registry.npmjs.org/react set size:undefined disposed:false
+27 silly fetch manifest @radix-ui/react-dialog@*
+28 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-dialog cache-miss
+29 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-dialog 61ms (cache miss)
+30 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-dialog set size:undefined disposed:false
+31 silly fetch manifest @types/react-dom@^19
+32 silly packumentCache full:https://registry.npmjs.org/@types%2freact-dom cache-miss
+33 http fetch GET 200 https://registry.npmjs.org/@types%2freact-dom 63ms (cache miss)
+34 silly packumentCache full:https://registry.npmjs.org/@types%2freact-dom set size:undefined disposed:false
+35 silly fetch manifest react-dom@19.3.0
+36 silly packumentCache full:https://registry.npmjs.org/react-dom cache-miss
+37 http fetch GET 200 https://registry.npmjs.org/react-dom 161ms (cache miss)
+38 silly packumentCache full:https://registry.npmjs.org/react-dom set size:undefined disposed:false
+39 silly fetch manifest @radix-ui/react-label@*
+40 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-label cache-miss
+41 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-label 56ms (cache miss)
+42 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-label set size:undefined disposed:false
+43 silly fetch manifest @radix-ui/react-select@*
+44 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-select cache-miss
+45 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-select 63ms (cache miss)
+46 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-select set size:undefined disposed:false
+47 silly fetch manifest @radix-ui/react-tabs@*
+48 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-tabs cache-miss
+49 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-tabs 69ms (cache miss)
+50 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-tabs set size:undefined disposed:false
+51 silly fetch manifest @radix-ui/react-tooltip@*
+52 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-tooltip cache-miss
+53 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-tooltip 85ms (cache miss)
+54 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-tooltip set size:undefined disposed:false
+55 silly fetch manifest class-variance-authority@*
+56 silly packumentCache full:https://registry.npmjs.org/class-variance-authority cache-miss
+57 http fetch GET 200 https://registry.npmjs.org/class-variance-authority 27ms (cache miss)
+58 silly packumentCache full:https://registry.npmjs.org/class-variance-authority set size:undefined disposed:false
+59 silly fetch manifest clsx@*
+60 silly packumentCache full:https://registry.npmjs.org/clsx cache-miss
+61 http fetch GET 200 https://registry.npmjs.org/clsx 27ms (cache miss)
+62 silly packumentCache full:https://registry.npmjs.org/clsx set size:undefined disposed:false
+63 silly fetch manifest tailwind-merge@*
+64 silly packumentCache full:https://registry.npmjs.org/tailwind-merge cache-miss
+65 http fetch GET 200 https://registry.npmjs.org/tailwind-merge 105ms (cache miss)
+66 silly packumentCache full:https://registry.npmjs.org/tailwind-merge set size:undefined disposed:false
+67 silly fetch manifest lucide-react@*
+68 silly packumentCache full:https://registry.npmjs.org/lucide-react cache-miss
+69 http fetch GET 200 https://registry.npmjs.org/lucide-react 77ms (cache miss)
+70 silly packumentCache full:https://registry.npmjs.org/lucide-react set size:undefined disposed:false
+71 silly placeDep ROOT @radix-ui/react-dialog@1.3.1 OK for: hart-book@0.1.0 want: *
+72 silly placeDep ROOT @radix-ui/react-label@2.1.17 OK for: hart-book@0.1.0 want: *
+73 silly placeDep ROOT @radix-ui/react-select@2.4.1 OK for: hart-book@0.1.0 want: *
+74 silly placeDep ROOT @radix-ui/react-slot@1.5.0 OK for: hart-book@0.1.0 want: *
+75 silly placeDep ROOT @radix-ui/react-tabs@1.2.1 OK for: hart-book@0.1.0 want: *
+76 silly placeDep ROOT @radix-ui/react-tooltip@1.4.1 OK for: hart-book@0.1.0 want: *
+77 silly placeDep ROOT class-variance-authority@0.7.1 OK for: hart-book@0.1.0 want: *
+78 silly placeDep ROOT clsx@2.1.1 OK for: hart-book@0.1.0 want: *
+79 silly placeDep ROOT lucide-react@1.70.0 OK for: hart-book@0.1.0 want: *
+80 silly placeDep ROOT tailwind-merge@3.7.0 OK for: hart-book@0.1.0 want: *
+81 silly fetch manifest aria-hidden@^1.2.4
+82 silly packumentCache full:https://registry.npmjs.org/aria-hidden cache-miss
+83 silly fetch manifest @radix-ui/react-id@1.1.4
+84 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-id cache-miss
+85 silly fetch manifest @radix-ui/primitive@1.2.0
+86 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2fprimitive cache-miss
+87 silly fetch manifest react-remove-scroll@^2.7.2
+88 silly packumentCache full:https://registry.npmjs.org/react-remove-scroll cache-miss
+89 silly fetch manifest @radix-ui/react-slot@1.5.0
+90 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-slot cache-miss
+91 silly fetch manifest @radix-ui/react-portal@1.2.0
+92 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-portal cache-miss
+93 silly fetch manifest @radix-ui/react-context@1.3.0
+94 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-context cache-miss
+95 silly fetch manifest @radix-ui/react-presence@1.1.11
+96 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-presence cache-miss
+97 silly fetch manifest @radix-ui/react-primitive@2.2.0
+98 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-primitive cache-miss
+99 silly fetch manifest @radix-ui/react-focus-scope@1.3.1
+100 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-focus-scope cache-miss
+101 silly fetch manifest @radix-ui/react-compose-refs@1.1.5
+102 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-compose-refs cache-miss
+103 http cache https://registry.npmjs.org/@radix-ui%2freact-slot 48ms (cache hit)
+104 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-slot set size:522711 disposed:false
+105 silly fetch manifest @radix-ui/react-focus-guards@1.2.0
+106 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-focus-guards cache-miss
+107 http fetch GET 200 https://registry.npmjs.org/aria-hidden 66ms (cache miss)
+108 silly packumentCache full:https://registry.npmjs.org/aria-hidden set size:undefined disposed:false
+109 silly fetch manifest @radix-ui/react-dismissable-layer@1.2.1
+110 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-dismissable-layer cache-miss
+111 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-id 70ms (cache miss)
+112 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-id set size:undefined disposed:false
+113 silly fetch manifest @radix-ui/react-use-layout-effect@1.1.4
+114 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-use-layout-effect cache-miss
+115 http fetch GET 200 https://registry.npmjs.org/react-remove-scroll 85ms (cache miss)
+116 silly packumentCache full:https://registry.npmjs.org/react-remove-scroll set size:undefined disposed:false
+117 silly fetch manifest @radix-ui/react-use-controllable-state@1.3.0
+118 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-use-controllable-state cache-miss
+119 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-focus-guards 83ms (cache miss)
+120 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-focus-guards set size:undefined disposed:false
+121 silly fetch manifest @radix-ui/react-primitive@2.2.0
+122 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-primitive cache-miss
+123 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2fprimitive 144ms (cache miss)
+124 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2fprimitive set size:undefined disposed:false
+125 silly fetch manifest @radix-ui/number@1.1.3
+126 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2fnumber cache-miss
+127 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-compose-refs 148ms (cache miss)
+128 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-compose-refs set size:undefined disposed:false
+129 silly fetch manifest @radix-ui/react-popper@1.4.0
+130 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-popper cache-miss
+131 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-use-layout-effect 83ms (cache miss)
+132 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-use-layout-effect set size:undefined disposed:false
+133 silly fetch manifest @radix-ui/react-portal@1.2.0
+134 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-portal cache-miss
+135 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-context 160ms (cache miss)
+136 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-context set size:undefined disposed:false
+137 silly fetch manifest @radix-ui/react-presence@1.1.11
+138 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-presence cache-miss
+139 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-presence 232ms (cache miss)
+140 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-presence set size:undefined disposed:false
+141 silly fetch manifest @radix-ui/react-direction@1.2.0
+142 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-direction cache-miss
+143 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-portal 243ms (cache miss)
+144 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-portal set size:undefined disposed:false
+145 silly fetch manifest @radix-ui/react-primitive@2.2.0
+146 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-primitive cache-miss
+147 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-dismissable-layer 182ms (cache miss)
+148 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-dismissable-layer set size:undefined disposed:false
+149 silly fetch manifest @radix-ui/react-collection@1.2.0
+150 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-collection cache-miss
+151 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2fnumber 112ms (cache miss)
+152 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2fnumber set size:undefined disposed:false
+153 silly fetch manifest @radix-ui/react-focus-scope@1.3.1
+154 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-focus-scope cache-miss
+155 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-focus-scope 259ms (cache miss)
+156 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-focus-scope set size:undefined disposed:false
+157 silly fetch manifest @radix-ui/react-visually-hidden@1.2.13
+158 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-visually-hidden cache-miss
+159 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-primitive 267ms (cache miss)
+160 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-primitive set size:undefined disposed:false
+161 silly fetch manifest @radix-ui/react-use-callback-ref@1.1.5
+162 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-use-callback-ref cache-miss
+163 http cache https://registry.npmjs.org/@radix-ui%2freact-focus-scope 28ms (cache hit)
+164 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-focus-scope set size:842109 disposed:false
+165 silly fetch manifest @radix-ui/react-use-controllable-state@1.3.0
+166 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-use-controllable-state cache-miss
+167 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-presence 129ms (cache miss)
+168 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-presence set size:undefined disposed:false
+169 silly fetch manifest @radix-ui/react-direction@1.2.0
+170 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-direction cache-miss
+171 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-use-controllable-state 217ms (cache miss)
+172 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-use-controllable-state set size:undefined disposed:false
+173 silly fetch manifest @radix-ui/react-roving-focus@1.2.1
+174 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-roving-focus cache-miss
+175 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-primitive 172ms (cache miss)
+176 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-primitive set size:undefined disposed:false
+177 silly fetch manifest @radix-ui/react-popper@1.4.0
+178 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-popper cache-miss
+179 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-portal 156ms (cache miss)
+180 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-portal set size:undefined disposed:false
+181 silly fetch manifest @radix-ui/react-visually-hidden@1.2.13
+182 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-visually-hidden cache-miss
+183 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-popper 174ms (cache miss)
+184 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-popper set size:undefined disposed:false
+185 silly fetch manifest clsx@^2.1.1
+186 silly packumentCache full:https://registry.npmjs.org/clsx cache-miss
+187 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-direction 96ms (cache miss)
+188 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-direction set size:undefined disposed:false
+189 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-use-callback-ref 70ms (cache miss)
+190 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-use-callback-ref set size:undefined disposed:false
+191 http cache https://registry.npmjs.org/clsx 19ms (cache hit)
+192 silly packumentCache full:https://registry.npmjs.org/clsx set size:42531 disposed:false
+193 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-direction 53ms (cache miss)
+194 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-direction set size:undefined disposed:false
+195 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-primitive 103ms (cache miss)
+196 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-primitive set size:undefined disposed:false
+197 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-use-controllable-state 63ms (cache miss)
+198 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-use-controllable-state set size:undefined disposed:false
+199 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-collection 107ms (cache miss)
+200 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-collection set size:undefined disposed:false
+201 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-visually-hidden 100ms (cache miss)
+202 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-visually-hidden set size:undefined disposed:false
+203 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-popper 70ms (cache miss)
+204 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-popper set size:undefined disposed:false
+205 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-roving-focus 79ms (cache miss)
+206 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-roving-focus set size:undefined disposed:false
+207 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-visually-hidden 75ms (cache miss)
+208 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-visually-hidden set size:undefined disposed:false
+209 silly fetch manifest @types/react@*
+210 silly packumentCache full:https://registry.npmjs.org/@types%2freact cache-miss
+211 http cache https://registry.npmjs.org/@types%2freact 11ms (cache hit)
+212 silly packumentCache full:https://registry.npmjs.org/@types%2freact set size:2642195 disposed:false
+213 silly fetch manifest react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+214 silly packumentCache full:https://registry.npmjs.org/react cache-miss
+215 http cache https://registry.npmjs.org/react 20ms (cache hit)
+216 silly packumentCache full:https://registry.npmjs.org/react set size:7117214 disposed:false
+217 silly fetch manifest @types/react-dom@*
+218 silly packumentCache full:https://registry.npmjs.org/@types%2freact-dom cache-miss
+219 http cache https://registry.npmjs.org/@types%2freact-dom 9ms (cache hit)
+220 silly packumentCache full:https://registry.npmjs.org/@types%2freact-dom set size:444906 disposed:false
+221 silly fetch manifest react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+222 silly packumentCache full:https://registry.npmjs.org/react-dom cache-miss
+223 http cache https://registry.npmjs.org/react-dom 25ms (cache hit)
+224 silly packumentCache full:https://registry.npmjs.org/react-dom set size:9614900 disposed:false
+225 silly placeDep ROOT @radix-ui/primitive@1.2.0 OK for: @radix-ui/react-dialog@1.3.1 want: 1.2.0
+226 silly placeDep ROOT @radix-ui/react-compose-refs@1.1.5 OK for: @radix-ui/react-dialog@1.3.1 want: 1.1.5
+227 silly placeDep ROOT @radix-ui/react-context@1.3.0 OK for: @radix-ui/react-dialog@1.3.1 want: 1.3.0
+228 silly placeDep ROOT @radix-ui/react-dismissable-layer@1.2.1 OK for: @radix-ui/react-dialog@1.3.1 want: 1.2.1
+229 silly placeDep ROOT @radix-ui/react-focus-guards@1.2.0 OK for: @radix-ui/react-dialog@1.3.1 want: 1.2.0
+230 silly placeDep ROOT @radix-ui/react-focus-scope@1.3.1 OK for: @radix-ui/react-dialog@1.3.1 want: 1.3.1
+231 silly placeDep ROOT @radix-ui/react-id@1.1.4 OK for: @radix-ui/react-dialog@1.3.1 want: 1.1.4
+232 silly placeDep ROOT @radix-ui/react-portal@1.2.0 OK for: @radix-ui/react-dialog@1.3.1 want: 1.2.0
+233 silly placeDep ROOT @radix-ui/react-presence@1.1.11 OK for: @radix-ui/react-dialog@1.3.1 want: 1.1.11
+234 silly placeDep ROOT @radix-ui/react-primitive@2.2.0 OK for: @radix-ui/react-dialog@1.3.1 want: 2.2.0
+235 silly placeDep ROOT @radix-ui/react-use-controllable-state@1.3.0 OK for: @radix-ui/react-dialog@1.3.1 want: 1.3.0
+236 silly placeDep ROOT @radix-ui/react-use-layout-effect@1.1.4 OK for: @radix-ui/react-dialog@1.3.1 want: 1.1.4
+237 silly placeDep ROOT aria-hidden@1.2.6 OK for: @radix-ui/react-dialog@1.3.1 want: ^1.2.4
+238 silly placeDep ROOT react-remove-scroll@2.7.2 OK for: @radix-ui/react-dialog@1.3.1 want: ^2.7.2
+239 silly fetch manifest @radix-ui/react-use-effect-event@0.0.5
+240 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-use-effect-event cache-miss
+241 silly fetch manifest @radix-ui/react-use-effect-event@0.0.5
+242 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-use-effect-event cache-miss
+243 silly fetch manifest react-remove-scroll-bar@^2.3.7
+244 silly packumentCache full:https://registry.npmjs.org/react-remove-scroll-bar cache-miss
+245 silly fetch manifest react-style-singleton@^2.2.3
+246 silly packumentCache full:https://registry.npmjs.org/react-style-singleton cache-miss
+247 silly fetch manifest use-callback-ref@^1.3.3
+248 silly packumentCache full:https://registry.npmjs.org/use-callback-ref cache-miss
+249 silly fetch manifest use-sidecar@^1.1.3
+250 silly packumentCache full:https://registry.npmjs.org/use-sidecar cache-miss
+251 http fetch GET 200 https://registry.npmjs.org/react-style-singleton 40ms (cache miss)
+252 silly packumentCache full:https://registry.npmjs.org/react-style-singleton set size:undefined disposed:false
+253 http fetch GET 200 https://registry.npmjs.org/use-callback-ref 41ms (cache miss)
+254 silly packumentCache full:https://registry.npmjs.org/use-callback-ref set size:undefined disposed:false
+255 http fetch GET 200 https://registry.npmjs.org/react-remove-scroll-bar 42ms (cache miss)
+256 silly packumentCache full:https://registry.npmjs.org/react-remove-scroll-bar set size:undefined disposed:false
+257 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-use-effect-event 44ms (cache miss)
+258 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-use-effect-event set size:undefined disposed:false
+259 http fetch GET 200 https://registry.npmjs.org/use-sidecar 43ms (cache miss)
+260 silly packumentCache full:https://registry.npmjs.org/use-sidecar set size:undefined disposed:false
+261 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-use-effect-event 51ms (cache miss)
+262 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-use-effect-event set size:undefined disposed:false
+263 silly placeDep ROOT @radix-ui/react-use-callback-ref@1.1.5 OK for: @radix-ui/react-dismissable-layer@1.2.1 want: 1.1.5
+264 silly placeDep ROOT @radix-ui/react-use-effect-event@0.0.5 OK for: @radix-ui/react-dismissable-layer@1.2.1 want: 0.0.5
+265 silly placeDep ROOT @radix-ui/number@1.1.3 OK for: @radix-ui/react-select@2.4.1 want: 1.1.3
+266 silly placeDep ROOT @radix-ui/react-collection@1.2.0 OK for: @radix-ui/react-select@2.4.1 want: 1.2.0
+267 silly placeDep ROOT @radix-ui/react-direction@1.2.0 OK for: @radix-ui/react-select@2.4.1 want: 1.2.0
+268 silly placeDep ROOT @radix-ui/react-popper@1.4.0 OK for: @radix-ui/react-select@2.4.1 want: 1.4.0
+269 silly placeDep ROOT @radix-ui/react-visually-hidden@1.2.13 OK for: @radix-ui/react-select@2.4.1 want: 1.2.13
+270 silly fetch manifest @radix-ui/rect@1.1.3
+271 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2frect cache-miss
+272 silly fetch manifest @radix-ui/react-arrow@1.1.17
+273 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-arrow cache-miss
+274 silly fetch manifest @floating-ui/react-dom@^2.0.0
+275 silly packumentCache full:https://registry.npmjs.org/@floating-ui%2freact-dom cache-miss
+276 silly fetch manifest @radix-ui/react-use-rect@1.1.4
+277 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-use-rect cache-miss
+278 silly fetch manifest @radix-ui/react-use-size@1.1.5
+279 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-use-size cache-miss
+280 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-use-rect 59ms (cache miss)
+281 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-use-rect set size:undefined disposed:false
+282 http fetch GET 200 https://registry.npmjs.org/@floating-ui%2freact-dom 63ms (cache miss)
+283 silly packumentCache full:https://registry.npmjs.org/@floating-ui%2freact-dom set size:undefined disposed:false
+284 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2frect 67ms (cache miss)
+285 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2frect set size:undefined disposed:false
+286 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-use-size 67ms (cache miss)
+287 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-use-size set size:undefined disposed:false
+288 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-arrow 77ms (cache miss)
+289 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-arrow set size:undefined disposed:false
+290 silly placeDep ROOT @floating-ui/react-dom@2.1.9 OK for: @radix-ui/react-popper@1.4.0 want: ^2.0.0
+291 silly placeDep ROOT @radix-ui/react-arrow@1.1.17 OK for: @radix-ui/react-popper@1.4.0 want: 1.1.17
+292 silly placeDep ROOT @radix-ui/react-use-rect@1.1.4 OK for: @radix-ui/react-popper@1.4.0 want: 1.1.4
+293 silly placeDep ROOT @radix-ui/react-use-size@1.1.5 OK for: @radix-ui/react-popper@1.4.0 want: 1.1.5
+294 silly placeDep ROOT @radix-ui/rect@1.1.3 OK for: @radix-ui/react-popper@1.4.0 want: 1.1.3
+295 silly fetch manifest @floating-ui/dom@^1.8.0
+296 silly packumentCache full:https://registry.npmjs.org/@floating-ui%2fdom cache-miss
+297 http fetch GET 200 https://registry.npmjs.org/@floating-ui%2fdom 41ms (cache miss)
+298 silly packumentCache full:https://registry.npmjs.org/@floating-ui%2fdom set size:undefined disposed:false
+299 silly placeDep ROOT @floating-ui/dom@1.8.0 OK for: @floating-ui/react-dom@2.1.9 want: ^1.8.0
+300 silly fetch manifest @floating-ui/core@^1.8.0
+301 silly packumentCache full:https://registry.npmjs.org/@floating-ui%2fcore cache-miss
+302 silly fetch manifest @floating-ui/utils@^0.2.12
+303 silly packumentCache full:https://registry.npmjs.org/@floating-ui%2futils cache-miss
+304 http fetch GET 200 https://registry.npmjs.org/@floating-ui%2futils 35ms (cache miss)
+305 silly packumentCache full:https://registry.npmjs.org/@floating-ui%2futils set size:undefined disposed:false
+306 http fetch GET 200 https://registry.npmjs.org/@floating-ui%2fcore 42ms (cache miss)
+307 silly packumentCache full:https://registry.npmjs.org/@floating-ui%2fcore set size:undefined disposed:false
+308 silly placeDep ROOT @floating-ui/core@1.8.0 OK for: @floating-ui/dom@1.8.0 want: ^1.8.0
+309 silly placeDep ROOT @floating-ui/utils@0.2.12 OK for: @floating-ui/dom@1.8.0 want: ^0.2.12
+310 silly placeDep ROOT @radix-ui/react-roving-focus@1.2.1 OK for: @radix-ui/react-tabs@1.2.1 want: 1.2.1
+311 silly fetch manifest @radix-ui/react-use-is-hydrated@0.1.3
+312 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-use-is-hydrated cache-miss
+313 http fetch GET 200 https://registry.npmjs.org/@radix-ui%2freact-use-is-hydrated 52ms (cache miss)
+314 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-use-is-hydrated set size:undefined disposed:false
+315 silly placeDep ROOT @radix-ui/react-use-is-hydrated@0.1.3 OK for: @radix-ui/react-roving-focus@1.2.1 want: 0.1.3
+316 silly fetch manifest react@^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^19.0.0-rc
+317 silly packumentCache full:https://registry.npmjs.org/react cache-miss
+318 http cache https://registry.npmjs.org/react 21ms (cache hit)
+319 silly packumentCache full:https://registry.npmjs.org/react set size:7117214 disposed:false
+320 silly placeDep ROOT react-remove-scroll-bar@2.3.8 OK for: react-remove-scroll@2.7.2 want: ^2.3.7
+321 silly placeDep ROOT react-style-singleton@2.2.3 OK for: react-remove-scroll@2.7.2 want: ^2.2.3
+322 silly placeDep ROOT use-callback-ref@1.3.3 OK for: react-remove-scroll@2.7.2 want: ^1.3.3
+323 silly placeDep ROOT use-sidecar@1.1.3 OK for: react-remove-scroll@2.7.2 want: ^1.1.3
+324 silly fetch manifest react-style-singleton@^2.2.2
+325 silly packumentCache full:https://registry.npmjs.org/react-style-singleton cache-miss
+326 silly fetch manifest get-nonce@^1.0.0
+327 silly packumentCache full:https://registry.npmjs.org/get-nonce cache-miss
+328 silly fetch manifest detect-node-es@^1.1.0
+329 silly packumentCache full:https://registry.npmjs.org/detect-node-es cache-miss
+330 http cache https://registry.npmjs.org/react-style-singleton 20ms (cache hit)
+331 silly packumentCache full:https://registry.npmjs.org/react-style-singleton set size:33682 disposed:false
+332 http fetch GET 200 https://registry.npmjs.org/get-nonce 36ms (cache miss)
+333 silly packumentCache full:https://registry.npmjs.org/get-nonce set size:undefined disposed:false
+334 http fetch GET 200 https://registry.npmjs.org/detect-node-es 43ms (cache miss)
+335 silly packumentCache full:https://registry.npmjs.org/detect-node-es set size:undefined disposed:false
+336 silly placeDep ROOT get-nonce@1.0.1 OK for: react-style-singleton@2.2.3 want: ^1.0.0
+337 silly placeDep ROOT detect-node-es@1.1.0 OK for: use-sidecar@1.1.3 want: ^1.1.0
+338 silly reify mark retired [
+338 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\helper-annotate-as-pure'
+338 silly reify ]
+339 silly reify mark retired [
+339 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\helper-create-class-features-plugin'
+339 silly reify ]
+340 silly reify mark retired [
+340 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\helper-member-expression-to-functions'
+340 silly reify ]
+341 silly reify mark retired [
+341 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\helper-optimise-call-expression'
+341 silly reify ]
+342 silly reify mark retired [
+342 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\helper-plugin-utils'
+342 silly reify ]
+343 silly reify mark retired [
+343 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\helper-replace-supers'
+343 silly reify ]
+344 silly reify mark retired [
+344 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\helper-skip-transparent-expression-wrappers'
+344 silly reify ]
+345 silly reify mark retired [
+345 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\plugin-syntax-jsx'
+345 silly reify ]
+346 silly reify mark retired [
+346 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\plugin-syntax-typescript'
+346 silly reify ]
+347 silly reify mark retired [
+347 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\plugin-transform-modules-commonjs'
+347 silly reify ]
+348 silly reify mark retired [
+348 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\plugin-transform-typescript'
+348 silly reify ]
+349 silly reify mark retired [
+349 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\preset-typescript'
+349 silly reify ]
+350 silly reify mark retired [
+350 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@dotenvx\\dotenvx',
+350 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\dotenvx',
+350 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\dotenvx.cmd',
+350 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\dotenvx.ps1'
+350 silly reify ]
+351 silly reify mark retired [
+351 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@dotenvx\\primitives'
+351 silly reify ]
+352 silly reify mark retired [
+352 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@modelcontextprotocol\\core'
+352 silly reify ]
+353 silly reify mark retired [
+353 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@modelcontextprotocol\\server'
+353 silly reify ]
+354 silly reify mark retired [
+354 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@radix-ui\\react-avatar'
+354 silly reify ]
+355 silly reify mark retired [
+355 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@radix-ui\\react-dropdown-menu'
+355 silly reify ]
+356 silly reify mark retired [
+356 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@radix-ui\\react-menu'
+356 silly reify ]
+357 silly reify mark retired [
+357 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@radix-ui\\react-scroll-area'
+357 silly reify ]
+358 silly reify mark retired [
+358 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@radix-ui\\react-separator'
+358 silly reify ]
+359 silly reify mark retired [
+359 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@sec-ant\\readable-stream'
+359 silly reify ]
+360 silly reify mark retired [
+360 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@shadcn\\registry'
+360 silly reify ]
+361 silly reify mark retired [
+361 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@sindresorhus\\merge-streams'
+361 silly reify ]
+362 silly reify mark retired [
+362 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@ts-morph\\common'
+362 silly reify ]
+363 silly reify mark retired [
+363 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@types\\validate-npm-package-name'
+363 silly reify ]
+364 silly reify mark retired [
+364 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\ajv-formats'
+364 silly reify ]
+365 silly reify mark retired [
+365 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\ansi-colors'
+365 silly reify ]
+366 silly reify mark retired [
+366 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\ansi-regex'
+366 silly reify ]
+367 silly reify mark retired [
+367 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\ast-types'
+367 silly reify ]
+368 silly reify mark retired [
+368 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\atomically'
+368 silly reify ]
+369 silly reify mark retired [
+369 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\bundle-name'
+369 silly reify ]
+370 silly reify mark retired [
+370 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\cli-cursor'
+370 silly reify ]
+371 silly reify mark retired [
+371 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\cli-spinners'
+371 silly reify ]
+372 silly reify mark retired [
+372 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\cn',
+372 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\cn',
+372 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\cn.cmd',
+372 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\cn.ps1'
+372 silly reify ]
+373 silly reify mark retired [
+373 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\code-block-writer'
+373 silly reify ]
+374 silly reify mark retired [
+374 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\commander'
+374 silly reify ]
+375 silly reify mark retired [
+375 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\conf'
+375 silly reify ]
+376 silly reify mark retired [
+376 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\cssesc',
+376 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\cssesc',
+376 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\cssesc.cmd',
+376 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\cssesc.ps1'
+376 silly reify ]
+377 silly reify mark retired [
+377 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\debounce-fn'
+377 silly reify ]
+378 silly reify mark retired [
+378 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\dedent'
+378 silly reify ]
+379 silly reify mark retired [
+379 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\deepmerge'
+379 silly reify ]
+380 silly reify mark retired [
+380 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\default-browser'
+380 silly reify ]
+381 silly reify mark retired [
+381 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\default-browser-id'
+381 silly reify ]
+382 silly reify mark retired [
+382 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\define-lazy-prop'
+382 silly reify ]
+383 silly reify mark retired [
+383 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\diff'
+383 silly reify ]
+384 silly reify mark retired [
+384 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\dot-prop'
+384 silly reify ]
+385 silly reify mark retired [
+385 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\dotenv'
+385 silly reify ]
+386 silly reify mark retired [
+386 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\enquirer'
+386 silly reify ]
+387 silly reify mark retired [
+387 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\env-paths'
+387 silly reify ]
+388 silly reify mark retired [
+388 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\esprima',
+388 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\esparse',
+388 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\esparse.cmd',
+388 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\esparse.ps1',
+388 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\esvalidate',
+388 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\esvalidate.cmd',
+388 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\esvalidate.ps1'
+388 silly reify ]
+389 silly reify mark retired [
+389 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\execa'
+389 silly reify ]
+390 silly reify mark retired [
+390 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\fast-uri'
+390 silly reify ]
+391 silly reify mark retired [
+391 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\figures'
+391 silly reify ]
+392 silly reify mark retired [
+392 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\fs-extra'
+392 silly reify ]
+393 silly reify mark retired [
+393 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\fuzzysort'
+393 silly reify ]
+394 silly reify mark retired [
+394 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\get-east-asian-width'
+394 silly reify ]
+395 silly reify mark retired [
+395 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\get-own-enumerable-keys'
+395 silly reify ]
+396 silly reify mark retired [
+396 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\get-stream'
+396 silly reify ]
+397 silly reify mark retired [
+397 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\human-signals'
+397 silly reify ]
+398 silly reify mark retired [
+398 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\ip-address'
+398 silly reify ]
+399 silly reify mark retired [
+399 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\is-docker',
+399 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\is-docker',
+399 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\is-docker.cmd',
+399 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\is-docker.ps1'
+399 silly reify ]
+400 silly reify mark retired [
+400 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\is-in-ssh'
+400 silly reify ]
+401 silly reify mark retired [
+401 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\is-inside-container',
+401 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\is-inside-container',
+401 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\is-inside-container.cmd',
+401 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\is-inside-container.ps1'
+401 silly reify ]
+402 silly reify mark retired [
+402 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\is-interactive'
+402 silly reify ]
+403 silly reify mark retired [
+403 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\is-obj'
+403 silly reify ]
+404 silly reify mark retired [
+404 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\is-plain-obj'
+404 silly reify ]
+405 silly reify mark retired [
+405 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\is-regexp'
+405 silly reify ]
+406 silly reify mark retired [
+406 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\is-stream'
+406 silly reify ]
+407 silly reify mark retired [
+407 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\is-unicode-supported'
+407 silly reify ]
+408 silly reify mark retired [
+408 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\is-wsl'
+408 silly reify ]
+409 silly reify mark retired [
+409 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\json-schema-typed'
+409 silly reify ]
+410 silly reify mark retired [
+410 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\jsonfile'
+410 silly reify ]
+411 silly reify mark retired [
+411 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\kleur'
+411 silly reify ]
+412 silly reify mark retired [
+412 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\log-symbols'
+412 silly reify ]
+413 silly reify mark retired [
+413 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\lucide-react'
+413 silly reify ]
+414 silly reify mark retired [
+414 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\merge-stream'
+414 silly reify ]
+415 silly reify mark retired [
+415 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\mimic-fn'
+415 silly reify ]
+416 silly reify mark retired [
+416 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\mimic-function'
+416 silly reify ]
+417 silly reify mark retired [
+417 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\npm-run-path'
+417 silly reify ]
+418 silly reify mark retired [
+418 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\object-treeify'
+418 silly reify ]
+419 silly reify mark retired [
+419 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\onetime'
+419 silly reify ]
+420 silly reify mark retired [
+420 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\open'
+420 silly reify ]
+421 silly reify mark retired [
+421 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\ora'
+421 silly reify ]
+422 silly reify mark retired [
+422 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\p-try'
+422 silly reify ]
+423 silly reify mark retired [
+423 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\parse-ms'
+423 silly reify ]
+424 silly reify mark retired [
+424 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\path-browserify'
+424 silly reify ]
+425 silly reify mark retired [
+425 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\pkg-up'
+425 silly reify ]
+426 silly reify mark retired [
+426 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\postcss-selector-parser'
+426 silly reify ]
+427 silly reify mark retired [
+427 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\powershell-utils'
+427 silly reify ]
+428 silly reify mark retired [
+428 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\pretty-ms'
+428 silly reify ]
+429 silly reify mark retired [
+429 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\prompts'
+429 silly reify ]
+430 silly reify mark retired [
+430 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\recast'
+430 silly reify ]
+431 silly reify mark retired [
+431 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\require-from-string'
+431 silly reify ]
+432 silly reify mark retired [
+432 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\restore-cursor'
+432 silly reify ]
+433 silly reify mark retired [
+433 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\run-applescript'
+433 silly reify ]
+434 silly reify mark retired [
+434 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\shadcn',
+434 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\shadcn',
+434 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\shadcn.cmd',
+434 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\shadcn.ps1'
+434 silly reify ]
+435 silly reify mark retired [
+435 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\signal-exit'
+435 silly reify ]
+436 silly reify mark retired [
+436 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\sisteransi'
+436 silly reify ]
+437 silly reify mark retired [
+437 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\smart-buffer'
+437 silly reify ]
+438 silly reify mark retired [
+438 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\socks'
+438 silly reify ]
+439 silly reify mark retired [
+439 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\source-map'
+439 silly reify ]
+440 silly reify mark retired [
+440 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\stdin-discarder'
+440 silly reify ]
+441 silly reify mark retired [
+441 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\string-width'
+441 silly reify ]
+442 silly reify mark retired [
+442 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\stringify-object'
+442 silly reify ]
+443 silly reify mark retired [
+443 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\strip-ansi'
+443 silly reify ]
+444 silly reify mark retired [
+444 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\strip-final-newline'
+444 silly reify ]
+445 silly reify mark retired [
+445 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\systeminformation',
+445 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\systeminformation',
+445 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\systeminformation.cmd',
+445 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\systeminformation.ps1'
+445 silly reify ]
+446 silly reify mark retired [
+446 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\tiny-invariant'
+446 silly reify ]
+447 silly reify mark retired [
+447 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\ts-morph'
+447 silly reify ]
+448 silly reify mark retired [
+448 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\type-fest'
+448 silly reify ]
+449 silly reify mark retired [
+449 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\undici'
+449 silly reify ]
+450 silly reify mark retired [
+450 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\unicorn-magic'
+450 silly reify ]
+451 silly reify mark retired [
+451 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\universalify'
+451 silly reify ]
+452 silly reify mark retired [
+452 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\util-deprecate'
+452 silly reify ]
+453 silly reify mark retired [
+453 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\validate-npm-package-name'
+453 silly reify ]
+454 silly reify mark retired [
+454 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\wsl-utils'
+454 silly reify ]
+455 silly reify mark retired [
+455 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\yocto-spinner'
+455 silly reify ]
+456 silly reify mark retired [
+456 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\yoctocolors'
+456 silly reify ]
+457 silly reify moves {
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\helper-annotate-as-pure': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\.helper-annotate-as-pure-pABbEa3T',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\helper-create-class-features-plugin': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\.helper-create-class-features-plugin-dFXZZ23B',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\helper-member-expression-to-functions': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\.helper-member-expression-to-functions-S77AftJ6',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\helper-optimise-call-expression': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\.helper-optimise-call-expression-adaEBINa',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\helper-plugin-utils': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\.helper-plugin-utils-CBXGH1Pw',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\helper-replace-supers': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\.helper-replace-supers-EfoYaYmz',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\helper-skip-transparent-expression-wrappers': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\.helper-skip-transparent-expression-wrappers-AzwejwAR',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\plugin-syntax-jsx': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\.plugin-syntax-jsx-0peNVCep',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\plugin-syntax-typescript': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\.plugin-syntax-typescript-2nwyKI4G',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\plugin-transform-modules-commonjs': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\.plugin-transform-modules-commonjs-of9ns0Iw',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\plugin-transform-typescript': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\.plugin-transform-typescript-s1oZ0GIT',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\preset-typescript': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@babel\\.preset-typescript-lNeMkeTq',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@dotenvx\\dotenvx': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@dotenvx\\.dotenvx-4xmzy9aF',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\dotenvx': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\.dotenvx-X8A2aoPj',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\dotenvx.cmd': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\.dotenvx.cmd-NXLeQ53O',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\dotenvx.ps1': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\.dotenvx.ps1-VOe7cLbH',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@dotenvx\\primitives': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@dotenvx\\.primitives-WXxMrZvz',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@modelcontextprotocol\\core': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@modelcontextprotocol\\.core-qXadsMfu',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@modelcontextprotocol\\server': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@modelcontextprotocol\\.server-XZAIvZZD',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@radix-ui\\react-avatar': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@radix-ui\\.react-avatar-eV91bteX',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@radix-ui\\react-dropdown-menu': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@radix-ui\\.react-dropdown-menu-xAE4gbie',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@radix-ui\\react-menu': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@radix-ui\\.react-menu-PvllkJaP',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@radix-ui\\react-scroll-area': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@radix-ui\\.react-scroll-area-IzveWt6o',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@radix-ui\\react-separator': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@radix-ui\\.react-separator-ycLQyrJZ',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@sec-ant\\readable-stream': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@sec-ant\\.readable-stream-eGsJfqeJ',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@shadcn\\registry': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@shadcn\\.registry-gImmkPBJ',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@sindresorhus\\merge-streams': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@sindresorhus\\.merge-streams-xBv2QffT',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@ts-morph\\common': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@ts-morph\\.common-ipqzFIhs',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@types\\validate-npm-package-name': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\@types\\.validate-npm-package-name-roThQCSI',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\ajv-formats': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.ajv-formats-nmbfvToM',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\ansi-colors': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.ansi-colors-9G5OT9hA',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\ansi-regex': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.ansi-regex-MyE6fY6R',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\ast-types': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.ast-types-b5i3TH93',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\atomically': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.atomically-exAUNc9P',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\bundle-name': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bundle-name-SIR4LfhX',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\cli-cursor': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.cli-cursor-JayqeDH0',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\cli-spinners': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.cli-spinners-Zw7bLbhw',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\cn': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.cn-j6oBa4q5',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\cn': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\.cn-y72GncZC',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\cn.cmd': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\.cn.cmd-UeUF9Mcg',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\cn.ps1': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\.cn.ps1-OnbKagFv',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\code-block-writer': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.code-block-writer-RQqmK9tR',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\commander': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.commander-3jPj5oIr',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\conf': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.conf-q7uup2rh',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\cssesc': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.cssesc-67XAlbK6',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\cssesc': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\.cssesc-MxcvM8TC',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\cssesc.cmd': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\.cssesc.cmd-33zGVfpl',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\cssesc.ps1': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\.cssesc.ps1-DuR9MTX3',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\debounce-fn': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.debounce-fn-lNvtjeu2',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\dedent': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.dedent-bmVwBHdH',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\deepmerge': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.deepmerge-krEjytKf',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\default-browser': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.default-browser-XJlTuLZI',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\default-browser-id': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.default-browser-id-0TritE4k',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\define-lazy-prop': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.define-lazy-prop-fq4lEtHX',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\diff': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.diff-WO6k9xio',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\dot-prop': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.dot-prop-00Pu4OR3',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\dotenv': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.dotenv-JgNVK75E',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\enquirer': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.enquirer-3OQ66jYI',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\env-paths': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.env-paths-VQhqG1bl',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\esprima': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.esprima-bKKNxhcJ',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\esparse': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\.esparse-N0J4ZIT6',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\esparse.cmd': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\.esparse.cmd-S27MY0BU',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\esparse.ps1': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\.esparse.ps1-yHZaDXdA',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\esvalidate': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\.esvalidate-iuWIHMqr',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\esvalidate.cmd': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\.esvalidate.cmd-uXbkngBU',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\esvalidate.ps1': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\.esvalidate.ps1-w32Ktt9w',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\execa': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.execa-VTAS0PEt',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\fast-uri': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.fast-uri-5AadbXiz',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\figures': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.figures-GH6DSdZ5',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\fs-extra': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.fs-extra-Yl6YV7Zq',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\fuzzysort': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.fuzzysort-0UXbybo3',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\get-east-asian-width': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.get-east-asian-width-OBoZMUen',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\get-own-enumerable-keys': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.get-own-enumerable-keys-8j7216Ck',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\get-stream': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.get-stream-gjVAivQY',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\human-signals': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.human-signals-SWFmcTOR',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\ip-address': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.ip-address-VqjaWyT2',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\is-docker': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.is-docker-9UAnCJTy',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\is-docker': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\.is-docker-6HPzA5Zt',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\is-docker.cmd': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\.is-docker.cmd-oIU0YwG6',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\is-docker.ps1': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\.is-docker.ps1-JXAl1rNB',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\is-in-ssh': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.is-in-ssh-yLJhmM21',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\is-inside-container': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.is-inside-container-E6Gry36E',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\is-inside-container': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\.is-inside-container-FZrafs1p',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\is-inside-container.cmd': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\.is-inside-container.cmd-YXnAXh1A',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\is-inside-container.ps1': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\.is-inside-container.ps1-VoHXXlc8',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\is-interactive': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.is-interactive-3T2sGQs0',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\is-obj': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.is-obj-2VAykr5n',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\is-plain-obj': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.is-plain-obj-AUNpfOj3',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\is-regexp': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.is-regexp-bcmv787B',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\is-stream': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.is-stream-8Ktd3uo1',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\is-unicode-supported': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.is-unicode-supported-uAW6AXp8',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\is-wsl': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.is-wsl-BsChoTWh',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\json-schema-typed': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.json-schema-typed-Q1Mv6tNp',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\jsonfile': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.jsonfile-EUIhjai3',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\kleur': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.kleur-rWWDuNia',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\log-symbols': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.log-symbols-tLQgfHFq',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\lucide-react': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.lucide-react-mqplkmd6',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\merge-stream': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.merge-stream-mlimNv6c',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\mimic-fn': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.mimic-fn-J6A17P80',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\mimic-function': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.mimic-function-3Tp9TGNp',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\npm-run-path': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.npm-run-path-Tq5aixuy',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\object-treeify': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.object-treeify-E45R8GA6',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\onetime': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.onetime-wiUo52Ac',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\open': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.open-KOaxEFQz',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\ora': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.ora-jFfcgXXL',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\p-try': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.p-try-2ZUtswUa',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\parse-ms': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.parse-ms-mG697CWs',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\path-browserify': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.path-browserify-QxXfGclp',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\pkg-up': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.pkg-up-zOcg5aIP',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\postcss-selector-parser': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.postcss-selector-parser-68PJEZw5',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\powershell-utils': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.powershell-utils-7P8gUIoS',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\pretty-ms': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.pretty-ms-rT5vlZko',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\prompts': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.prompts-rxXRM0fC',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\recast': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.recast-4zGS2RoH',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\require-from-string': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.require-from-string-iZLi3f1D',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\restore-cursor': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.restore-cursor-MvcOvxkP',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\run-applescript': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.run-applescript-BMGq3uTf',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\shadcn': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.shadcn-YJExaG21',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\shadcn': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\.shadcn-1Z10SDmy',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\shadcn.cmd': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\.shadcn.cmd-UHvWf4Gs',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\shadcn.ps1': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\.shadcn.ps1-O8o7b8pl',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\signal-exit': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.signal-exit-CRbflED5',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\sisteransi': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.sisteransi-vkrgUsbZ',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\smart-buffer': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.smart-buffer-Ewz7rFkb',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\socks': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.socks-gFzkMtG0',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\source-map': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.source-map-Kn8JAEi6',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\stdin-discarder': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.stdin-discarder-K23Ug9hG',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\string-width': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.string-width-OQyt6aeC',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\stringify-object': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.stringify-object-JXVPizGX',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\strip-ansi': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.strip-ansi-7KNaer5m',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\strip-final-newline': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.strip-final-newline-tccLCXA0',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\systeminformation': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.systeminformation-ZY7D67PI',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\systeminformation': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\.systeminformation-rKS0JWsd',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\systeminformation.cmd': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\.systeminformation.cmd-ga21bWyr',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\systeminformation.ps1': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.bin\\.systeminformation.ps1-OUTv0ytF',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\tiny-invariant': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.tiny-invariant-HOZ8wz5e',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\ts-morph': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.ts-morph-hyo4VxRL',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\type-fest': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.type-fest-bWTdG9tp',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\undici': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.undici-Uq58lhcU',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\unicorn-magic': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.unicorn-magic-uHrPGmVw',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\universalify': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.universalify-sBBCYQC5',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\util-deprecate': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.util-deprecate-epl3b15N',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\validate-npm-package-name': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.validate-npm-package-name-VLxDU3fH',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\wsl-utils': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.wsl-utils-F54u3hrI',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\yocto-spinner': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.yocto-spinner-cQdMRvlV',
+457 silly reify   'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\yoctocolors': 'C:\\Users\\pedro\\OneDrive\\Documentos\\GitHub\\HartBook\\frontEnd\\hart-book\\node_modules\\.yoctocolors-qrKqvHOP'
+457 silly reify }
+458 silly audit bulk request {
+458 silly audit   '@alloc/quick-lru': [ '5.3.0' ],
+458 silly audit   '@babel/code-frame': [ '7.29.7' ],
+458 silly audit   '@babel/compat-data': [ '7.29.7' ],
+458 silly audit   '@babel/core': [ '7.29.7' ],
+458 silly audit   '@babel/generator': [ '7.29.12' ],
+458 silly audit   '@babel/helper-compilation-targets': [ '7.29.7' ],
+458 silly audit   '@babel/helper-globals': [ '7.29.7' ],
+458 silly audit   '@babel/helper-module-imports': [ '7.29.7' ],
+458 silly audit   '@babel/helper-module-transforms': [ '7.29.7' ],
+458 silly audit   '@babel/helper-string-parser': [ '7.29.11' ],
+458 silly audit   '@babel/helper-validator-identifier': [ '7.29.7' ],
+458 silly audit   '@babel/helper-validator-option': [ '7.29.7' ],
+458 silly audit   '@babel/helpers': [ '7.29.10' ],
+458 silly audit   '@babel/parser': [ '7.29.12' ],
+458 silly audit   '@babel/template': [ '7.29.7' ],
+458 silly audit   '@babel/traverse': [ '7.29.12' ],
+458 silly audit   '@babel/types': [ '7.29.11' ],
+458 silly audit   '@emnapi/runtime': [ '1.11.3' ],
+458 silly audit   '@eslint-community/eslint-utils': [ '4.10.1', '4.9.1' ],
+458 silly audit   'eslint-visitor-keys': [ '3.4.3', '5.0.1', '4.2.1' ],
+458 silly audit   '@eslint-community/regexpp': [ '4.12.2' ],
+458 silly audit   '@eslint/config-array': [ '0.21.2' ],
+458 silly audit   '@eslint/config-helpers': [ '0.4.2' ],
+458 silly audit   '@eslint/core': [ '0.17.0' ],
+458 silly audit   '@eslint/eslintrc': [ '3.3.7' ],
+458 silly audit   '@eslint/js': [ '9.39.5' ],
+458 silly audit   '@eslint/object-schema': [ '2.1.7' ],
+458 silly audit   '@eslint/plugin-kit': [ '0.4.1' ],
+458 silly audit   '@humanfs/core': [ '0.19.2' ],
+458 silly audit   '@humanfs/node': [ '0.16.8' ],
+458 silly audit   '@humanfs/types': [ '0.15.0' ],
+458 silly audit   '@humanwhocodes/module-importer': [ '1.0.1' ],
+458 silly audit   '@humanwhocodes/retry': [ '0.4.3' ],
+458 silly audit   '@img/colour': [ '1.1.0' ],
+458 silly audit   '@img/sharp-darwin-arm64': [ '0.35.5' ],
+458 silly audit   '@img/sharp-darwin-x64': [ '0.35.5' ],
+458 silly audit   '@img/sharp-freebsd-wasm32': [ '0.35.5' ],
+458 silly audit   '@img/sharp-libvips-darwin-arm64': [ '1.3.4' ],
+458 silly audit   '@img/sharp-libvips-darwin-x64': [ '1.3.4' ],
+458 silly audit   '@img/sharp-libvips-linux-arm': [ '1.3.4' ],
+458 silly audit   '@img/sharp-libvips-linux-arm64': [ '1.3.4' ],
+458 silly audit   '@img/sharp-libvips-linux-ppc64': [ '1.3.4' ],
+458 silly audit   '@img/sharp-libvips-linux-riscv64': [ '1.3.4' ],
+458 silly audit   '@img/sharp-libvips-linux-s390x': [ '1.3.4' ],
+458 silly audit   '@img/sharp-libvips-linux-x64': [ '1.3.4' ],
+458 silly audit   '@img/sharp-libvips-linuxmusl-arm64': [ '1.3.4' ],
+458 silly audit   '@img/sharp-libvips-linuxmusl-x64': [ '1.3.4' ],
+458 silly audit   '@img/sharp-linux-arm': [ '0.35.5' ],
+458 silly audit   '@img/sharp-linux-arm64': [ '0.35.5' ],
+458 silly audit   '@img/sharp-linux-ppc64': [ '0.35.5' ],
+458 silly audit   '@img/sharp-linux-riscv64': [ '0.35.5' ],
+458 silly audit   '@img/sharp-linux-s390x': [ '0.35.5' ],
+458 silly audit   '@img/sharp-linux-x64': [ '0.35.5' ],
+458 silly audit   '@img/sharp-linuxmusl-arm64': [ '0.35.5' ],
+458 silly audit   '@img/sharp-linuxmusl-x64': [ '0.35.5' ],
+458 silly audit   '@img/sharp-wasm32': [ '0.35.5' ],
+458 silly audit   '@img/sharp-webcontainers-wasm32': [ '0.35.5' ],
+458 silly audit   '@img/sharp-win32-arm64': [ '0.35.5' ],
+458 silly audit   '@img/sharp-win32-ia32': [ '0.35.5' ],
+458 silly audit   '@img/sharp-win32-x64': [ '0.35.5' ],
+458 silly audit   '@jridgewell/gen-mapping': [ '0.3.13' ],
+458 silly audit   '@jridgewell/remapping': [ '2.3.5' ],
+458 silly audit   '@jridgewell/resolve-uri': [ '3.1.2' ],
+458 silly audit   '@jridgewell/sourcemap-codec': [ '1.6.0' ],
+458 silly audit   '@jridgewell/trace-mapping': [ '0.3.31' ],
+458 silly audit   '@next/env': [ '16.4.4' ],
+458 silly audit   '@next/eslint-plugin-next': [ '16.4.4' ],
+458 silly audit   '@next/swc-darwin-arm64': [ '16.4.4' ],
+458 silly audit   '@next/swc-darwin-x64': [ '16.4.4' ],
+458 silly audit   '@next/swc-linux-arm64-gnu': [ '16.4.4' ],
+458 silly audit   '@next/swc-linux-arm64-musl': [ '16.4.4' ],
+458 silly audit   '@next/swc-linux-x64-gnu': [ '16.4.4' ],
+458 silly audit   '@next/swc-linux-x64-musl': [ '16.4.4' ],
+458 silly audit   '@next/swc-win32-arm64-msvc': [ '16.4.4' ],
+458 silly audit   '@next/swc-win32-x64-msvc': [ '16.4.4' ],
+458 silly audit   '@nodelib/fs.scandir': [ '2.1.5' ],
+458 silly audit   '@nodelib/fs.stat': [ '2.0.5' ],
+458 silly audit   '@nodelib/fs.walk': [ '1.2.8' ],
+458 silly audit   '@nolyfill/is-core-module': [ '1.0.39' ],
+458 silly audit   '@rtsao/scc': [ '1.1.0' ],
+458 silly audit   '@swc/helpers': [ '0.5.23' ],
+458 silly audit   '@tailwindcss/node': [ '4.3.4' ],
+458 silly audit   '@tailwindcss/oxide': [ '4.3.4' ],
+458 silly audit   '@tailwindcss/oxide-android-arm64': [ '4.3.4' ],
+458 silly audit   '@tailwindcss/oxide-darwin-arm64': [ '4.3.4' ],
+458 silly audit   '@tailwindcss/oxide-darwin-x64': [ '4.3.4' ],
+458 silly audit   '@tailwindcss/oxide-freebsd-x64': [ '4.3.4' ],
+458 silly audit   '@tailwindcss/oxide-linux-arm-gnueabihf': [ '4.3.4' ],
+458 silly audit   '@tailwindcss/oxide-linux-arm64-gnu': [ '4.3.4' ],
+458 silly audit   '@tailwindcss/oxide-linux-arm64-musl': [ '4.3.4' ],
+458 silly audit   '@tailwindcss/oxide-linux-x64-gnu': [ '4.3.4' ],
+458 silly audit   '@tailwindcss/oxide-linux-x64-musl': [ '4.3.4' ],
+458 silly audit   '@tailwindcss/oxide-wasm32-wasi': [ '4.3.4' ],
+458 silly audit   tslib: [ '2.9.1', '2.8.1' ],
+458 silly audit   '@tailwindcss/oxide-win32-arm64-msvc': [ '4.3.4' ],
+458 silly audit   '@tailwindcss/oxide-win32-x64-msvc': [ '4.3.4' ],
+458 silly audit   '@tailwindcss/turbopack': [ '4.3.4' ],
+458 silly audit   '@types/estree': [ '1.0.10' ],
+458 silly audit   '@types/json-schema': [ '7.0.15' ],
+458 silly audit   '@types/json5': [ '0.0.29' ],
+458 silly audit   '@types/node': [ '20.19.43' ],
+458 silly audit   '@types/react': [ '19.3.0' ],
+458 silly audit   '@types/react-dom': [ '19.3.0' ],
+458 silly audit   '@typescript-eslint/eslint-plugin': [ '8.72.1' ],
+458 silly audit   ignore: [ '7.0.14', '5.3.2' ],
+458 silly audit   '@typescript-eslint/parser': [ '8.72.1' ],
+458 silly audit   '@typescript-eslint/project-service': [ '8.72.1' ],
+458 silly audit   '@typescript-eslint/scope-manager': [ '8.72.1' ],
+458 silly audit   '@typescript-eslint/tsconfig-utils': [ '8.72.1' ],
+458 silly audit   '@typescript-eslint/type-utils': [ '8.72.1' ],
+458 silly audit   '@typescript-eslint/types': [ '8.72.1' ],
+458 silly audit   '@typescript-eslint/typescript-estree': [ '8.72.1' ],
+458 silly audit   'balanced-match': [ '4.0.4', '1.0.2' ],
+458 silly audit   'brace-expansion': [ '5.0.12', '1.1.21' ],
+458 silly audit   minimatch: [ '10.2.6', '3.1.5' ],
+458 silly audit   semver: [ '7.8.6', '6.3.2' ],
+458 silly audit   '@typescript-eslint/utils': [ '8.72.1' ],
+458 silly audit   '@typescript-eslint/visitor-keys': [ '8.72.1' ],
+458 silly audit   '@unrs/resolver-binding-android-arm-eabi': [ '1.13.0' ],
+458 silly audit   '@unrs/resolver-binding-android-arm64': [ '1.13.0' ],
+458 silly audit   '@unrs/resolver-binding-darwin-arm64': [ '1.13.0' ],
+458 silly audit   '@unrs/resolver-binding-darwin-x64': [ '1.13.0' ],
+458 silly audit   '@unrs/resolver-binding-freebsd-x64': [ '1.13.0' ],
+458 silly audit   '@unrs/resolver-binding-linux-arm-gnueabihf': [ '1.13.0' ],
+458 silly audit   '@unrs/resolver-binding-linux-arm-musleabihf': [ '1.13.0' ],
+458 silly audit   '@unrs/resolver-binding-linux-arm64-gnu': [ '1.13.0' ],
+458 silly audit   '@unrs/resolver-binding-linux-arm64-musl': [ '1.13.0' ],
+458 silly audit   '@unrs/resolver-binding-linux-loong64-gnu': [ '1.13.0' ],
+458 silly audit   '@unrs/resolver-binding-linux-loong64-musl': [ '1.13.0' ],
+458 silly audit   '@unrs/resolver-binding-linux-ppc64-gnu': [ '1.13.0' ],
+458 silly audit   '@unrs/resolver-binding-linux-riscv64-gnu': [ '1.13.0' ],
+458 silly audit   '@unrs/resolver-binding-linux-riscv64-musl': [ '1.13.0' ],
+458 silly audit   '@unrs/resolver-binding-linux-s390x-gnu': [ '1.13.0' ],
+458 silly audit   '@unrs/resolver-binding-linux-x64-gnu': [ '1.13.0' ],
+458 silly audit   '@unrs/resolver-binding-linux-x64-musl': [ '1.13.0' ],
+458 silly audit   '@unrs/resolver-binding-openharmony-arm64': [ '1.13.0' ],
+458 silly audit   '@unrs/resolver-binding-win32-arm64-msvc': [ '1.13.0' ],
+458 silly audit   '@unrs/resolver-binding-win32-ia32-msvc': [ '1.13.0' ],
+458 silly audit   '@unrs/resolver-binding-win32-x64-msvc': [ '1.13.0' ],
+458 silly audit   acorn: [ '8.19.0' ],
+458 silly audit   'acorn-jsx': [ '5.3.2' ],
+458 silly audit   ajv: [ '6.15.0' ],
+458 silly audit   'ansi-styles': [ '4.3.0' ],
+458 silly audit   argparse: [ '2.0.1' ],
+458 silly audit   'aria-query': [ '5.3.2' ],
+458 silly audit   'array-buffer-byte-length': [ '1.0.2' ],
+458 silly audit   'array-includes': [ '3.2.0' ],
+458 silly audit   'array.prototype.findlast': [ '1.2.5' ],
+458 silly audit   'array.prototype.findlastindex': [ '1.2.6' ],
+458 silly audit   'array.prototype.flat': [ '1.3.3' ],
+458 silly audit   'array.prototype.flatmap': [ '1.3.3' ],
+458 silly audit   'array.prototype.tosorted': [ '1.1.4' ],
+458 silly audit   'arraybuffer.prototype.slice': [ '1.0.4' ],
+458 silly audit   'ast-types-flow': [ '0.0.8' ],
+458 silly audit   'async-function': [ '1.0.0' ],
+458 silly audit   'available-typed-arrays': [ '1.0.7' ],
+458 silly audit   'axe-core': [ '4.14.0' ],
+458 silly audit   'axobject-query': [ '4.1.0' ],
+458 silly audit   'baseline-browser-mapping': [ '2.11.35' ],
+458 silly audit   braces: [ '3.0.3' ],
+458 silly audit   browserslist: [ '4.29.5' ],
+458 silly audit   'call-bind': [ '1.0.9' ],
+458 silly audit   'call-bind-apply-helpers': [ '1.0.2' ],
+458 silly audit   'call-bound': [ '1.0.4' ],
+458 silly audit   callsites: [ '3.1.0' ],
+458 silly audit   'caniuse-lite': [ '1.0.30001820' ],
+458 silly audit   chalk: [ '4.1.2' ],
+458 silly audit   'client-only': [ '0.0.1' ],
+458 silly audit   'color-convert': [ '2.0.1' ],
+458 silly audit   'color-name': [ '1.1.4' ],
+458 silly audit   'concat-map': [ '0.0.1' ],
+458 silly audit   'convert-source-map': [ '2.0.0' ],
+458 silly audit   'cross-spawn': [ '7.0.6' ],
+458 silly audit   csstype: [ '3.2.3' ],
+458 silly audit   'damerau-levenshtein': [ '1.0.8' ],
+458 silly audit   'data-view-buffer': [ '1.0.2' ],
+458 silly audit   'data-view-byte-length': [ '1.0.2' ],
+458 silly audit   'data-view-byte-offset': [ '1.0.1' ],
+458 silly audit   debug: [ '4.4.3', '3.2.7' ],
+458 silly audit   'deep-is': [ '0.1.4' ],
+458 silly audit   'define-data-property': [ '1.1.4' ],
+458 silly audit   'define-properties': [ '1.2.1' ],
+458 silly audit   'detect-libc': [ '2.1.2' ],
+458 silly audit   doctrine: [ '2.1.0' ],
+458 silly audit   'dunder-proto': [ '1.0.1' ],
+458 silly audit   'electron-to-chromium': [ '1.5.473' ],
+458 silly audit   'emoji-regex': [ '9.2.2' ],
+458 silly audit   'enhanced-resolve': [ '5.26.0' ],
+458 silly audit   'es-abstract': [ '1.24.2' ],
+458 silly audit   'es-abstract-get': [ '1.0.0' ],
+458 silly audit   'es-define-property': [ '1.0.1' ],
+458 silly audit   'es-errors': [ '1.3.0' ],
+458 silly audit   'es-iterator-helpers': [ '1.4.0' ],
+458 silly audit   'es-object-atoms': [ '1.1.2' ],
+458 silly audit   'es-set-tostringtag': [ '2.1.0' ],
+458 silly audit   'es-shim-unscopables': [ '1.1.0' ],
+458 silly audit   'es-to-primitive': [ '1.3.4' ],
+458 silly audit   escalade: [ '3.2.0' ],
+458 silly audit   'escape-string-regexp': [ '4.0.0' ],
+458 silly audit   eslint: [ '9.39.5' ],
+458 silly audit   'eslint-config-next': [ '16.4.4' ],
+458 silly audit   globals: [ '16.4.0', '14.0.0' ],
+458 silly audit   'eslint-import-resolver-node': [ '0.3.10' ],
+458 silly audit   'eslint-import-resolver-typescript': [ '3.10.1' ],
+458 silly audit   'eslint-module-utils': [ '2.14.0' ],
+458 silly audit   'eslint-plugin-import': [ '2.32.0' ],
+458 silly audit   'eslint-plugin-jsx-a11y': [ '6.10.2' ],
+458 silly audit   'eslint-plugin-react': [ '7.37.5' ],
+458 silly audit   'eslint-plugin-react-hooks': [ '7.1.1' ],
+458 silly audit   'eslint-scope': [ '8.4.0' ],
+458 silly audit   espree: [ '10.4.0' ],
+458 silly audit   esquery: [ '1.7.0' ],
+458 silly audit   esrecurse: [ '4.3.0' ],
+458 silly audit   estraverse: [ '5.3.0' ],
+458 silly audit   esutils: [ '2.0.3' ],
+458 silly audit   'fast-deep-equal': [ '3.1.3' ],
+458 silly audit   'fast-glob': [ '3.3.1' ],
+458 silly audit   'glob-parent': [ '5.1.2', '6.0.2' ],
+458 silly audit   'fast-json-stable-stringify': [ '2.1.0' ],
+458 silly audit   'fast-levenshtein': [ '2.0.6' ],
+458 silly audit   fastq: [ '1.20.3' ],
+458 silly audit   'file-entry-cache': [ '8.0.0' ],
+458 silly audit   'fill-range': [ '7.1.1' ],
+458 silly audit   'find-up': [ '5.0.0' ],
+458 silly audit   'flat-cache': [ '4.0.1' ],
+458 silly audit   flatted: [ '3.4.4' ],
+458 silly audit   'for-each': [ '0.3.5' ],
+458 silly audit   'function-bind': [ '1.1.2' ],
+458 silly audit   'function.prototype.name': [ '1.2.0' ],
+458 silly audit   'functions-have-names': [ '1.2.3' ],
+458 silly audit   'generator-function': [ '2.0.1' ],
+458 silly audit   gensync: [ '1.0.0-beta.2' ],
+458 silly audit   'get-intrinsic': [ '1.3.0' ],
+458 silly audit   'get-proto': [ '1.0.1' ],
+458 silly audit   'get-symbol-description': [ '1.1.0' ],
+458 silly audit   'get-tsconfig': [ '4.14.3' ],
+458 silly audit   globalthis: [ '1.0.4' ],
+458 silly audit   gopd: [ '1.2.0' ],
+458 silly audit   'graceful-fs': [ '4.2.11' ],
+458 silly audit   'has-bigints': [ '1.1.0' ],
+458 silly audit   'has-flag': [ '4.0.0' ],
+458 silly audit   'has-property-descriptors': [ '1.0.2' ],
+458 silly audit   'has-proto': [ '1.2.0' ],
+458 silly audit   'has-symbols': [ '1.1.0' ],
+458 silly audit   'has-tostringtag': [ '1.0.2' ],
+458 silly audit   hasown: [ '2.0.4' ],
+458 silly audit   'hermes-estree': [ '0.25.1' ],
+458 silly audit   'hermes-parser': [ '0.25.1' ],
+458 silly audit   'import-fresh': [ '3.3.1' ],
+458 silly audit   imurmurhash: [ '0.1.4' ],
+458 silly audit   'internal-slot': [ '1.1.0' ],
+458 silly audit   'is-array-buffer': [ '3.0.5' ],
+458 silly audit   'is-async-function': [ '2.1.1' ],
+458 silly audit   'is-bigint': [ '1.1.0' ],
+458 silly audit   'is-boolean-object': [ '1.2.2' ],
+458 silly audit   'is-bun-module': [ '2.0.0' ],
+458 silly audit   'is-callable': [ '1.2.7' ],
+458 silly audit   'is-core-module': [ '2.17.0' ],
+458 silly audit   'is-data-view': [ '1.0.2' ],
+458 silly audit   'is-date-object': [ '1.1.0' ],
+458 silly audit   'is-document.all': [ '1.0.0' ],
+458 silly audit   'is-extglob': [ '2.1.1' ],
+458 silly audit   'is-finalizationregistry': [ '1.1.1' ],
+458 silly audit   'is-generator-function': [ '1.1.2' ],
+458 silly audit   'is-glob': [ '4.0.3' ],
+458 silly audit   'is-map': [ '2.0.3' ],
+458 silly audit   'is-negative-zero': [ '2.0.3' ],
+458 silly audit   'is-number': [ '7.0.0' ],
+458 silly audit   'is-number-object': [ '1.1.1' ],
+458 silly audit   'is-regex': [ '1.2.1' ],
+458 silly audit   'is-set': [ '2.0.3' ],
+458 silly audit   'is-shared-array-buffer': [ '1.0.4' ],
+458 silly audit   'is-string': [ '1.1.1' ],
+458 silly audit   'is-symbol': [ '1.1.1' ],
+458 silly audit   'is-typed-array': [ '1.1.15' ],
+458 silly audit   'is-weakmap': [ '2.0.2' ],
+458 silly audit   'is-weakref': [ '1.1.1' ],
+458 silly audit   'is-weakset': [ '2.0.4' ],
+458 silly audit   isarray: [ '2.0.5' ],
+458 silly audit   isexe: [ '2.0.0' ],
+458 silly audit   'iterator.prototype': [ '1.1.5' ],
+458 silly audit   jiti: [ '2.7.0' ],
+458 silly audit   'js-tokens': [ '4.0.0' ],
+458 silly audit   'js-yaml': [ '4.3.2' ],
+458 silly audit   jsesc: [ '3.1.0' ],
+458 silly audit   'json-buffer': [ '3.0.1' ],
+458 silly audit   'json-schema-traverse': [ '0.4.1' ],
+458 silly audit   'json-stable-stringify-without-jsonify': [ '1.0.1' ],
+458 silly audit   json5: [ '2.2.3', '1.0.2' ],
+458 silly audit   'jsx-ast-utils': [ '3.3.5' ],
+458 silly audit   keyv: [ '4.5.4' ],
+458 silly audit   'language-subtag-registry': [ '0.3.23' ],
+458 silly audit   'language-tags': [ '1.0.9' ],
+458 silly audit   levn: [ '0.4.1' ],
+458 silly audit   lightningcss: [ '1.33.0' ],
+458 silly audit   'lightningcss-android-arm64': [ '1.33.0' ],
+458 silly audit   'lightningcss-darwin-arm64': [ '1.33.0' ],
+458 silly audit   'lightningcss-darwin-x64': [ '1.33.0' ],
+458 silly audit   'lightningcss-freebsd-x64': [ '1.33.0' ],
+458 silly audit   'lightningcss-linux-arm-gnueabihf': [ '1.33.0' ],
+458 silly audit   'lightningcss-linux-arm64-gnu': [ '1.33.0' ],
+458 silly audit   'lightningcss-linux-arm64-musl': [ '1.33.0' ],
+458 silly audit   'lightningcss-linux-x64-gnu': [ '1.33.0' ],
+458 silly audit   'lightningcss-linux-x64-musl': [ '1.33.0' ],
+458 silly audit   'lightningcss-win32-arm64-msvc': [ '1.33.0' ],
+458 silly audit   'lightningcss-win32-x64-msvc': [ '1.33.0' ],
+458 silly audit   'locate-path': [ '6.0.0' ],
+458 silly audit   'lodash.merge': [ '4.6.2' ],
+458 silly audit   'loose-envify': [ '1.4.0' ],
+458 silly audit   'lru-cache': [ '5.1.1' ],
+458 silly audit   'magic-string': [ '1.4.5' ],
+458 silly audit   'math-intrinsics': [ '1.1.0' ],
+458 silly audit   merge2: [ '1.4.1' ],
+458 silly audit   micromatch: [ '4.0.8' ],
+458 silly audit   minimist: [ '1.2.8' ],
+458 silly audit   ms: [ '2.1.3' ],
+458 silly audit   nanoid: [ '3.3.20' ],
+458 silly audit   'napi-postinstall': [ '0.3.8' ],
+458 silly audit   'natural-compare': [ '1.4.0' ],
+458 silly audit   next: [ '16.4.4' ],
+458 silly audit   'node-exports-info': [ '1.6.2' ],
+458 silly audit   'node-releases': [ '2.0.63' ],
+458 silly audit   'object-assign': [ '4.1.1' ],
+458 silly audit   'object-inspect': [ '1.13.4' ],
+458 silly audit   'object-keys': [ '1.1.1' ],
+458 silly audit   'object.assign': [ '4.1.7' ],
+458 silly audit   'object.entries': [ '1.1.9' ],
+458 silly audit   'object.fromentries': [ '2.0.8' ],
+458 silly audit   'object.groupby': [ '1.0.3' ],
+458 silly audit   'object.values': [ '1.2.1' ],
+458 silly audit   optionator: [ '0.9.4' ],
+458 silly audit   'own-keys': [ '1.0.2' ],
+458 silly audit   'p-limit': [ '3.1.0' ],
+458 silly audit   'p-locate': [ '5.0.0' ],
+458 silly audit   'parent-module': [ '1.0.1' ],
+458 silly audit   'path-exists': [ '4.0.0' ],
+458 silly audit   'path-key': [ '3.1.1' ],
+458 silly audit   'path-parse': [ '1.0.7' ],
+458 silly audit   picocolors: [ '1.1.1' ],
+458 silly audit   picomatch: [ '2.3.2', '4.0.7' ],
+458 silly audit   'possible-typed-array-names': [ '1.1.0' ],
+458 silly audit   postcss: [ '8.5.23' ],
+458 silly audit   'prelude-ls': [ '1.2.1' ],
+458 silly audit   'prop-types': [ '15.8.1' ],
+458 silly audit   punycode: [ '2.3.1' ],
+458 silly audit   'queue-microtask': [ '1.2.3' ],
+458 silly audit   react: [ '19.3.0' ],
+458 silly audit   'react-dom': [ '19.3.0' ],
+458 silly audit   'react-is': [ '16.13.1' ],
+458 silly audit   'reflect.getprototypeof': [ '1.0.10' ],
+458 silly audit   'regexp.prototype.flags': [ '1.5.4' ],
+458 silly audit   resolve: [ '2.0.0-next.7' ],
+458 silly audit   'resolve-from': [ '4.0.0' ],
+458 silly audit   'resolve-pkg-maps': [ '1.0.0' ],
+458 silly audit   reusify: [ '1.1.0' ],
+458 silly audit   'run-parallel': [ '1.2.0' ],
+458 silly audit   'safe-array-concat': [ '1.1.4' ],
+458 silly audit   'safe-push-apply': [ '1.0.0' ],
+458 silly audit   'safe-regex-test': [ '1.1.0' ],
+458 silly audit   scheduler: [ '0.28.0' ],
+458 silly audit   'set-function-length': [ '1.2.2' ],
+458 silly audit   'set-function-name': [ '2.0.2' ],
+458 silly audit   'set-proto': [ '1.0.0' ],
+458 silly audit   sharp: [ '0.35.5' ],
+458 silly audit   'shebang-command': [ '2.0.0' ],
+458 silly audit   'shebang-regex': [ '3.0.0' ],
+458 silly audit   'side-channel': [ '1.1.1' ],
+458 silly audit   'side-channel-list': [ '1.0.1' ],
+458 silly audit   'side-channel-map': [ '1.0.1' ],
+458 silly audit   'side-channel-weakmap': [ '1.0.2' ],
+458 silly audit   'source-map-js': [ '1.2.2' ],
+458 silly audit   'stable-hash': [ '0.0.5' ],
+458 silly audit   'stop-iteration-iterator': [ '1.1.0' ],
+458 silly audit   'string.prototype.includes': [ '2.0.1' ],
+458 silly audit   'string.prototype.matchall': [ '4.1.0' ],
+458 silly audit   'string.prototype.repeat': [ '1.0.0' ],
+458 silly audit   'string.prototype.trim': [ '1.2.11' ],
+458 silly audit   'string.prototype.trimend': [ '1.0.10' ],
+458 silly audit   'string.prototype.trimstart': [ '1.0.8' ],
+458 silly audit   'strip-bom': [ '3.0.0' ],
+458 silly audit   'strip-json-comments': [ '3.1.1' ],
+458 silly audit   'styled-jsx': [ '5.1.6' ],
+458 silly audit   'supports-color': [ '7.2.0' ],
+458 silly audit   'supports-preserve-symlinks-flag': [ '1.0.0' ],
+458 silly audit   tailwindcss: [ '4.3.4' ],
+458 silly audit   tapable: [ '2.3.3' ],
+458 silly audit   tinyglobby: [ '0.2.17' ],
+458 silly audit   fdir: [ '6.5.0' ],
+458 silly audit   'to-regex-range': [ '5.0.1' ],
+458 silly audit   'ts-api-utils': [ '2.5.0' ],
+458 silly audit   'tsconfig-paths': [ '3.15.0' ],
+458 silly audit   'type-check': [ '0.4.0' ],
+458 silly audit   'typed-array-buffer': [ '1.0.3' ],
+458 silly audit   'typed-array-byte-length': [ '1.0.3' ],
+458 silly audit   'typed-array-byte-offset': [ '1.0.5' ],
+458 silly audit   'typed-array-length': [ '1.0.8' ],
+458 silly audit   typescript: [ '5.9.3' ],
+458 silly audit   'typescript-eslint': [ '8.72.1' ],
+458 silly audit   'unbox-primitive': [ '1.1.0' ],
+458 silly audit   'undici-types': [ '6.21.0' ],
+458 silly audit   'unrs-resolver': [ '1.13.0' ],
+458 silly audit   'update-browserslist-db': [ '1.3.4' ],
+458 silly audit   'uri-js': [ '4.4.1' ],
+458 silly audit   which: [ '2.0.2' ],
+458 silly audit   'which-boxed-primitive': [ '1.1.1' ],
+458 silly audit   'which-builtin-type': [ '1.2.1' ],
+458 silly audit   'which-collection': [ '1.0.2' ],
+458 silly audit   'which-typed-array': [ '1.1.24' ],
+458 silly audit   'word-wrap': [ '1.2.5' ],
+458 silly audit   yallist: [ '3.1.1' ],
+458 silly audit   'yocto-queue': [ '0.1.0' ],
+458 silly audit   zod: [ '4.6.7' ],
+458 silly audit   'zod-validation-error': [ '4.0.2' ],
+458 silly audit   '@radix-ui/react-dialog': [ '1.3.1' ],
+458 silly audit   '@radix-ui/react-label': [ '2.1.17' ],
+458 silly audit   '@radix-ui/react-select': [ '2.4.1' ],
+458 silly audit   '@radix-ui/react-slot': [ '1.5.0' ],
+458 silly audit   '@radix-ui/react-tabs': [ '1.2.1' ],
+458 silly audit   '@radix-ui/react-tooltip': [ '1.4.1' ],
+458 silly audit   'class-variance-authority': [ '0.7.1' ],
+458 silly audit   clsx: [ '2.1.1' ],
+458 silly audit   'lucide-react': [ '1.70.0' ],
+458 silly audit   'tailwind-merge': [ '3.7.0' ],
+458 silly audit   '@radix-ui/primitive': [ '1.2.0' ],
+458 silly audit   '@radix-ui/react-compose-refs': [ '1.1.5' ],
+458 silly audit   '@radix-ui/react-context': [ '1.3.0' ],
+458 silly audit   '@radix-ui/react-dismissable-layer': [ '1.2.1' ],
+458 silly audit   '@radix-ui/react-focus-guards': [ '1.2.0' ],
+458 silly audit   '@radix-ui/react-focus-scope': [ '1.3.1' ],
+458 silly audit   '@radix-ui/react-id': [ '1.1.4' ],
+458 silly audit   '@radix-ui/react-portal': [ '1.2.0' ],
+458 silly audit   '@radix-ui/react-presence': [ '1.1.11' ],
+458 silly audit   '@radix-ui/react-primitive': [ '2.2.0' ],
+458 silly audit   '@radix-ui/react-use-controllable-state': [ '1.3.0' ],
+458 silly audit   '@radix-ui/react-use-layout-effect': [ '1.1.4' ],
+458 silly audit   'aria-hidden': [ '1.2.6' ],
+458 silly audit   'react-remove-scroll': [ '2.7.2' ],
+458 silly audit   '@radix-ui/react-use-callback-ref': [ '1.1.5' ],
+458 silly audit   '@radix-ui/react-use-effect-event': [ '0.0.5' ],
+458 silly audit   '@radix-ui/number': [ '1.1.3' ],
+458 silly audit   '@radix-ui/react-collection': [ '1.2.0' ],
+458 silly audit   '@radix-ui/react-direction': [ '1.2.0' ],
+458 silly audit   '@radix-ui/react-popper': [ '1.4.0' ],
+458 silly audit   '@radix-ui/react-visually-hidden': [ '1.2.13' ],
+458 silly audit   '@floating-ui/react-dom': [ '2.1.9' ],
+458 silly audit   '@radix-ui/react-arrow': [ '1.1.17' ],
+458 silly audit   '@radix-ui/react-use-rect': [ '1.1.4' ],
+458 silly audit   '@radix-ui/react-use-size': [ '1.1.5' ],
+458 silly audit   '@radix-ui/rect': [ '1.1.3' ],
+458 silly audit   '@floating-ui/dom': [ '1.8.0' ],
+458 silly audit   '@floating-ui/core': [ '1.8.0' ],
+458 silly audit   '@floating-ui/utils': [ '0.2.12' ],
+458 silly audit   '@radix-ui/react-roving-focus': [ '1.2.1' ],
+458 silly audit   '@radix-ui/react-use-is-hydrated': [ '0.1.3' ],
+458 silly audit   'react-remove-scroll-bar': [ '2.3.8' ],
+458 silly audit   'react-style-singleton': [ '2.2.3' ],
+458 silly audit   'use-callback-ref': [ '1.3.3' ],
+458 silly audit   'use-sidecar': [ '1.1.3' ],
+458 silly audit   'get-nonce': [ '1.0.1' ],
+458 silly audit   'detect-node-es': [ '1.1.0' ],
+458 silly audit   '@emnapi/core': [ '1.11.3' ],
+458 silly audit   '@emnapi/wasi-threads': [ '1.2.3' ],
+458 silly audit   '@napi-rs/wasm-runtime': [ '1.2.2' ],
+458 silly audit   '@tybys/wasm-util': [ '0.10.3' ]
+458 silly audit }
+459 http cache lucide-react@https://registry.npmjs.org/lucide-react/-/lucide-react-1.70.0.tgz 0ms (cache hit)
+460 http cache @radix-ui/react-tabs@https://registry.npmjs.org/@radix-ui/react-tabs/-/react-tabs-1.2.1.tgz 0ms (cache hit)
+461 silly tarball no local data for lucide-react@https://registry.npmjs.org/lucide-react/-/lucide-react-1.70.0.tgz. Extracting by manifest.
+462 silly tarball no local data for @radix-ui/react-tabs@https://registry.npmjs.org/@radix-ui/react-tabs/-/react-tabs-1.2.1.tgz. Extracting by manifest.
+463 http fetch GET 200 https://registry.npmjs.org/@radix-ui/react-tabs/-/react-tabs-1.2.1.tgz 84ms (cache miss)
+464 http fetch POST 200 https://registry.npmjs.org/-/npm/v1/security/advisories/bulk 217ms
+465 silly audit report {
+465 silly audit report   minimatch: [
+465 silly audit report     {
+465 silly audit report       id: 1244623,
+465 silly audit report       url: 'https://github.com/advisories/GHSA-g3hv-75wg-m249',
+465 silly audit report       title: 'minimatch has potential denial of service via globparts amplification',
+465 silly audit report       severity: 'moderate',
+465 silly audit report       vulnerable_versions: '>=7.0.0 <11.0.1',
+465 silly audit report       cwe: [Array],
+465 silly audit report       cvss: [Object]
+465 silly audit report     }
+465 silly audit report   ]
+465 silly audit report }
+466 silly packumentCache corgi:https://registry.npmjs.org/minimatch cache-miss
+467 http fetch GET 200 https://registry.npmjs.org/minimatch 29ms (cache miss)
+468 silly packumentCache corgi:https://registry.npmjs.org/minimatch set size:undefined disposed:false
+469 silly packumentCache corgi:https://registry.npmjs.org/@typescript-eslint%2ftypescript-estree cache-miss
+470 http fetch GET 200 https://registry.npmjs.org/@typescript-eslint%2ftypescript-estree 235ms (cache miss)
+471 silly packumentCache corgi:https://registry.npmjs.org/@typescript-eslint%2ftypescript-estree set size:undefined disposed:false
+472 silly packumentCache corgi:https://registry.npmjs.org/@typescript-eslint%2fparser cache-miss
+473 silly packumentCache corgi:https://registry.npmjs.org/@typescript-eslint%2ftype-utils cache-miss
+474 silly packumentCache corgi:https://registry.npmjs.org/@typescript-eslint%2futils cache-miss
+475 silly packumentCache corgi:https://registry.npmjs.org/typescript-eslint cache-miss
+476 http fetch GET 200 https://registry.npmjs.org/typescript-eslint 254ms (cache miss)
+477 silly packumentCache corgi:https://registry.npmjs.org/typescript-eslint set size:undefined disposed:false
+478 http fetch GET 200 https://registry.npmjs.org/@typescript-eslint%2ftype-utils 1375ms (cache miss)
+479 silly packumentCache corgi:https://registry.npmjs.org/@typescript-eslint%2ftype-utils set size:undefined disposed:false
+480 http fetch GET 200 https://registry.npmjs.org/@typescript-eslint%2futils 9116ms (cache miss)
+481 silly packumentCache corgi:https://registry.npmjs.org/@typescript-eslint%2futils set size:undefined disposed:false
+482 http fetch GET 200 https://registry.npmjs.org/@typescript-eslint%2fparser 11211ms (cache miss)
+483 silly packumentCache corgi:https://registry.npmjs.org/@typescript-eslint%2fparser set size:undefined disposed:false
+484 silly packumentCache corgi:https://registry.npmjs.org/eslint-config-next cache-miss
+485 http fetch GET 200 https://registry.npmjs.org/eslint-config-next 123ms (cache miss)
+486 silly packumentCache corgi:https://registry.npmjs.org/eslint-config-next set size:undefined disposed:false
+487 silly packumentCache corgi:https://registry.npmjs.org/@typescript-eslint%2feslint-plugin cache-miss
+488 http fetch GET 200 https://registry.npmjs.org/@typescript-eslint%2feslint-plugin 358ms (cache miss)
+489 silly packumentCache corgi:https://registry.npmjs.org/@typescript-eslint%2feslint-plugin set size:undefined disposed:false
+490 http fetch GET 200 https://registry.npmjs.org/lucide-react/-/lucide-react-1.70.0.tgz 45914ms (cache miss)
+491 silly ADD node_modules/@radix-ui/react-tabs
+492 silly REMOVE node_modules/yoctocolors
+493 silly REMOVE node_modules/yocto-spinner
+494 silly REMOVE node_modules/wsl-utils
+495 silly REMOVE node_modules/validate-npm-package-name
+496 silly REMOVE node_modules/util-deprecate
+497 silly REMOVE node_modules/universalify
+498 silly REMOVE node_modules/unicorn-magic
+499 silly REMOVE node_modules/undici
+500 silly REMOVE node_modules/type-fest
+501 silly REMOVE node_modules/ts-morph
+502 silly REMOVE node_modules/tiny-invariant
+503 silly REMOVE node_modules/systeminformation
+504 silly REMOVE node_modules/strip-final-newline
+505 silly REMOVE node_modules/strip-ansi
+506 silly REMOVE node_modules/stringify-object
+507 silly REMOVE node_modules/stringify-object/node_modules/is-obj
+508 silly REMOVE node_modules/string-width
+509 silly REMOVE node_modules/string-width/node_modules/strip-ansi
+510 silly REMOVE node_modules/string-width/node_modules/emoji-regex
+511 silly REMOVE node_modules/string-width/node_modules/ansi-regex
+512 silly REMOVE node_modules/stdin-discarder
+513 silly REMOVE node_modules/source-map
+514 silly REMOVE node_modules/socks
+515 silly REMOVE node_modules/smart-buffer
+516 silly REMOVE node_modules/sisteransi
+517 silly REMOVE node_modules/signal-exit
+518 silly REMOVE node_modules/shadcn
+519 silly REMOVE node_modules/shadcn/node_modules/tsconfig-paths
+520 silly REMOVE node_modules/shadcn/node_modules/glob-parent
+521 silly REMOVE node_modules/shadcn/node_modules/fast-glob
+522 silly REMOVE node_modules/run-applescript
+523 silly REMOVE node_modules/restore-cursor
+524 silly REMOVE node_modules/restore-cursor/node_modules/onetime
+525 silly REMOVE node_modules/require-from-string
+526 silly REMOVE node_modules/recast
+527 silly REMOVE node_modules/prompts
+528 silly REMOVE node_modules/prompts/node_modules/kleur
+529 silly REMOVE node_modules/pretty-ms
+530 silly REMOVE node_modules/powershell-utils
+531 silly REMOVE node_modules/postcss-selector-parser
+532 silly REMOVE node_modules/pkg-up
+533 silly REMOVE node_modules/pkg-up/node_modules/path-exists
+534 silly REMOVE node_modules/pkg-up/node_modules/p-locate
+535 silly REMOVE node_modules/pkg-up/node_modules/p-limit
+536 silly REMOVE node_modules/pkg-up/node_modules/locate-path
+537 silly REMOVE node_modules/pkg-up/node_modules/find-up
+538 silly REMOVE node_modules/path-browserify
+539 silly REMOVE node_modules/parse-ms
+540 silly REMOVE node_modules/p-try
+541 silly REMOVE node_modules/ora
+542 silly REMOVE node_modules/ora/node_modules/strip-ansi
+543 silly REMOVE node_modules/ora/node_modules/chalk
+544 silly REMOVE node_modules/ora/node_modules/ansi-regex
+545 silly REMOVE node_modules/open
+546 silly REMOVE node_modules/onetime
+547 silly REMOVE node_modules/onetime/node_modules/mimic-fn
+548 silly REMOVE node_modules/object-treeify
+549 silly REMOVE node_modules/npm-run-path
+550 silly REMOVE node_modules/npm-run-path/node_modules/path-key
+551 silly REMOVE node_modules/mimic-function
+552 silly REMOVE node_modules/mimic-fn
+553 silly REMOVE node_modules/merge-stream
+554 silly CHANGE node_modules/lucide-react
+555 silly REMOVE node_modules/log-symbols
+556 silly REMOVE node_modules/log-symbols/node_modules/is-unicode-supported
+557 silly REMOVE node_modules/log-symbols/node_modules/chalk
+558 silly REMOVE node_modules/kleur
+559 silly REMOVE node_modules/jsonfile
+560 silly REMOVE node_modules/json-schema-typed
+561 silly REMOVE node_modules/is-wsl
+562 silly REMOVE node_modules/is-unicode-supported
+563 silly REMOVE node_modules/is-stream
+564 silly REMOVE node_modules/is-regexp
+565 silly REMOVE node_modules/is-plain-obj
+566 silly REMOVE node_modules/is-obj
+567 silly REMOVE node_modules/is-interactive
+568 silly REMOVE node_modules/is-inside-container
+569 silly REMOVE node_modules/is-in-ssh
+570 silly REMOVE node_modules/is-docker
+571 silly REMOVE node_modules/ip-address
+572 silly REMOVE node_modules/human-signals
+573 silly REMOVE node_modules/get-stream
+574 silly REMOVE node_modules/get-own-enumerable-keys
+575 silly REMOVE node_modules/get-east-asian-width
+576 silly REMOVE node_modules/fuzzysort
+577 silly REMOVE node_modules/fs-extra
+578 silly REMOVE node_modules/figures
+579 silly REMOVE node_modules/fast-uri
+580 silly REMOVE node_modules/execa
+581 silly REMOVE node_modules/esprima
+582 silly REMOVE node_modules/env-paths
+583 silly REMOVE node_modules/enquirer
+584 silly REMOVE node_modules/dotenv
+585 silly REMOVE node_modules/dot-prop
+586 silly REMOVE node_modules/diff
+587 silly REMOVE node_modules/define-lazy-prop
+588 silly REMOVE node_modules/default-browser-id
+589 silly REMOVE node_modules/default-browser
+590 silly REMOVE node_modules/deepmerge
+591 silly REMOVE node_modules/dedent
+592 silly REMOVE node_modules/debounce-fn
+593 silly REMOVE node_modules/cssesc
+594 silly REMOVE node_modules/conf
+595 silly REMOVE node_modules/conf/node_modules/semver
+596 silly REMOVE node_modules/conf/node_modules/json-schema-traverse
+597 silly REMOVE node_modules/conf/node_modules/ajv
+598 silly REMOVE node_modules/commander
+599 silly REMOVE node_modules/code-block-writer
+600 silly REMOVE node_modules/cn
+601 silly REMOVE node_modules/cli-spinners
+602 silly REMOVE node_modules/cli-cursor
+603 silly REMOVE node_modules/bundle-name
+604 silly REMOVE node_modules/atomically
+605 silly REMOVE node_modules/ast-types
+606 silly REMOVE node_modules/ansi-regex
+607 silly REMOVE node_modules/ansi-colors
+608 silly REMOVE node_modules/ajv-formats
+609 silly REMOVE node_modules/ajv-formats/node_modules/json-schema-traverse
+610 silly REMOVE node_modules/ajv-formats/node_modules/ajv
+611 silly REMOVE node_modules/@types/validate-npm-package-name
+612 silly REMOVE node_modules/@ts-morph/common
+613 silly REMOVE node_modules/@ts-morph/common/node_modules/minimatch
+614 silly REMOVE node_modules/@ts-morph/common/node_modules/glob-parent
+615 silly REMOVE node_modules/@ts-morph/common/node_modules/fast-glob
+616 silly REMOVE node_modules/@ts-morph/common/node_modules/brace-expansion
+617 silly REMOVE node_modules/@ts-morph/common/node_modules/balanced-match
+618 silly REMOVE node_modules/@sindresorhus/merge-streams
+619 silly REMOVE node_modules/@shadcn/registry
+620 silly REMOVE node_modules/@shadcn/registry/node_modules/tsconfig-paths
+621 silly REMOVE node_modules/@shadcn/registry/node_modules/glob-parent
+622 silly REMOVE node_modules/@shadcn/registry/node_modules/fast-glob
+623 silly REMOVE node_modules/@sec-ant/readable-stream
+624 silly REMOVE node_modules/@radix-ui/react-separator
+625 silly REMOVE node_modules/@radix-ui/react-scroll-area
+626 silly REMOVE node_modules/@radix-ui/react-menu
+627 silly REMOVE node_modules/@radix-ui/react-dropdown-menu
+628 silly REMOVE node_modules/@radix-ui/react-avatar
+629 silly REMOVE node_modules/@modelcontextprotocol/server
+630 silly REMOVE node_modules/@modelcontextprotocol/core
+631 silly REMOVE node_modules/@dotenvx/primitives
+632 silly REMOVE node_modules/@dotenvx/dotenvx
+633 silly REMOVE node_modules/@dotenvx/dotenvx/node_modules/which
+634 silly REMOVE node_modules/@dotenvx/dotenvx/node_modules/strip-final-newline
+635 silly REMOVE node_modules/@dotenvx/dotenvx/node_modules/signal-exit
+636 silly REMOVE node_modules/@dotenvx/dotenvx/node_modules/picomatch
+637 silly REMOVE node_modules/@dotenvx/dotenvx/node_modules/open
+638 silly REMOVE node_modules/@dotenvx/dotenvx/node_modules/npm-run-path
+639 silly REMOVE node_modules/@dotenvx/dotenvx/node_modules/isexe
+640 silly REMOVE node_modules/@dotenvx/dotenvx/node_modules/is-wsl
+641 silly REMOVE node_modules/@dotenvx/dotenvx/node_modules/is-stream
+642 silly REMOVE node_modules/@dotenvx/dotenvx/node_modules/is-docker
+643 silly REMOVE node_modules/@dotenvx/dotenvx/node_modules/human-signals
+644 silly REMOVE node_modules/@dotenvx/dotenvx/node_modules/get-stream
+645 silly REMOVE node_modules/@dotenvx/dotenvx/node_modules/fdir
+646 silly REMOVE node_modules/@dotenvx/dotenvx/node_modules/execa
+647 silly REMOVE node_modules/@dotenvx/dotenvx/node_modules/define-lazy-prop
+648 silly REMOVE node_modules/@dotenvx/dotenvx/node_modules/commander
+649 silly REMOVE node_modules/@babel/preset-typescript
+650 silly REMOVE node_modules/@babel/plugin-transform-typescript
+651 silly REMOVE node_modules/@babel/plugin-transform-modules-commonjs
+652 silly REMOVE node_modules/@babel/plugin-syntax-typescript
+653 silly REMOVE node_modules/@babel/plugin-syntax-jsx
+654 silly REMOVE node_modules/@babel/helper-skip-transparent-expression-wrappers
+655 silly REMOVE node_modules/@babel/helper-replace-supers
+656 silly REMOVE node_modules/@babel/helper-plugin-utils
+657 silly REMOVE node_modules/@babel/helper-optimise-call-expression
+658 silly REMOVE node_modules/@babel/helper-member-expression-to-functions
+659 silly REMOVE node_modules/@babel/helper-create-class-features-plugin
+660 silly REMOVE node_modules/@babel/helper-annotate-as-pure
+661 verbose cwd C:\Users\pedro\OneDrive\Documentos\GitHub\HartBook\frontEnd\hart-book
+662 verbose os Windows_NT 10.0.26300
+663 verbose node v24.11.1
+664 verbose npm  v11.10.0
+665 notice
+665 notice New minor version of npm available! 11.10.0 -> 11.21.2
+665 notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.2
+665 notice To update run: npm install -g npm@11.21.2
+665 notice  { force: true, Symbol(proc-log.meta): true }
+666 verbose exit 0
+667 info ok
