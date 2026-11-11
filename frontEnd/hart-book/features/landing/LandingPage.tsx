@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Icons } from '@/features/shared/ui/icons';
+import { Icons } from '../shared/ui/icons';
 
 export function LandingPage() {
   return (
@@ -137,7 +137,7 @@ export function LandingPage() {
 
       {/* Footer */}
       <footer className="border-t border-slate-200 bg-white py-8 px-6 text-center text-xs text-slate-400">
-        <p>&copy; {new Date().getFullYear()} HartBook. Todos os direitos reservados.</p>
+        <p>@ 2026 HartBook. Todos os direitos reservados.</p>
       </footer>
     </div>
   );
