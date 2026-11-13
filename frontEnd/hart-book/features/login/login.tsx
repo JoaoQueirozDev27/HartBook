@@ -39,7 +39,7 @@ export default function LoginElement() {
 
     try {
       // Simulate API call
-      await new Promise((resolve) => setTimeout(resolve, 1500));
+      //await new Promise((resolve) => setTimeout(resolve, 1500));
       
       // TODO: Replace with actual API call
       // const response = await fetch('/api/auth/login', {
@@ -75,7 +75,7 @@ export default function LoginElement() {
               className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm flex items-center gap-2"
               role="alert"
             >
-              <Icons.MessageSquare className="w-4 h-4 flex-shrink-0" />
+              <Icons.MessageSquare className="w-4 h-4 shrink-0" />
               <span>{submitError}</span>
             </div>
           )}

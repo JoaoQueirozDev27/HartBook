@@ -1,24 +1,11 @@
 'use client';
 
-import React from 'react';
 import { Icons } from '@/features/shared/ui/icons';
-import { Chapter } from '@/types/editor';
+import { useSidebar } from '../context/SidebarContext';
 
-interface EditorSidebarProps {
-  chapters: Chapter[];
-  activeChapterId: number;
-  onSelectChapter: (id: number) => void;
-  onAddChapter: () => void;
-  bookTitle: string;
-}
+export function EditorSidebar() {
+  const { chapters, activeChapterId, bookTitle, setActiveChapterId, handleAddChapter } = useSidebar();
 
-export function EditorSidebar({
-  chapters,
-  activeChapterId,
-  onSelectChapter,
-  onAddChapter,
-  bookTitle,
-}: EditorSidebarProps) {
   return (
     <aside className="w-64 bg-slate-50 border-r border-slate-200 flex flex-col justify-between transition-all duration-300 select-none">
       {/* Top Part: Workspace Tree */}
@@ -27,7 +14,7 @@ export function EditorSidebar({
           <span>MEUS EBOOKS</span>
           <button
             type="button"
-            onClick={onAddChapter}
+            onClick={handleAddChapter}
             title="Criar novo capítulo"
             className="hover:text-slate-800"
           >
@@ -49,7 +36,7 @@ export function EditorSidebar({
               <button
                 key={chapter.id}
                 type="button"
-                onClick={() => onSelectChapter(chapter.id)}
+                onClick={() => setActiveChapterId(chapter.id)}
                 className={`w-full flex items-center gap-2 text-sm px-2 py-1.5 mr-3 rounded-md cursor-pointer transition-colors text-left ${
                   activeChapterId === chapter.id
                     ? 'bg-indigo-50 text-indigo-700 font-medium'
@@ -63,7 +50,7 @@ export function EditorSidebar({
 
             <button
               type="button"
-              onClick={onAddChapter}
+              onClick={handleAddChapter}
               className="w-full flex items-center gap-2 text-sm text-slate-500 hover:bg-slate-200/50 px-2 py-1.5 mr-3 rounded-md cursor-pointer transition-colors mt-1 text-left"
             >
               <Icons.Plus />

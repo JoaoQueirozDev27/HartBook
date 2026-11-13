@@ -1,12 +1,12 @@
 'use client';
 
-import React, { useState } from 'react';
-import { EditorSidebar } from './components/EditorSidebar';
+import { useState } from 'react';
 import { EditorNavbar } from './components/EditorNavbar';
 import { EditorDocument } from './components/EditorDocument';
 import { EditorPropertiesPanel } from './components/EditorPropertiesPanel';
 import { EditorAiChat } from './components/EditorAiChat';
 import { Chapter, EbookProperties, ChatMessage } from '@/types/editor';
+import { SidebarProvider, useSidebar } from './context/SidebarContext';
 
 const INITIAL_PROPERTIES: EbookProperties = {
   tema: 'Tecnologia & Programação',
@@ -22,11 +22,10 @@ const INITIAL_CHAPTERS: Chapter[] = [
   { id: 3, title: 'Microsserviços' },
 ];
 
-export function EbookEditor() {
+function EbookEditorInner() {
+  const { chapters, activeChapterId, setActiveChapterId, setChapters, handleAddChapter } = useSidebar();
   const [title, setTitle] = useState('O Guia Definitivo de Arquitetura de Software');
   const [properties, setProperties] = useState<EbookProperties>(INITIAL_PROPERTIES);
-  const [chapters, setChapters] = useState<Chapter[]>(INITIAL_CHAPTERS);
-  const [activeChapterId, setActiveChapterId] = useState<number>(1);
   const [showProperties, setShowProperties] = useState<boolean>(false);
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([
     {
@@ -38,20 +37,10 @@ export function EbookEditor() {
 
   const activeChapter = chapters.find((c) => c.id === activeChapterId) || chapters[0];
 
-  const handleAddChapter = () => {
-    const newId = chapters.length > 0 ? Math.max(...chapters.map((c) => c.id)) + 1 : 1;
-    const newChapter: Chapter = {
-      id: newId,
-      title: `Capítulo ${newId}`,
-    };
-    setChapters([...chapters, newChapter]);
-    setActiveChapterId(newId);
-  };
-
   const handleChapterTitleChange = (newTitle: string) => {
     if (!newTitle.trim()) return;
-    setChapters((prev) =>
-      prev.map((chap) => (chap.id === activeChapterId ? { ...chap, title: newTitle } : chap))
+    setChapters((prev: Chapter[]) =>
+      prev.map((chap: Chapter) => (chap.id === activeChapterId ? { ...chap, title: newTitle } : chap))
     );
   };
 
@@ -77,15 +66,6 @@ export function EbookEditor() {
 
   return (
     <div className="flex h-screen w-full bg-white font-sans text-slate-900 overflow-hidden selection:bg-indigo-100">
-      {/* Sidebar Esquerda: Navegação e Capítulos */}
-      <EditorSidebar
-        chapters={chapters}
-        activeChapterId={activeChapterId}
-        onSelectChapter={setActiveChapterId}
-        onAddChapter={handleAddChapter}
-        bookTitle={title}
-      />
-
       {/* Área Central: Navbar e Documento A4 */}
       <main className="flex-1 flex flex-col relative h-full bg-slate-100 shadow-[inset_0_0_15px_rgba(0,0,0,0.03)] z-0 min-w-0">
         <EditorNavbar
@@ -116,4 +96,8 @@ export function EbookEditor() {
       </aside>
     </div>
   );
+}
+
+export function EbookEditor() {
+  return <EbookEditorInner />
 }
