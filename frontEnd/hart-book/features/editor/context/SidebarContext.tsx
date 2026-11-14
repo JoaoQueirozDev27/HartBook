@@ -3,14 +3,31 @@
 import React, { createContext, useContext, useState, useCallback, ReactNode } from 'react';
 import { Chapter } from '@/types/editor';
 
+export interface Book {
+  id: number;
+  title: string;
+  chapters: Chapter[];
+}
+
 interface SidebarContextType {
+  books: Book[];
+  activeBookId: number;
   chapters: Chapter[];
   activeChapterId: number;
   bookTitle: string;
+  setBooks: React.Dispatch<React.SetStateAction<Book[]>>;
+  setActiveBookId: React.Dispatch<React.SetStateAction<number>>;
   setChapters: React.Dispatch<React.SetStateAction<Chapter[]>>;
   setActiveChapterId: React.Dispatch<React.SetStateAction<number>>;
   setBookTitle: React.Dispatch<React.SetStateAction<string>>;
-  handleAddChapter: () => void;
+  handleAddBook: () => void;
+  handleDeleteBook: (id: number) => void;
+  handleAddChapter: (targetBookId?: number) => void;
+  handleDeleteChapter: (id: number, targetBookId?: number) => void;
+  handleDuplicateChapter: (id: number, targetBookId?: number) => void;
+  isCollapsed: boolean;
+  setIsCollapsed: React.Dispatch<React.SetStateAction<boolean>>;
+  toggleSidebar: () => void;
 }
 
 const SidebarContext = createContext<SidebarContextType | null>(null);
@@ -21,34 +38,178 @@ interface SidebarProviderProps {
 }
 
 export function SidebarProvider({ children, initialChapters = [] }: SidebarProviderProps) {
-  const [chapters, setChapters] = useState<Chapter[]>(initialChapters.length > 0 ? initialChapters : [
+  const defaultInitialChapters: Chapter[] = initialChapters.length > 0 ? initialChapters : [
     { id: 1, title: 'Introdução à Arquitetura' },
     { id: 2, title: 'Padrões de Projeto' },
     { id: 3, title: 'Microsserviços' },
-  ]);
-  const [activeChapterId, setActiveChapterId] = useState<number>(1);
-  const [bookTitle, setBookTitle] = useState('O Guia Definitivo de Arquitetura de Software');
+  ];
 
-  const handleAddChapter = useCallback(() => {
-    const newId = chapters.length > 0 ? Math.max(...chapters.map((c) => c.id)) + 1 : 1;
-    const newChapter: Chapter = {
-      id: newId,
-      title: `Capítulo ${newId}`,
-    };
-    setChapters((prev) => [...prev, newChapter]);
-    setActiveChapterId(newId);
-  }, [chapters.length]);
+  const [books, setBooks] = useState<Book[]>([
+    {
+      id: 1,
+      title: 'O Guia Definitivo de Arquitetura de Software',
+      chapters: defaultInitialChapters,
+    },
+  ]);
+  const [activeBookId, setActiveBookId] = useState<number>(1);
+  const [activeChapterId, setActiveChapterId] = useState<number>(1);
+  const [isCollapsed, setIsCollapsed] = useState<boolean>(false);
+
+  // Livro ativo
+  const activeBook = books.find((b) => b.id === activeBookId) || books[0];
+  const chapters = activeBook ? activeBook.chapters : [];
+  const bookTitle = activeBook ? activeBook.title : '';
+
+  const toggleSidebar = useCallback(() => {
+    setIsCollapsed((prev) => !prev);
+  }, []);
+
+  const setBookTitle = useCallback((newTitle: string | React.SetStateAction<string>) => {
+    setBooks((prevBooks) =>
+      prevBooks.map((b) => {
+        if (b.id === activeBookId) {
+          const updatedTitle = typeof newTitle === 'function' ? newTitle(b.title) : newTitle;
+          return { ...b, title: updatedTitle };
+        }
+        return b;
+      })
+    );
+  }, [activeBookId]);
+
+  const setChapters = useCallback((newChapters: Chapter[] | React.SetStateAction<Chapter[]>) => {
+    setBooks((prevBooks) =>
+      prevBooks.map((b) => {
+        if (b.id === activeBookId) {
+          const updated = typeof newChapters === 'function' ? newChapters(b.chapters) : newChapters;
+          return { ...b, chapters: updated };
+        }
+        return b;
+      })
+    );
+  }, [activeBookId]);
+
+  // Adicionar novo Ebook
+  const handleAddBook = useCallback(() => {
+    setBooks((prev) => {
+      const newBookId = prev.length > 0 ? Math.max(...prev.map((b) => b.id)) + 1 : 1;
+      const initialBookChapters: Chapter[] = [
+        { id: 1, title: 'Capítulo 1: Introdução' },
+        { id: 2, title: 'Capítulo 2: Primeiros Passos' },
+        { id: 3, title: 'Capítulo 3: Desenvolvimento' },
+      ];
+      const newBook: Book = {
+        id: newBookId,
+        title: `Novo Ebook ${newBookId}`,
+        chapters: initialBookChapters,
+      };
+      setActiveBookId(newBookId);
+      setActiveChapterId(1);
+      return [...prev, newBook];
+    });
+  }, []);
+
+  const handleDeleteBook = useCallback((bookIdToDelete: number) => {
+    setBooks((prev) => {
+      if (prev.length <= 1) return prev;
+      const updated = prev.filter((b) => b.id !== bookIdToDelete);
+      return updated;
+    });
+    setActiveBookId((prevActive) => {
+      if (prevActive === bookIdToDelete) {
+        const remaining = books.filter((b) => b.id !== bookIdToDelete);
+        const nextBook = remaining[0];
+        if (nextBook) {
+          setActiveChapterId(nextBook.chapters[0]?.id || 1);
+          return nextBook.id;
+        }
+      }
+      return prevActive;
+    });
+  }, [books]);
+
+  // Adicionar capítulo a um livro
+  const handleAddChapter = useCallback((targetBookId?: number) => {
+    const bookId = targetBookId ?? activeBookId;
+    setBooks((prevBooks) =>
+      prevBooks.map((b) => {
+        if (b.id === bookId) {
+          const newChapId = b.chapters.length > 0 ? Math.max(...b.chapters.map((c) => c.id)) + 1 : 1;
+          const newChapter: Chapter = {
+            id: newChapId,
+            title: `Capítulo ${newChapId}`,
+          };
+          if (b.id === activeBookId) {
+            setActiveChapterId(newChapId);
+          }
+          return { ...b, chapters: [...b.chapters, newChapter] };
+        }
+        return b;
+      })
+    );
+  }, [activeBookId]);
+
+  const handleDeleteChapter = useCallback((id: number, targetBookId?: number) => {
+    const bookId = targetBookId ?? activeBookId;
+    setBooks((prevBooks) =>
+      prevBooks.map((b) => {
+        if (b.id === bookId) {
+          if (b.chapters.length <= 1) return b;
+          const remaining = b.chapters.filter((c) => c.id !== id);
+          if (b.id === activeBookId && activeChapterId === id) {
+            const nextActive = remaining[0]?.id || 1;
+            setActiveChapterId(nextActive);
+          }
+          return { ...b, chapters: remaining };
+        }
+        return b;
+      })
+    );
+  }, [activeBookId, activeChapterId]);
+
+  const handleDuplicateChapter = useCallback((id: number, targetBookId?: number) => {
+    const bookId = targetBookId ?? activeBookId;
+    setBooks((prevBooks) =>
+      prevBooks.map((b) => {
+        if (b.id === bookId) {
+          const chapterToDupe = b.chapters.find((c) => c.id === id);
+          if (!chapterToDupe) return b;
+          const newChapId = b.chapters.length > 0 ? Math.max(...b.chapters.map((c) => c.id)) + 1 : 1;
+          const newChapter: Chapter = {
+            ...chapterToDupe,
+            id: newChapId,
+            title: `${chapterToDupe.title} (Cópia)`,
+          };
+          if (b.id === activeBookId) {
+            setActiveChapterId(newChapId);
+          }
+          return { ...b, chapters: [...b.chapters, newChapter] };
+        }
+        return b;
+      })
+    );
+  }, [activeBookId]);
 
   return (
     <SidebarContext.Provider
       value={{
+        books,
+        activeBookId,
         chapters,
         activeChapterId,
         bookTitle,
+        setBooks,
+        setActiveBookId,
         setChapters,
         setActiveChapterId,
         setBookTitle,
+        handleAddBook,
+        handleDeleteBook,
         handleAddChapter,
+        handleDeleteChapter,
+        handleDuplicateChapter,
+        isCollapsed,
+        setIsCollapsed,
+        toggleSidebar,
       }}
     >
       {children}
