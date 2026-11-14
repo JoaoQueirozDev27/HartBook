@@ -1,7 +1,7 @@
 'use client';
 
 import { Icons } from '@/features/shared/ui/icons';
-import { useSidebar } from '../context/SidebarContext';
+import { useSidebar } from '@/features/editor/context/SidebarContext';
 
 export function EditorSidebar() {
   const { chapters, activeChapterId, bookTitle, setActiveChapterId, handleAddChapter } = useSidebar();

@@ -6,7 +6,7 @@ import { EditorDocument } from './components/EditorDocument';
 import { EditorPropertiesPanel } from './components/EditorPropertiesPanel';
 import { EditorAiChat } from './components/EditorAiChat';
 import { Chapter, EbookProperties, ChatMessage } from '@/types/editor';
-import { SidebarProvider, useSidebar } from './context/SidebarContext';
+import { useSidebar } from './context/SidebarContext';
 
 const INITIAL_PROPERTIES: EbookProperties = {
   tema: 'Tecnologia & Programação',
@@ -16,14 +16,8 @@ const INITIAL_PROPERTIES: EbookProperties = {
   cores: 'Tema Dark (Azul e Cinza)',
 };
 
-const INITIAL_CHAPTERS: Chapter[] = [
-  { id: 1, title: 'Introdução à Arquitetura' },
-  { id: 2, title: 'Padrões de Projeto' },
-  { id: 3, title: 'Microsserviços' },
-];
-
 function EbookEditorInner() {
-  const { chapters, activeChapterId, setActiveChapterId, setChapters, handleAddChapter } = useSidebar();
+  const { chapters, activeChapterId, setChapters } = useSidebar();
   const [title, setTitle] = useState('O Guia Definitivo de Arquitetura de Software');
   const [properties, setProperties] = useState<EbookProperties>(INITIAL_PROPERTIES);
   const [showProperties, setShowProperties] = useState<boolean>(false);

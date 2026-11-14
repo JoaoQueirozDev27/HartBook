@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import { SidebarProvider } from '@/features/editor/context/SidebarContext';
-import { EditorSidebar } from '@/features/editor/components/EditorSidebar';
+import { EditorSidebar } from '@/features/shared/ui';
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
