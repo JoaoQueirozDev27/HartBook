@@ -9,17 +9,21 @@ export interface Book {
   chapters: Chapter[];
 }
 
+export type ActiveView = 'home' | 'books';
+
 interface SidebarContextType {
   books: Book[];
   activeBookId: number;
   chapters: Chapter[];
   activeChapterId: number;
   bookTitle: string;
+  activeView: ActiveView;
   setBooks: React.Dispatch<React.SetStateAction<Book[]>>;
   setActiveBookId: React.Dispatch<React.SetStateAction<number>>;
   setChapters: React.Dispatch<React.SetStateAction<Chapter[]>>;
   setActiveChapterId: React.Dispatch<React.SetStateAction<number>>;
   setBookTitle: React.Dispatch<React.SetStateAction<string>>;
+  setActiveView: React.Dispatch<React.SetStateAction<ActiveView>>;
   handleAddBook: () => void;
   handleDeleteBook: (id: number) => void;
   handleAddChapter: (targetBookId?: number) => void;
@@ -51,8 +55,9 @@ export function SidebarProvider({ children, initialChapters = [] }: SidebarProvi
       chapters: defaultInitialChapters,
     },
   ]);
-  const [activeBookId, setActiveBookId] = useState<number>(1);
+  const [activeBookId, setActiveBookId] = useState<number>(0);
   const [activeChapterId, setActiveChapterId] = useState<number>(1);
+  const [activeView, setActiveView] = useState<ActiveView>('books');
   const [isCollapsed, setIsCollapsed] = useState<boolean>(false);
 
   // Livro ativo
@@ -197,11 +202,13 @@ export function SidebarProvider({ children, initialChapters = [] }: SidebarProvi
         chapters,
         activeChapterId,
         bookTitle,
+        activeView,
         setBooks,
         setActiveBookId,
         setChapters,
         setActiveChapterId,
         setBookTitle,
+        setActiveView,
         handleAddBook,
         handleDeleteBook,
         handleAddChapter,

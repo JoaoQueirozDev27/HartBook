@@ -1,10 +1,12 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
+import { useRouter } from 'next/navigation';
 import { Icons } from '@/features/shared/ui/icons';
 import { useSidebar } from '@/features/editor/context/SidebarContext';
 
 export function EditorSidebar() {
+  const router = useRouter();
   const {
     books,
     activeBookId,
@@ -12,6 +14,8 @@ export function EditorSidebar() {
     activeChapterId,
     bookTitle,
     setActiveChapterId,
+    activeView,
+    setActiveView,
     handleAddBook,
     handleDeleteBook,
     handleAddChapter,
@@ -89,18 +93,26 @@ export function EditorSidebar() {
         <div className="flex flex-col items-center gap-2 py-4 w-full flex-1">
           <button
             type="button"
-            onClick={toggleSidebar}
+            onClick={() => { router.push('/inicio'); toggleSidebar(); }}
             title="Início"
-            className="w-10 h-10 rounded-xl flex items-center justify-center text-slate-500 hover:text-slate-800 hover:bg-slate-200/60 active:scale-95 transition-all cursor-pointer"
+            className={`w-10 h-10 rounded-xl flex items-center justify-center active:scale-95 transition-all cursor-pointer ${
+              activeView === 'home'
+                ? 'text-indigo-600 bg-indigo-50/80'
+                : 'text-slate-500 hover:text-slate-800 hover:bg-slate-200/60'
+            }`}
           >
             <Icons.House className="w-4 h-4" />
           </button>
 
           <button
             type="button"
-            onClick={toggleSidebar}
+            onClick={() => { setActiveView('books'); toggleSidebar(); }}
             title={`Livros (${books.length})`}
-            className="w-10 h-10 rounded-xl flex items-center justify-center text-indigo-600 bg-indigo-50/80 hover:bg-indigo-100/70 active:scale-95 transition-all cursor-pointer relative"
+            className={`w-10 h-10 rounded-xl flex items-center justify-center active:scale-95 transition-all cursor-pointer relative ${
+              activeView === 'books'
+                ? 'text-indigo-600 bg-indigo-50/80'
+                : 'text-slate-500 hover:text-slate-800 hover:bg-slate-200/60'
+            }`}
           >
             <Icons.BookOpen className="w-4 h-4" />
             <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-indigo-600 text-xs font-bold text-white flex items-center justify-center shadow-xs">
@@ -211,10 +223,15 @@ export function EditorSidebar() {
       <div className="px-3 pt-3 pb-2 space-y-0.5 border-b border-slate-200/60">
         <button
           type="button"
-          className="w-full flex items-center gap-2 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-200/50 px-2.5 py-1.5 rounded-lg cursor-pointer transition-colors active:scale-[0.98] text-left"
+          onClick={() => router.push('/inicio')}
+          className={`w-full flex items-center gap-2 text-sm px-2.5 py-1.5 rounded-lg cursor-pointer transition-all active:scale-[0.98] text-left ${
+            activeView === 'home'
+              ? 'bg-indigo-50/80 text-indigo-600 font-semibold shadow-xs ring-1 ring-indigo-200/50'
+              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50'
+          }`}
           title="Ir para o início"
         >
-          <Icons.House className="w-4 h-4 text-slate-500" />
+          <Icons.House className={`w-4 h-4 ${activeView === 'home' ? 'text-indigo-600' : 'text-slate-500'}`} />
           <span className="font-medium">Início</span>
         </button>
 
@@ -272,6 +289,7 @@ export function EditorSidebar() {
                       if (!isExpanded) {
                         toggleBookExpanded(book.id);
                       }
+                      router.push('/editor');
                     }}
                     className={`flex items-center justify-between px-2 py-1.5 rounded-lg cursor-pointer transition-all active:scale-[0.99] group ${
                       isSelectedBook
@@ -347,6 +365,7 @@ export function EditorSidebar() {
                               onClick={() => {
                                 setActiveBookId(book.id);
                                 setActiveChapterId(chapter.id);
+                                router.push('/editor');
                               }}
                               className={`group relative flex items-center justify-between text-sm px-2.5 py-1.5 rounded-lg cursor-pointer transition-all active:scale-[0.98] ${
                                 isActive

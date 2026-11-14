@@ -48,16 +48,6 @@ export function BookCard({ title, coverImage, lastEdited, onClick, className = '
           </div>
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-out" aria-hidden="true" />
-        <div className="absolute bottom-3 left-3 right-3 opacity-0 group-hover:opacity-100 transition-all duration-300 ease-out translate-y-2 group-hover:translate-y-0">
-          <button
-            className="w-full bg-white/95 backdrop-blur-sm backdrop-saturate-150 rounded-lg px-4 py-2.5 text-sm font-medium text-slate-900 hover:bg-white transition-all duration-200 flex items-center justify-center gap-2 shadow-lg"
-            onClick={(e) => { e.stopPropagation(); e.preventDefault(); }}
-            aria-label={`Editar ${title}`}
-          >
-            <Icons.Pen className="w-4 h-4" />
-            <span>Editar</span>
-          </button>
-        </div>
         <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
           <button
             className="p-2 bg-white/80 backdrop-blur-sm rounded-full text-slate-500 hover:text-slate-700 hover:bg-white/95 transition-all duration-200"
@@ -71,7 +61,7 @@ export function BookCard({ title, coverImage, lastEdited, onClick, className = '
       <CardContent className="px-4 pb-4 pt-3">
         <h3 className="font-medium text-slate-950 truncate group-hover:text-indigo-600 transition-colors duration-200 tracking-tight leading-snug">{title}</h3>
         {lastEdited && (
-          <p className="text-xs text-slate-400 mt-1.5 tracking-wide uppercase">Editado {lastEdited}</p>
+          <p className="text-xs text-slate-400 mt-1.5 tracking-wide">Editado {lastEdited}</p>
         )}
       </CardContent>
     </Card>

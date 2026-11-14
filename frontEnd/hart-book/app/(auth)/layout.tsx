@@ -1,44 +1,47 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
+import { useEffect } from 'react';
 import { SidebarProvider } from '@/features/editor/context/SidebarContext';
+import { useSidebar } from '@/features/editor/context/SidebarContext';
 import { EditorSidebar } from '@/features/shared/ui';
 
-export default function AuthLayout({ children }: { children: React.ReactNode }) {
+function AuthLayoutContent({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const { setActiveView } = useSidebar();
 
-  // TODO: Descomentar quando implementar autenticação real
-  // useEffect(() => {
-  //   const isAuthenticated = typeof window !== 'undefined' && 
-  //     (localStorage.getItem('auth_token') || document.cookie.includes('auth_token='));
-  // 
-  //   if (!isAuthenticated) {
-  //     router.push(`/login?redirect=${encodeURIComponent(pathname)}`);
-  //   }
-  // }, [pathname, router]);
-  // 
-  // if (typeof window !== 'undefined') {
-  //   const isAuthenticated = localStorage.getItem('auth_token') || document.cookie.includes('auth_token=');
-  //   if (!isAuthenticated) {
-  //     return null;
-  //   }
-  // }
+  // Sincroniza a view ativa com a rota atual
+  useEffect(() => {
+    if (pathname === '/inicio') {
+      setActiveView('home');
+    } else if (pathname === '/editor') {
+      setActiveView('books');
+    }
+  }, [pathname, setActiveView]);
 
-  const isEditor = pathname === '/editor';
+  const showSidebar = pathname === '/editor' || pathname === '/inicio';
 
   return (
-    <SidebarProvider>
-      <div className="min-h-screen bg-slate-50 flex flex-col">
-        <div className="flex-1 flex overflow-hidden">
-          {/* Sidebar Esquerda - só aparece no editor */}
-          <EditorSidebar />
-          
-          {/* Conteúdo Principal */}
-          <main className={`flex-1 ${isEditor ? 'min-w-0' : ''}`}>
-            {children}
-          </main>
-        </div>
+    <div className="min-h-screen bg-slate-50 flex flex-col">
+      <div className="flex-1 flex overflow-hidden">
+        {/* Sidebar Esquerda - aparece no editor e no início */}
+        {showSidebar && <EditorSidebar />}
+        
+        {/* Conteúdo Principal */}
+        <main className={`flex-1 ${showSidebar ? 'min-w-0' : ''}`}>
+          {children}
+        </main>
       </div>
+    </div>
+  );
+}
+
+export default function AuthLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <SidebarProvider>
+      <AuthLayoutContent>
+        {children}
+      </AuthLayoutContent>
     </SidebarProvider>
   );
 }
