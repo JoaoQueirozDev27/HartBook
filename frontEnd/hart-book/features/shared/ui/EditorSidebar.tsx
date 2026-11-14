@@ -26,8 +26,9 @@ export function EditorSidebar() {
   } = useSidebar();
 
   // Guarda o estado de expansão de cada livro pelo seu ID (por padrão, o livro ativo começa aberto)
-  const [expandedBooks, setExpandedBooks] = useState<Record<number, boolean>>({
-    [activeBookId]: true,
+  const [expandedBooks, setExpandedBooks] = useState<Record<number, boolean>>(() => {
+    if (activeBookId === null) return {};
+    return { [activeBookId]: true };
   });
   const [searchQuery, setSearchQuery] = useState<string>('');
 

@@ -13,15 +13,15 @@ export type ActiveView = 'home' | 'books';
 
 interface SidebarContextType {
   books: Book[];
-  activeBookId: number;
+  activeBookId: number | null;
   chapters: Chapter[];
-  activeChapterId: number;
+  activeChapterId: number | null;
   bookTitle: string;
   activeView: ActiveView;
   setBooks: React.Dispatch<React.SetStateAction<Book[]>>;
-  setActiveBookId: React.Dispatch<React.SetStateAction<number>>;
+  setActiveBookId: React.Dispatch<React.SetStateAction<number | null>>;
   setChapters: React.Dispatch<React.SetStateAction<Chapter[]>>;
-  setActiveChapterId: React.Dispatch<React.SetStateAction<number>>;
+  setActiveChapterId: React.Dispatch<React.SetStateAction<number | null>>;
   setBookTitle: React.Dispatch<React.SetStateAction<string>>;
   setActiveView: React.Dispatch<React.SetStateAction<ActiveView>>;
   handleAddBook: () => void;
@@ -55,13 +55,13 @@ export function SidebarProvider({ children, initialChapters = [] }: SidebarProvi
       chapters: defaultInitialChapters,
     },
   ]);
-  const [activeBookId, setActiveBookId] = useState<number>(0);
-  const [activeChapterId, setActiveChapterId] = useState<number>(1);
+  const [activeBookId, setActiveBookId] = useState<number | null>(null);
+  const [activeChapterId, setActiveChapterId] = useState<number | null>(null);
   const [activeView, setActiveView] = useState<ActiveView>('books');
   const [isCollapsed, setIsCollapsed] = useState<boolean>(false);
 
   // Livro ativo
-  const activeBook = books.find((b) => b.id === activeBookId) || books[0];
+  const activeBook = activeBookId !== null ? books.find((b) => b.id === activeBookId) : null;
   const chapters = activeBook ? activeBook.chapters : [];
   const bookTitle = activeBook ? activeBook.title : '';
 
@@ -70,6 +70,7 @@ export function SidebarProvider({ children, initialChapters = [] }: SidebarProvi
   }, []);
 
   const setBookTitle = useCallback((newTitle: string | React.SetStateAction<string>) => {
+    if (activeBookId === null) return;
     setBooks((prevBooks) =>
       prevBooks.map((b) => {
         if (b.id === activeBookId) {
@@ -82,6 +83,7 @@ export function SidebarProvider({ children, initialChapters = [] }: SidebarProvi
   }, [activeBookId]);
 
   const setChapters = useCallback((newChapters: Chapter[] | React.SetStateAction<Chapter[]>) => {
+    if (activeBookId === null) return;
     setBooks((prevBooks) =>
       prevBooks.map((b) => {
         if (b.id === activeBookId) {
@@ -124,9 +126,10 @@ export function SidebarProvider({ children, initialChapters = [] }: SidebarProvi
         const remaining = books.filter((b) => b.id !== bookIdToDelete);
         const nextBook = remaining[0];
         if (nextBook) {
-          setActiveChapterId(nextBook.chapters[0]?.id || 1);
+          setActiveChapterId(nextBook.chapters[0]?.id ?? null);
           return nextBook.id;
         }
+        return null;
       }
       return prevActive;
     });
@@ -135,6 +138,7 @@ export function SidebarProvider({ children, initialChapters = [] }: SidebarProvi
   // Adicionar capítulo a um livro
   const handleAddChapter = useCallback((targetBookId?: number) => {
     const bookId = targetBookId ?? activeBookId;
+    if (bookId === null) return;
     setBooks((prevBooks) =>
       prevBooks.map((b) => {
         if (b.id === bookId) {
@@ -155,13 +159,14 @@ export function SidebarProvider({ children, initialChapters = [] }: SidebarProvi
 
   const handleDeleteChapter = useCallback((id: number, targetBookId?: number) => {
     const bookId = targetBookId ?? activeBookId;
+    if (bookId === null) return;
     setBooks((prevBooks) =>
       prevBooks.map((b) => {
         if (b.id === bookId) {
           if (b.chapters.length <= 1) return b;
           const remaining = b.chapters.filter((c) => c.id !== id);
           if (b.id === activeBookId && activeChapterId === id) {
-            const nextActive = remaining[0]?.id || 1;
+            const nextActive = remaining[0]?.id ?? null;
             setActiveChapterId(nextActive);
           }
           return { ...b, chapters: remaining };
@@ -173,6 +178,7 @@ export function SidebarProvider({ children, initialChapters = [] }: SidebarProvi
 
   const handleDuplicateChapter = useCallback((id: number, targetBookId?: number) => {
     const bookId = targetBookId ?? activeBookId;
+    if (bookId === null) return;
     setBooks((prevBooks) =>
       prevBooks.map((b) => {
         if (b.id === bookId) {

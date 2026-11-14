@@ -8,16 +8,18 @@ import { EditorSidebar } from '@/features/shared/ui';
 
 function AuthLayoutContent({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { setActiveView } = useSidebar();
+  const { setActiveView, setActiveBookId, setActiveChapterId } = useSidebar();
 
   // Sincroniza a view ativa com a rota atual
   useEffect(() => {
     if (pathname === '/inicio') {
       setActiveView('home');
+      setActiveBookId(null);
+      setActiveChapterId(null);
     } else if (pathname === '/editor') {
       setActiveView('books');
     }
-  }, [pathname, setActiveView]);
+  }, [pathname, setActiveView, setActiveBookId, setActiveChapterId]);
 
   const showSidebar = pathname === '/editor' || pathname === '/inicio';
 
