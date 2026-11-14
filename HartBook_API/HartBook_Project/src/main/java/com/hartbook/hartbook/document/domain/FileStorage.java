@@ -1,0 +1,1 @@
+package com.hartbook.hartbook.document.domain; import java.io.InputStream; public interface FileStorage { StoredFile save(long ebookId,String originalFileName,InputStream input); record StoredFile(String storedFileName,String path){} }

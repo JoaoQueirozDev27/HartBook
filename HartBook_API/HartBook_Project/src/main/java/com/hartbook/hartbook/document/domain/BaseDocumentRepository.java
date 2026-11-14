@@ -1,0 +1,1 @@
+package com.hartbook.hartbook.document.domain; import java.util.List; public interface BaseDocumentRepository { BaseDocument save(BaseDocument d); List<BaseDocument> findByEbookId(long ebookId); List<String> readContents(long ebookId); }
