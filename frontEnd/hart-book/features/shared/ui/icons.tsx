@@ -28,4 +28,5 @@ export const Icons = {
   File: createLucideIcon(LucideIcons.File),
   Sparkles: createLucideIcon(LucideIcons.Sparkles),
   Send: createLucideIcon(LucideIcons.Send),
+  House: createLucideIcon(LucideIcons.House),
 };
