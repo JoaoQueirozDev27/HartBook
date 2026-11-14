@@ -136,7 +136,7 @@ export default function LoginElement() {
         <CardFooter className="flex flex-col items-center gap-3">
           <p className="text-sm text-slate-500">
             Não tem uma conta?{' '}
-            <a href="#" className="font-medium text-indigo-600 hover:text-indigo-700 transition-colors">
+            <a href="/register" className="font-medium text-indigo-600 hover:text-indigo-700 transition-colors">
               Cadastre-se
             </a>
           </p>
