@@ -42,4 +42,5 @@ export const Icons = {
   Bookmark: createLucideIcon(LucideIcons.Bookmark),
   Folder: createLucideIcon(LucideIcons.Folder),
   FolderOpen: createLucideIcon(LucideIcons.FolderOpen),
+  Pen: createLucideIcon(LucideIcons.Pen),
 };
