@@ -24,13 +24,13 @@ function AuthLayoutContent({ children }: { children: React.ReactNode }) {
   const showSidebar = pathname === '/editor' || pathname === '/inicio';
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
+    <div className="min-h-screen bg-slate-50 flex flex-col overflow-y-hidden">
       <div className="flex-1 flex overflow-hidden">
         {/* Sidebar Esquerda - aparece no editor e no início */}
         {showSidebar && <EditorSidebar />}
         
         {/* Conteúdo Principal */}
-        <main className={`flex-1 ${showSidebar ? 'min-w-0' : ''}`}>
+        <main className={`flex-1 overflow-y-auto max-h-dvh ${showSidebar ? 'min-w-0' : ''}`}>
           {children}
         </main>
       </div>
