@@ -1,1 +1,0 @@
-package com.hartbook.hartbook.organization.domain; public interface OrganizationRepository { Organization save(Organization o); Organization findById(long id); void addUser(long organizationId,long userId); }

@@ -1,1 +1,0 @@
-package com.hartbook.hartbook.ebook.domain; import java.util.List; public interface EbookRepository { Ebook save(Ebook e); Ebook findById(long id); void updateStatus(long id,EbookStatus s); List<Ebook> findByOrganizationId(long id); Chapter saveChapter(Chapter c); List<Chapter> findChapters(long ebookId); }
