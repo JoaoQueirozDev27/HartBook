@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { EditorNavbar } from './components/EditorNavbar';
 import { EditorDocument } from './components/EditorDocument';
 import { EditorPropertiesPanel } from './components/EditorPropertiesPanel';
@@ -16,8 +16,21 @@ const INITIAL_PROPERTIES: EbookProperties = {
   cores: 'Tema Dark (Azul e Cinza)',
 };
 
-function EbookEditorInner() {
-  const { chapters, activeChapterId, setChapters } = useSidebar();
+function EbookEditorInner({ bookId }: { bookId?: string }) {
+  const { books, activeBookId, setActiveBookId, chapters, activeChapterId, setActiveChapterId, setChapters, setBookTitle } = useSidebar();
+
+  useEffect(() => {
+    if (bookId) {
+      const parsedId = Number(bookId);
+      if (!isNaN(parsedId) && activeBookId !== parsedId) {
+        setActiveBookId(parsedId);
+        const currentBook = books.find((b) => b.id === parsedId);
+        if (currentBook && currentBook.chapters.length > 0 && activeChapterId === null) {
+          setActiveChapterId(currentBook.chapters[0].id);
+        }
+      }
+    }
+  }, [bookId, activeBookId, books, setActiveBookId, activeChapterId, setActiveChapterId]);
   const [title, setTitle] = useState('O Guia Definitivo de Arquitetura de Software');
   const [properties, setProperties] = useState<EbookProperties>(INITIAL_PROPERTIES);
   const [showProperties, setShowProperties] = useState<boolean>(false);
@@ -92,6 +105,6 @@ function EbookEditorInner() {
   );
 }
 
-export function EbookEditor() {
-  return <EbookEditorInner />
+export function EbookEditor({ bookId }: { bookId?: string }) {
+  return <EbookEditorInner bookId={bookId} />;
 }

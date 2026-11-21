@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import { BookCard, EmptyBookCard } from '@/features/home/components/BookCard';
 import { Icons } from '@/features/shared/ui/icons';
 import { Card, CardContent } from '@/features/shared/ui/Card';
@@ -32,6 +33,16 @@ const mockBooks = [
 ];
 
 export default function InicioPage() {
+  const router = useRouter();
+
+  const navigateToEditor = (bookId?: string | number) => {
+    if (bookId) {
+      router.push('/editor/' + bookId);
+    } else {
+      router.push('/editor/1');
+    }
+  };
+
   return (
     <div className="flex-1 max-w-7xl mx-auto w-full font-inter px-6 py-8">
 
@@ -59,6 +70,7 @@ export default function InicioPage() {
               shadow-sm hover:shadow-md"
             aria-label="Criar novo livro"
             style={{ opacity: 0, animation: 'fadeInUp 0.5s ease-out 0.2s forwards' }}
+            onClick={() => navigateToEditor()}
           >
             <Icons.Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Novo livro</span>
@@ -73,7 +85,7 @@ export default function InicioPage() {
               title={book.title}
               coverImage={book.coverImage}
               lastEdited={book.lastEdited}
-              onClick={() => console.log('Open book:', book.id)}
+              onClick={() => navigateToEditor(book.id)}
               className="book-card"
               style={{
                 opacity: 0,
@@ -82,7 +94,7 @@ export default function InicioPage() {
             />
           ))}
           <EmptyBookCard
-            onClick={() => console.log('Create new book')}
+            onClick={() => navigateToEditor()}
             className="book-card"
             style={{
               opacity: 0,
@@ -112,6 +124,7 @@ export default function InicioPage() {
                   focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2
                   transition-all duration-200 ease-out
                   shadow-sm hover:shadow-md"
+                onClick={() => navigateToEditor()}
               >
                 <Icons.Plus className="w-5 h-5 shrink-0" aria-hidden="true" />
                 Criar primeiro livro

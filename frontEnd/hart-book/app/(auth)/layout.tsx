@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { useEffect } from 'react';
+import { useEffect, Suspense } from 'react';
 import { SidebarProvider } from '@/features/editor/context/SidebarContext';
 import { useSidebar } from '@/features/editor/context/SidebarContext';
 import { EditorSidebar } from '@/features/shared/ui';
@@ -16,12 +16,12 @@ function AuthLayoutContent({ children }: { children: React.ReactNode }) {
       setActiveView('home');
       setActiveBookId(null);
       setActiveChapterId(null);
-    } else if (pathname === '/editor') {
+    } else if (pathname.startsWith('/editor')) {
       setActiveView('books');
     }
   }, [pathname, setActiveView, setActiveBookId, setActiveChapterId]);
 
-  const showSidebar = pathname === '/editor' || pathname === '/inicio';
+  const showSidebar = pathname.startsWith('/editor') || pathname === '/inicio';
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col overflow-y-hidden">
@@ -41,9 +41,11 @@ function AuthLayoutContent({ children }: { children: React.ReactNode }) {
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
     <SidebarProvider>
-      <AuthLayoutContent>
-        {children}
-      </AuthLayoutContent>
+      <Suspense fallback={null}>
+        <AuthLayoutContent>
+          {children}
+        </AuthLayoutContent>
+      </Suspense>
     </SidebarProvider>
   );
 }

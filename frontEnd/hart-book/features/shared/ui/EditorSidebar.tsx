@@ -123,7 +123,7 @@ export function EditorSidebar() {
 
           <button
             type="button"
-            onClick={handleAddBook}
+            onClick={() => { const nextId = books.length > 0 ? Math.max(...books.map((b) => b.id)) + 1 : 1; handleAddBook(); router.push(`/editor/${nextId}`); }}
             title="Adicionar novo ebook"
             className="w-10 h-10 rounded-xl flex items-center justify-center text-slate-400 hover:text-indigo-600 hover:bg-indigo-50/60 active:scale-95 transition-all cursor-pointer border border-dashed border-slate-300"
           >
@@ -290,7 +290,7 @@ export function EditorSidebar() {
                       if (!isExpanded) {
                         toggleBookExpanded(book.id);
                       }
-                      router.push('/editor');
+                      router.push(`/editor/${book.id}`);
                     }}
                     className={`flex items-center justify-between px-2 py-1.5 rounded-lg cursor-pointer transition-all active:scale-[0.99] group ${
                       isSelectedBook
@@ -366,7 +366,7 @@ export function EditorSidebar() {
                               onClick={() => {
                                 setActiveBookId(book.id);
                                 setActiveChapterId(chapter.id);
-                                router.push('/editor');
+                                router.push(`/editor/${book.id}`);
                               }}
                               className={`group relative flex items-center justify-between text-sm px-2.5 py-1.5 rounded-lg cursor-pointer transition-all active:scale-[0.98] ${
                                 isActive

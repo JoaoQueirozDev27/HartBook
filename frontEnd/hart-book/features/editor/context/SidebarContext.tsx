@@ -109,7 +109,6 @@ export function SidebarProvider({ children, initialChapters = [] }: SidebarProvi
       };
       setActiveBookId(newBookId);
       setActiveChapterId(1);
-      router.push('/editor');
       return [...prev, newBook];
     });
   }, []);
