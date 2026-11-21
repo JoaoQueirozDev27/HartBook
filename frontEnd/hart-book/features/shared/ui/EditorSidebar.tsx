@@ -4,6 +4,7 @@ import React, { useState, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { Icons } from '@/features/shared/ui/icons';
 import { useSidebar } from '@/features/editor/context/SidebarContext';
+import { CreateEbookDialog } from './CreateEbookDialog';
 
 export function EditorSidebar() {
   const router = useRouter();
@@ -30,6 +31,7 @@ export function EditorSidebar() {
     if (activeBookId === null) return {};
     return { [activeBookId]: true };
   });
+  const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState<string>('');
 
   const toggleBookExpanded = (bookId: number) => {
@@ -123,7 +125,7 @@ export function EditorSidebar() {
 
           <button
             type="button"
-            onClick={() => { const nextId = books.length > 0 ? Math.max(...books.map((b) => b.id)) + 1 : 1; handleAddBook(); router.push(`/editor/${nextId}`); }}
+            onClick={() => setIsCreateOpen(true)}
             title="Adicionar novo ebook"
             className="w-10 h-10 rounded-xl flex items-center justify-center text-slate-400 hover:text-indigo-600 hover:bg-indigo-50/60 active:scale-95 transition-all cursor-pointer border border-dashed border-slate-300"
           >
@@ -146,7 +148,8 @@ export function EditorSidebar() {
             <Icons.Settings className="w-4 h-4" />
           </button>
         </div>
-      </aside>
+        <CreateEbookDialog open={isCreateOpen} onOpenChange={setIsCreateOpen} />
+    </aside>
     );
   }
 
@@ -259,7 +262,7 @@ export function EditorSidebar() {
           </div>
           <button
             type="button"
-            onClick={handleAddBook}
+            onClick={() => setIsCreateOpen(true)}
             title="Adicionar novo ebook"
             className="p-1 rounded-md text-slate-400 hover:text-indigo-600 hover:bg-indigo-50/70 active:scale-90 transition-all cursor-pointer"
           >
@@ -465,6 +468,7 @@ export function EditorSidebar() {
           <Icons.Settings className="w-3.5 h-3.5 text-slate-400 shrink-0" />
         </div>
       </div>
+      <CreateEbookDialog open={isCreateOpen} onOpenChange={setIsCreateOpen} />
     </aside>
   );
 }

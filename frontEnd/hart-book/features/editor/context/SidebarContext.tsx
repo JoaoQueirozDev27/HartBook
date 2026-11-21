@@ -1,13 +1,14 @@
 'use client';
 
 import React, { createContext, useContext, useState, useCallback, ReactNode } from 'react';
-import { Chapter } from '@/types/editor';
+import { Chapter, EbookMetadata } from '@/types/editor';
 import { useRouter } from 'next/navigation';
 
 export interface Book {
   id: number;
   title: string;
   chapters: Chapter[];
+  metadata?: EbookMetadata;
 }
 
 export type ActiveView = 'home' | 'books';
@@ -25,7 +26,7 @@ interface SidebarContextType {
   setActiveChapterId: React.Dispatch<React.SetStateAction<number | null>>;
   setBookTitle: React.Dispatch<React.SetStateAction<string>>;
   setActiveView: React.Dispatch<React.SetStateAction<ActiveView>>;
-  handleAddBook: () => void;
+  handleAddBook: (metadata?: EbookMetadata) => number;
   handleDeleteBook: (id: number) => void;
   handleAddChapter: (targetBookId?: number) => void;
   handleDeleteChapter: (id: number, targetBookId?: number) => void;
@@ -98,19 +99,25 @@ export function SidebarProvider({ children, initialChapters = [] }: SidebarProvi
   }, [activeBookId]);
 
   // Adicionar novo Ebook
-  const handleAddBook = useCallback(() => {
+  const handleAddBook = useCallback((meta?: EbookMetadata): number => {
+    let createdId = 1;
     setBooks((prev) => {
       const newBookId = prev.length > 0 ? Math.max(...prev.map((b) => b.id)) + 1 : 1;
-      const initialBookChapters: Chapter[] = [      ];
+      createdId = newBookId;
+      const initialBookChapters: Chapter[] = [
+        { id: 1, title: 'Capítulo 1: Introdução' },
+      ];
       const newBook: Book = {
         id: newBookId,
-        title: `Novo Ebook ${newBookId}`,
+        title: meta?.title?.trim() || ('Novo Ebook ' + newBookId),
         chapters: initialBookChapters,
+        metadata: meta,
       };
       setActiveBookId(newBookId);
       setActiveChapterId(1);
       return [...prev, newBook];
     });
+    return createdId;
   }, []);
 
   const handleDeleteBook = useCallback((bookIdToDelete: number) => {

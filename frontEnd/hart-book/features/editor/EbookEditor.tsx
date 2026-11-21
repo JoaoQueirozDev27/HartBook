@@ -22,11 +22,24 @@ function EbookEditorInner({ bookId }: { bookId?: string }) {
   useEffect(() => {
     if (bookId) {
       const parsedId = Number(bookId);
-      if (!isNaN(parsedId) && activeBookId !== parsedId) {
-        setActiveBookId(parsedId);
+      if (!isNaN(parsedId)) {
+        if (activeBookId !== parsedId) {
+          setActiveBookId(parsedId);
+        }
         const currentBook = books.find((b) => b.id === parsedId);
-        if (currentBook && currentBook.chapters.length > 0 && activeChapterId === null) {
-          setActiveChapterId(currentBook.chapters[0].id);
+        if (currentBook) {
+          setTitle(currentBook.title);
+          if (currentBook.metadata) {
+            setProperties((prev) => ({
+              ...prev,
+              tema: currentBook.metadata?.tema || prev.tema,
+              publico: currentBook.metadata?.publico || prev.publico,
+              linguagem: currentBook.metadata?.linguagem || prev.linguagem,
+            }));
+          }
+          if (currentBook.chapters.length > 0 && activeChapterId === null) {
+            setActiveChapterId(currentBook.chapters[0].id);
+          }
         }
       }
     }

@@ -43,4 +43,5 @@ export const Icons = {
   Folder: createLucideIcon(LucideIcons.Folder),
   FolderOpen: createLucideIcon(LucideIcons.FolderOpen),
   Pen: createLucideIcon(LucideIcons.Pen),
+  X: createLucideIcon(LucideIcons.X),
 };

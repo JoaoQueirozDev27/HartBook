@@ -1,6 +1,8 @@
 'use client';
 
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { CreateEbookDialog } from '@/features/shared/ui';
 import { BookCard, EmptyBookCard } from '@/features/home/components/BookCard';
 import { Icons } from '@/features/shared/ui/icons';
 import { Card, CardContent } from '@/features/shared/ui/Card';
@@ -34,6 +36,7 @@ const mockBooks = [
 
 export default function InicioPage() {
   const router = useRouter();
+  const [isCreateOpen, setIsCreateOpen] = useState(false);
 
   const navigateToEditor = (bookId?: string | number) => {
     if (bookId) {
@@ -70,7 +73,7 @@ export default function InicioPage() {
               shadow-sm hover:shadow-md"
             aria-label="Criar novo livro"
             style={{ opacity: 0, animation: 'fadeInUp 0.5s ease-out 0.2s forwards' }}
-            onClick={() => navigateToEditor()}
+            onClick={() => setIsCreateOpen(true)}
           >
             <Icons.Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Novo livro</span>
@@ -94,7 +97,7 @@ export default function InicioPage() {
             />
           ))}
           <EmptyBookCard
-            onClick={() => navigateToEditor()}
+            onClick={() => setIsCreateOpen(true)}
             className="book-card"
             style={{
               opacity: 0,
@@ -124,7 +127,7 @@ export default function InicioPage() {
                   focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2
                   transition-all duration-200 ease-out
                   shadow-sm hover:shadow-md"
-                onClick={() => navigateToEditor()}
+                onClick={() => setIsCreateOpen(true)}
               >
                 <Icons.Plus className="w-5 h-5 shrink-0" aria-hidden="true" />
                 Criar primeiro livro
@@ -133,6 +136,7 @@ export default function InicioPage() {
           </Card>
         )}
       </section>
+      <CreateEbookDialog open={isCreateOpen} onOpenChange={setIsCreateOpen} />
     </div>
   );
 }
