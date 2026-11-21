@@ -235,4 +235,35 @@ public class EbookDAO {
                 EbookStatus.valueOf(r.get("status").toString())
         );
     }
+
+     public boolean usuarioPertenceAoEbook(long ebookId, long userId) {
+        String sql = """
+            SELECT COUNT(*)
+            FROM ebooks e
+            INNER JOIN organization_users ou
+                ON ou.organization_id = e.organization_id
+            WHERE e.id = ? AND ou.user_id = ?
+            """;
+
+        Object[] obj = new Object[2];
+        obj[0] = ebookId;
+        obj[1] = userId;
+
+        Integer quantidade = jdbc.queryForObject(sql, obj, Integer.class);
+
+        return quantidade != null && quantidade > 0;
+    }
+
+    public int buscarProximaPosicao(long ebookId) {
+    String sql = """
+        SELECT COALESCE(MAX(position), 0) + 1
+        FROM chapters
+        WHERE ebook_id = ?
+        """;
+
+    Object[] obj = new Object[1];
+    obj[0] = ebookId;
+
+    return jdbc.queryForObject(sql, obj, Integer.class);
+}
 }

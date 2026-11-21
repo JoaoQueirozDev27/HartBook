@@ -42,6 +42,15 @@ public class EbookController {
             String observations
     ) { }
 
+    public record AddChapterRequest(
+    long userId,
+    String password,
+    String title,
+    String content,
+    int position
+    ) {
+    }
+
     @PostMapping
     public ResponseEntity<Ebook> create(@RequestBody CreateEbookRequest request) {
 
@@ -74,4 +83,21 @@ public class EbookController {
     public List<Chapter> generate(@PathVariable long id) {
         return generation.generate(id);
     }
+
+    @PostMapping("/{ebookId}/chapters")
+public ResponseEntity<Chapter> adicionarCapitulo(
+        @PathVariable long ebookId,
+        @RequestBody AddChapterRequest request) {
+
+    Chapter chapter = service.adicionarCapitulo(
+        ebookId,
+        request.userId(),
+        request.password(),
+        request.title(),
+        request.content(),
+        request.position()
+    );
+
+    return ResponseEntity.status(HttpStatus.CREATED).body(chapter);
+}
 }

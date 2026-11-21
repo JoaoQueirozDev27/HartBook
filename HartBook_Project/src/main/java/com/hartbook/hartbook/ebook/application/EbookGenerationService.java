@@ -22,7 +22,20 @@ public class EbookGenerationService {
         try {
             List<Chapter> generated = generator.generate(ebook, documents.lerConteudos(id));
             List<Chapter> saved = new ArrayList<>();
-            for (Chapter chapter : generated) saved.add(ebooks.inserirCapitulo(chapter));
+
+            int position = ebooks.buscarProximaPosicao(id);
+
+            for (Chapter chapter : generated) {
+                Chapter chapterToSave = new Chapter(
+                    0,
+                    id,
+                    chapter.title(),
+                    chapter.content(),
+                    position++
+                );
+
+                saved.add(ebooks.inserirCapitulo(chapterToSave));
+            }
             ebooks.atualizarStatus(id, EbookStatus.GENERATED);
             return saved;
         } catch (RuntimeException e) {

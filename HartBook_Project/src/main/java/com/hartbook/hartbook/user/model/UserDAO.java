@@ -53,4 +53,58 @@ public class UserDAO {
             throw new ResourceNotFoundException("User not found");
         }
     }
+
+    public void deletarUsuario(long id) {
+        String sql = "DELETE FROM users WHERE id = ?";
+
+        try {
+            int linhasAfetadas = jdbc.update(sql, id);
+
+            if (linhasAfetadas == 0) {
+                throw new ResourceNotFoundException("User not found");
+            }
+
+        } catch (org.springframework.dao.DataIntegrityViolationException e) {
+            throw new IllegalStateException(
+                "Não foi possível excluir o usuário devido a registros relacionados.",
+                e
+            );
+        } catch (org.springframework.dao.DataAccessException e) {
+            throw new IllegalStateException(
+                "Erro ao acessar o banco de dados durante a exclusão do usuário.",
+                e
+            );
+        }
+    }
+
+    public void atualizarUsuario(User user) {
+    String sql = "UPDATE users SET name = ?, email = ? WHERE id = ?";
+
+    Object[] obj = new Object[3];
+    obj[0] = user.name();
+    obj[1] = user.email();
+    obj[2] = user.id();
+
+    try {
+        int linhasAfetadas = jdbc.update(sql, obj);
+
+        if (linhasAfetadas == 0) {
+            throw new ResourceNotFoundException("User not found");
+        }
+
+    } catch (org.springframework.dao.DataIntegrityViolationException e) {
+        throw new IllegalStateException(
+            "Não foi possível atualizar o usuário devido a uma violação de integridade.",
+            e
+        );
+
+    } catch (org.springframework.dao.DataAccessException e) {
+        throw new IllegalStateException(
+            "Erro ao acessar o banco de dados durante a atualização do usuário.",
+            e
+        );
+    }
+    }
+
+   
 }

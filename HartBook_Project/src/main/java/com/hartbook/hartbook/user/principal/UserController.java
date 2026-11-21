@@ -5,12 +5,15 @@ import com.hartbook.hartbook.user.domain.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.PutMapping;
+
 
 @RestController
 @RequestMapping("/users")
@@ -21,6 +24,8 @@ public class UserController {
 
     public record CreateUserRequest(String name, String email, String password) { }
     public record UserResponse(long id, String name, String email) { }
+    public record DeleteUserRequest(long id,String password) {}
+    public record UpdateUserRequest(String name,String email,String password) {}
 
     @PostMapping
     public ResponseEntity<UserResponse> create(@RequestBody CreateUserRequest request) {
@@ -33,5 +38,26 @@ public class UserController {
     public UserResponse find(@PathVariable long id) {
         User user = service.find(id);
         return new UserResponse(user.id(), user.name(), user.email());
+    }
+
+    @DeleteMapping
+    public ResponseEntity<Void> deletarUsuario(DeleteUserRequest request) {
+        service.deletarUsuario(request.id,request.password);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Void> atualizarUsuario(
+        @PathVariable long id,
+        @RequestBody UpdateUserRequest request) {
+
+        service.atualizarUsuario(
+        id,
+        request.name(),
+        request.email(),
+        request.password()
+        );
+
+        return ResponseEntity.noContent().build();
     }
 }
