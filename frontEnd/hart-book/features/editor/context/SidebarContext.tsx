@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useState, useCallback, ReactNode } from 'react';
 import { Chapter } from '@/types/editor';
+import { useRouter } from 'next/navigation';
 
 export interface Book {
   id: number;
@@ -42,6 +43,7 @@ interface SidebarProviderProps {
 }
 
 export function SidebarProvider({ children, initialChapters = [] }: SidebarProviderProps) {
+  const router = useRouter();
   const defaultInitialChapters: Chapter[] = initialChapters.length > 0 ? initialChapters : [
     { id: 1, title: 'Introdução à Arquitetura' },
     { id: 2, title: 'Padrões de Projeto' },
@@ -99,11 +101,7 @@ export function SidebarProvider({ children, initialChapters = [] }: SidebarProvi
   const handleAddBook = useCallback(() => {
     setBooks((prev) => {
       const newBookId = prev.length > 0 ? Math.max(...prev.map((b) => b.id)) + 1 : 1;
-      const initialBookChapters: Chapter[] = [
-        { id: 1, title: 'Capítulo 1: Introdução' },
-        { id: 2, title: 'Capítulo 2: Primeiros Passos' },
-        { id: 3, title: 'Capítulo 3: Desenvolvimento' },
-      ];
+      const initialBookChapters: Chapter[] = [      ];
       const newBook: Book = {
         id: newBookId,
         title: `Novo Ebook ${newBookId}`,
@@ -111,6 +109,7 @@ export function SidebarProvider({ children, initialChapters = [] }: SidebarProvi
       };
       setActiveBookId(newBookId);
       setActiveChapterId(1);
+      router.push('/editor');
       return [...prev, newBook];
     });
   }, []);
