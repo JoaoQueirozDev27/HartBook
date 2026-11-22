@@ -9,6 +9,12 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@blocknote/core": "^0.57.0",
+    "@blocknote/mantine": "^0.57.0",
+    "@blocknote/react": "^0.57.0",
+    "@mantine/core": "^9.8.2",
+    "@mantine/hooks": "^9.8.2",
+    "@mantine/utils": "^6.0.22",
     "lucide-react": "^1.71.0",
     "next": "16.4.4",
     "react": "19.3.0",
