@@ -19,6 +19,12 @@ function EditorSkeleton() {
   );
 }
 
+// Client component que recebe o id resolvido
+function EditorPageClient({ id }: { id: string }) {
+  return <EbookEditor bookId={id} />;
+}
+
+// Server component page - resolve params e passa para client component
 interface EditorBookPageProps {
   params: Promise<{
     id: string;
@@ -29,7 +35,7 @@ export default async function EditorBookPage({ params }: EditorBookPageProps) {
   const { id } = await params;
   return (
     <Suspense fallback={<EditorSkeleton />}>
-      <EbookEditor bookId={id} />
+      <EditorPageClient id={id} />
     </Suspense>
   );
 }
