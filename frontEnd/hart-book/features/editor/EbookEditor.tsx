@@ -1,10 +1,9 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { EditorNavbar } from './components/EditorNavbar';
 import { EditorDocument } from './components/EditorDocument';
-import { EditorPropertiesPanel } from './components/EditorPropertiesPanel';
-import { EditorAiChat } from './components/EditorAiChat';
+import { EditorAiChatWidget, type EditorAiChatWidgetRef } from './components/EditorAiChatWidget';
 import { Chapter, EbookProperties, ChatMessage } from '@/types/editor';
 import { useSidebar } from './context/SidebarContext';
 
@@ -18,6 +17,7 @@ const INITIAL_PROPERTIES: EbookProperties = {
 
 function EbookEditorInner({ bookId }: { bookId?: string }) {
   const { books, activeBookId, setActiveBookId, chapters, activeChapterId, setActiveChapterId, setChapters, setBookTitle } = useSidebar();
+  const chatWidgetRef = useRef<EditorAiChatWidgetRef | null>(null);
 
   useEffect(() => {
     if (bookId) {
@@ -44,9 +44,9 @@ function EbookEditorInner({ bookId }: { bookId?: string }) {
       }
     }
   }, [bookId, activeBookId, books, setActiveBookId, activeChapterId, setActiveChapterId]);
+
   const [title, setTitle] = useState('O Guia Definitivo de Arquitetura de Software');
   const [properties, setProperties] = useState<EbookProperties>(INITIAL_PROPERTIES);
-  const [showProperties, setShowProperties] = useState<boolean>(false);
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([
     {
       id: 1,
@@ -57,35 +57,24 @@ function EbookEditorInner({ bookId }: { bookId?: string }) {
 
   const activeChapter = chapters.find((c) => c.id === activeChapterId) || chapters[0];
 
-  const handleChapterTitleChange = (newTitle: string) => {
+  const handleChapterTitleChange = useCallback((newTitle: string) => {
     if (!newTitle.trim()) return;
     setChapters((prev: Chapter[]) =>
       prev.map((chap: Chapter) => (chap.id === activeChapterId ? { ...chap, title: newTitle } : chap))
     );
-  };
+  }, [activeChapterId, setChapters]);
 
-  const handleSendMessage = (text: string) => {
+  const handleSendMessage = useCallback((text: string) => {
     const userMsg: ChatMessage = { id: Date.now(), role: 'user', text };
     setChatMessages((prev) => [...prev, userMsg]);
+  }, []);
 
-    setTimeout(() => {
-      setChatMessages((prev) => [
-        ...prev,
-        {
-          id: Date.now() + 1,
-          role: 'ai',
-          text: `Entendido! Analisando suas diretrizes ("${properties.tema}") para o capítulo "${activeChapter?.title}". Aqui estão algumas recomendações estruturais para enriquecer seu texto...`,
-        },
-      ]);
-    }, 800);
-  };
-
-  const handleExport = () => {
+  const handleExport = useCallback(() => {
     alert('Exportação iniciada! Gerando arquivos PDF, EPUB e MOBI a partir da sua obra.');
-  };
+  }, []);
 
   return (
-    <div className="flex h-screen w-full bg-white font-sans text-slate-900 overflow-hidden selection:bg-indigo-100">
+    <div className="flex h-screen w-full bg-white font-sans text-slate-900 overflow-hidden selection:bg-indigo-100 relative">
       {/* Área Central: Navbar e Documento A4 */}
       <main className="flex-1 flex flex-col relative h-full bg-slate-100 shadow-[inset_0_0_15px_rgba(0,0,0,0.03)] z-0 min-w-0">
         <EditorNavbar
@@ -99,21 +88,12 @@ function EbookEditorInner({ bookId }: { bookId?: string }) {
         />
       </main>
 
-      {/* Sidebar Direita: Metadados da Obra & Assistente IA */}
-      <aside className="w-80 bg-white border-l border-slate-200 flex flex-col h-full flex-shrink-0 z-10 shadow-[-4px_0_15px_rgba(0,0,0,0.02)]">
-        <EditorPropertiesPanel
-          title={title}
-          onTitleChange={setTitle}
-          properties={properties}
-          onPropertiesChange={setProperties}
-          showProperties={showProperties}
-          onToggleShowProperties={() => setShowProperties(!showProperties)}
-        />
-        <EditorAiChat
-          messages={chatMessages}
-          onSendMessage={handleSendMessage}
-        />
-      </aside>
+      {/* AI Chat Widget - Floating button + expandable panel */}
+      <EditorAiChatWidget
+        ref={chatWidgetRef}
+        messages={chatMessages}
+        onSendMessage={handleSendMessage}
+      />
     </div>
   );
 }

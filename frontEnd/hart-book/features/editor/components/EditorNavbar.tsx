@@ -2,7 +2,6 @@
 
 import React from 'react';
 import { Icons } from '@/features/shared/ui/icons';
-import { useSidebar } from '@/features/editor/context/SidebarContext';
 
 interface EditorNavbarProps {
   bookTitle: string;
@@ -17,22 +16,9 @@ export function EditorNavbar({
   onExport,
   statusText = 'Salvo automaticamente',
 }: EditorNavbarProps) {
-  const { isCollapsed, toggleSidebar } = useSidebar();
-
   return (
     <header className="h-14 flex items-center justify-between px-6 sticky top-0 bg-slate-100/90 backdrop-blur-md z-10 border-b border-slate-200/80">
       <div className="flex items-center gap-2.5">
-        {isCollapsed && (
-          <button
-            type="button"
-            onClick={toggleSidebar}
-            title="Expandir barra lateral"
-            className="p-1.5 hover:bg-slate-200/70 text-slate-500 hover:text-slate-900 rounded-lg transition-all active:scale-95 cursor-pointer mr-1 md:hidden"
-          >
-            <Icons.PanelLeft className="w-4 h-4" />
-          </button>
-        )}
-
         <div className="flex items-center text-sm text-slate-500 font-medium">
           <span className="truncate max-w-[160px] text-slate-400">{bookTitle || 'Sem título'}</span>
           <span className="mx-2 text-slate-300">/</span>
