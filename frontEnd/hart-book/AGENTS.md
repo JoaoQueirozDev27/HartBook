@@ -91,7 +91,31 @@ hart-book/
 
 ---
 
-## 6. Regras Rígidas para Agentes de IA (Golden Rules)
+## 6. Diretrizes de Tipografia e Design System
+
+### Famílias de Fontes Utilizadas
+As fontes são carregadas de forma otimizada via `next/font/google` no `app/layout.tsx` e registradas no tema do Tailwind (`app/globals.css`):
+
+1. **`Inter` (`font-inter`):**
+   * **Aplicação Principal:** Interface do usuário (UI), barras laterais (`EditorSidebar`), navegações, menus, listas de livros e botões de comando.
+   * **Motivo:** Altíssima legibilidade e densidade de informação em telas de diferentes resoluções, alinhando com a experiência de ferramentas como Linear, Notion e Figma.
+2. **`Geist Sans` (`font-sans`):**
+   * **Aplicação Principal:** Tipografia padrão da aplicação e de páginas institucionais/gerais.
+3. **`Geist Mono` (`font-mono`):**
+   * **Aplicação Principal:** Trechos de código, atalhos de teclado e informações puramente técnicas ou numéricas tabulares.
+
+### Regra Estrita para Tamanhos de Fonte (Sem Valores Arbitrários)
+É **estritamente proibido** o uso de classes de tamanho arbitrário de texto (como `text-[13px]`, `text-[11px]`, `text-[10px]`, `text-[9px]`, etc.). Todos os elementos tipográficos devem utilizar **exclusivamente a escala padrão de tokens do Tailwind CSS**:
+
+* **`text-xs` (0.75rem / 12px):** Badges, tags de status, contadores, atalhos de teclado (`⌘K`), legendas e textos de suporte ou metadados de rodapé.
+* **`text-sm` (0.875rem / 14px):** Corpo de texto padrão da UI, títulos de livros e capítulos em listas/sidebars, botões e labels de formulário.
+* **`text-base` (1rem / 16px):** Corpo padrão de leitura e parágrafos principais.
+* **`text-lg` (1.125rem / 18px):** Subtítulos e seções intermediárias.
+* **`text-xl` a `text-4xl`:** Títulos de capítulos, headers do documento e capas.
+
+---
+
+## 7. Regras Rígidas para Agentes de IA (Golden Rules)
 
 Quando estiver trabalhando neste repositório, o agente deve seguir obrigatoriamente as seguintes restrições:
 
@@ -100,3 +124,5 @@ Quando estiver trabalhando neste repositório, o agente deve seguir obrigatoriam
 3. ⚠️ **Preserve o bloco de regras do Next.js:** O bloco `<!-- BEGIN:nextjs-agent-rules -->` no topo deste arquivo é gerado e mantido pelo Next.js e nunca deve ser removido.
 4. 🎨 **Foco na experiência Notion-like:** Priorize interfaces limpas, tipografia legível, espaçamentos consistentes com Tailwind v4 e feedback visual imediato ao usuário.
 5. 🧩 **Componentes reutilizáveis:** Sempre verifique `features/shared/` antes de criar um novo botão, modal ou input. Utilize o ecossistema do **Shadcn/UI**.
+6. 🎯 **Ícones exclusivamente do Lucide:** **TODOS** os ícones utilizados no projeto devem vir exclusivamente da biblioteca **Lucide React** (`lucide-react`). Caso o ícone desejado não exista no catálogo do Lucide, **pare e comunique o desenvolvedor** para escolha manual de alternativa — **não** utilize outras bibliotecas de ícones (Heroicons, Phosphor, Material Icons, etc.) nem SVGs inline customizados sem autorização.
+7. 🔤 **Conformidade Tipográfica Obrigatória:** Respeite a seção **6. Diretrizes de Tipografia e Design System**. Use apenas os tokens padrão de tamanho do Tailwind (`text-xs`, `text-sm`, `text-base`, etc.) e utilize `font-inter` para elementos de UI/Sidebar.

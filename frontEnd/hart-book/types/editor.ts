@@ -24,3 +24,10 @@ export interface EbookWorkspace {
   plan: string;
   avatarLetter: string;
 }
+
+export interface EbookMetadata {
+  title: string;
+  tema: string;
+  publico: string;
+  linguagem: string;
+}
