@@ -252,7 +252,7 @@ export const EditorAiChatWidget = forwardRef<EditorAiChatWidgetRef, EditorAiChat
           className={`
             fixed bottom-6 right-6 z-50
             w-14 h-14 rounded-full
-          text-indigo-600 bg-white
+            text-indigo-600 bg-white
             shadow-xl hover:shadow-[0_8px_30px_rgba(99,102,241,0.4)]
             active:scale-95 transition-all duration-200
             flex items-center justify-center
@@ -287,7 +287,7 @@ export const EditorAiChatWidget = forwardRef<EditorAiChatWidgetRef, EditorAiChat
             <div
               ref={panelRef}
               id="ai-chat-panel"
-              className="fixed bottom-6 right-6 z-50 w-full max-w-md h-[500px] max-h-[calc(100vh-3rem)] bg-white rounded-2xl shadow-[0_25px_50px_rgba(0,0,0,0.15)] border border-slate-200 flex flex-col overflow-hidden animate-slide-in-right"
+              className="fixed bottom-6 right-6 z-50 w-full max-w-md h-[500px] max-h-[calc(100vh-3rem)] bg-white rounded-2xl shadow-[0_25px_50px_rgba(0,0,0,0.15)] border border-slate-200 flex flex-col overflow-hidden animate-slide-in-right font-inter"
               role="dialog"
               aria-label="Assistente IA HartBook"
               aria-modal="false"
@@ -298,18 +298,12 @@ export const EditorAiChatWidget = forwardRef<EditorAiChatWidgetRef, EditorAiChat
                   <div className="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center">
                     <Icons.Sparkles className="w-5 h-5 text-indigo-600" />
                   </div>
-                  <div>
-                    <h2 className="text-sm font-semibold text-slate-900">Assistente IA</h2>
-                    <p className="text-xs text-emerald-600 flex items-center gap-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                      Online
-                    </p>
-                  </div>
+                  <h2 className="text-sm font-semibold text-slate-900">Assistente IA</h2>
                 </div>
                 <button
                   type="button"
                   onClick={closeChat}
-                  className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700 transition-colors"
+                  className="p-1.5 hover:bg-slate-100 rounded-lg text-slate-500 hover:text-slate-700 transition-colors cursor-pointer active:scale-95"
                   aria-label="Fechar chat"
                 >
                   <Icons.X className="w-4 h-4" />
@@ -342,7 +336,7 @@ export const EditorAiChatWidget = forwardRef<EditorAiChatWidgetRef, EditorAiChat
                 <button
                   type="button"
                   onClick={() => scrollToBottom('smooth')}
-                  className="mx-4 mb-2 px-4 py-2 bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-full text-sm font-medium self-center shadow-md hover:bg-indigo-100 transition-colors flex items-center gap-2"
+                  className="mx-4 mb-2 px-4 py-2 bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-full text-sm font-medium self-center shadow-sm hover:bg-indigo-100 transition-colors flex items-center gap-2"
                   aria-label={`Ir para as ${unreadCount} mensagens mais recentes`}
                 >
                   <Icons.ChevronDown className="w-4 h-4" />
@@ -371,7 +365,7 @@ export const EditorAiChatWidget = forwardRef<EditorAiChatWidgetRef, EditorAiChat
                     onChange={(e) => setInput(e.target.value)}
                     onKeyDown={handleKeyDown}
                     placeholder="Peça ideias, resumos ou melhorias..."
-                    className="w-full min-h-[44px] max-h-32 pl-4 pr-12 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-sm outline-none focus:bg-white focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition-all text-slate-700 placeholder-slate-400 resize-none"
+                    className="w-full min-h-[44px] max-h-32 pl-4 pr-12 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:bg-white focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition-all text-slate-900 placeholder-slate-400 resize-none font-inter"
                     rows={1}
                     aria-label="Mensagem para o assistente"
                     disabled={isStreaming}
@@ -380,7 +374,7 @@ export const EditorAiChatWidget = forwardRef<EditorAiChatWidgetRef, EditorAiChat
                     type="button"
                     onClick={handleSend}
                     disabled={!input.trim() || isStreaming}
-                    className={`absolute translate-y-1/2 bottom-[50%] right-1.5 p-2 rounded-xl transition-all flex items-center justify-center cursor-pointer ${
+                    className={`absolute translate-y-1/2 bottom-[50%] right-1.5 p-2 rounded-md transition-all flex items-center justify-center cursor-pointer ${
                       input.trim() && !isStreaming
                         ? 'bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm'
                         : 'bg-slate-200 text-slate-400 cursor-not-allowed'
@@ -391,9 +385,6 @@ export const EditorAiChatWidget = forwardRef<EditorAiChatWidgetRef, EditorAiChat
                     <Icons.Send className="w-4 h-4" />
                   </button>
                 </div>
-                <p className="text-xs text-slate-400 text-center mt-2">
-                  Pressione <kbd className="px-1.5 py-0.5 bg-slate-100 rounded text-slate-600 font-mono text-[10px]">Enter</kbd> para enviar, <kbd className="px-1.5 py-0.5 bg-slate-100 rounded text-slate-600 font-mono text-[10px]">Shift+Enter</kbd> para nova linha
-                </p>
               </div>
             </div>
           </>
