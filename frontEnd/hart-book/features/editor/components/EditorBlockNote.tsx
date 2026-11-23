@@ -1,11 +1,10 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useEffect } from 'react';
 import type { PartialBlock } from '@blocknote/core';
 import { pt } from '@blocknote/core/locales';
 import {
   SuggestionMenuController,
-  TextAlignButton,
   getDefaultReactSlashMenuItems,
   useCreateBlockNote,
 } from '@blocknote/react';
@@ -53,30 +52,25 @@ interface EditorBlockNoteProps {
   onContentChange?: (json: string) => void;
 }
 
-function parseContent(raw?: string): PartialBlock[] | undefined {
-  if (!raw) return undefined;
-  try {
-    const parsed: unknown = JSON.parse(raw);
-    // BlockNote lança erro se receber array vazio
-    return Array.isArray(parsed) && parsed.length > 0
-      ? (parsed as PartialBlock[])
-      : undefined;
-  } catch {
-    return undefined;
-  }
-}
-
 export default function EditorBlockNote({
   initialContent,
   onContentChange,
 }: EditorBlockNoteProps) {
-  // initialContent só é lido na criação do editor
-  const initialBlocks = useMemo(() => parseContent(initialContent), []); // eslint-disable-line react-hooks/exhaustive-deps
-
+  
   const editor = useCreateBlockNote({
-    initialContent: initialBlocks,
     dictionary: pt, // menus e slash commands em português
   });
+  
+  // Inicializando com o conteúdo existente
+  useEffect(() => {
+    if(initialContent === undefined) return;
+
+    const blocks = editor.tryParseMarkdownToBlocks(initialContent);
+    editor.replaceBlocks(editor.document, blocks);
+
+  }, [editor]);
+
+  // #region: Menu Items
 
   const getSlashItems = async (query: string) => {
     const allowedTitles = ALLOWED_SLASH_KEYS.map(
@@ -92,10 +86,10 @@ export default function EditorBlockNote({
   };
 
   const blockTypeItems = blockTypeSelectItems(editor).filter(
-                            (item) => ALLOWED_BLOCK_TYPES.includes(item.name)
-                          )
+    (item) => ALLOWED_BLOCK_TYPES.includes(item.name)
+  )
 
-  console.log();
+  // #endregion
 
   return (
     <BlockNoteView
@@ -105,11 +99,11 @@ export default function EditorBlockNote({
       onChange={() => onContentChange?.(JSON.stringify(editor.document))}
       formattingToolbar={false}
     >
+
       <FormattingToolbarController
         formattingToolbar={() => (
           <FormattingToolbar>
             <BlockTypeSelect key="blockType" items={blockTypeItems}/>
-
             <BasicTextStyleButton basicTextStyle="bold" key="bold" />
             <BasicTextStyleButton basicTextStyle="italic" key="italic" />
             <BasicTextStyleButton basicTextStyle="underline" key="underline" />
@@ -119,6 +113,7 @@ export default function EditorBlockNote({
       />
 
       <SuggestionMenuController triggerCharacter="/" getItems={getSlashItems} />
+
     </BlockNoteView>
   );
 }
