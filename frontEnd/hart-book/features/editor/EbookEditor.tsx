@@ -25,6 +25,7 @@ function EbookEditorInner({ bookId, chapterId }: { bookId?: string; chapterId?: 
   const { books, activeBookId, setActiveBookId, chapters, activeChapterId, setActiveChapterId, setChapters, setBookTitle } = useSidebar();
   const chatWidgetRef = useRef<EditorAiChatWidgetRef | null>(null);
 
+  // #region: Efeitos para sincronizar bookId e chapterId com o estado global
   useEffect(() => {
     if (bookId) {
       const parsedBookId = Number(bookId);
@@ -58,6 +59,11 @@ function EbookEditorInner({ bookId, chapterId }: { bookId?: string; chapterId?: 
     }
   }, [chapterId, activeChapterId, setActiveChapterId]);
 
+  // #endregion
+
+  //TODO: Trazer título e conteúdo do capítulo do banco
+  //TODO: Trazer o markdown pronto do banco
+  //TODO: IA gerar conteúdo do capítulo e alterar o conteúdo do editor
   const [title, setTitle] = useState('O Guia Definitivo de Arquitetura de Software');
   const [properties, setProperties] = useState<EbookProperties>(INITIAL_PROPERTIES);
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([
@@ -70,13 +76,17 @@ function EbookEditorInner({ bookId, chapterId }: { bookId?: string; chapterId?: 
 
   const activeChapter = chapters.find((c) => c.id === activeChapterId) || chapters[0];
 
+  //TODO: Alterar o título do capítulo no banco de dados ao alterar o título no editor
   const handleChapterTitleChange = useCallback((newTitle: string) => {
     if (!newTitle.trim()) return;
+
     setChapters((prev: Chapter[]) =>
       prev.map((chap: Chapter) => (chap.id === activeChapterId ? { ...chap, title: newTitle } : chap))
     );
+
   }, [activeChapterId, setChapters]);
 
+  //chat
   const handleSendMessage = useCallback((text: string) => {
     const userMsg: ChatMessage = { id: Date.now(), role: 'user', text };
     setChatMessages((prev) => [...prev, userMsg]);
@@ -107,6 +117,12 @@ function EbookEditorInner({ bookId, chapterId }: { bookId?: string; chapterId?: 
               suppressContentEditableWarning
               data-placeholder="Título do Capítulo..."
               onBlur={(e) => handleChapterTitleChange(e.currentTarget.textContent || '')}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault(); // Evita criar nova linha no contentEditable
+                  e.currentTarget.blur(); // Dispara onBlur para salvar
+                }
+              }}
             >
               {activeChapter?.title}
             </h1>
