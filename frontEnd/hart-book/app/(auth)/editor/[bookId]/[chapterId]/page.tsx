@@ -21,15 +21,16 @@ function EditorSkeleton() {
 
 interface EditorBookPageProps {
   params: Promise<{
-    id: string;
+    bookId: string;
+    chapterId: string;
   }>;
 }
 
 export default async function EditorBookPage({ params }: EditorBookPageProps) {
-  const { id } = await params;
+  const { bookId, chapterId } = await params;
   return (
     <Suspense fallback={<EditorSkeleton />}>
-      <EbookEditor bookId={id} />
+      <EbookEditor bookId={bookId} chapterId={chapterId} />
     </Suspense>
   );
 }

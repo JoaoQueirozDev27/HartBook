@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { Icons } from '@/features/shared/ui/icons';
 import { useSidebar } from '@/features/editor/context/SidebarContext';
 import { CreateEbookDialog } from './CreateEbookDialog';
+import { routes } from '@/lib/routes';
 
 export function EditorSidebar() {
   const router = useRouter();
@@ -293,7 +294,7 @@ export function EditorSidebar() {
                       if (!isExpanded) {
                         toggleBookExpanded(book.id);
                       }
-                      router.push(`/editor/${book.id}`);
+                      router.push(routes.editor(book.id, book.chapters[0]?.id));
                     }}
                     className={`flex items-center justify-between px-2 py-1.5 rounded-lg cursor-pointer transition-all active:scale-[0.99] group ${
                       isSelectedBook
@@ -369,7 +370,7 @@ export function EditorSidebar() {
                               onClick={() => {
                                 setActiveBookId(book.id);
                                 setActiveChapterId(chapter.id);
-                                router.push(`/editor/${book.id}`);
+                                router.push(routes.editor(book.id, chapter.id));
                               }}
                               className={`group relative flex items-center justify-between text-sm px-2.5 py-1.5 rounded-lg cursor-pointer transition-all active:scale-[0.98] ${
                                 isActive

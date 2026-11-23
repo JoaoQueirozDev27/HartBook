@@ -2,10 +2,11 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { EditorNavbar } from './components/EditorNavbar';
-import { EditorDocument } from './components/EditorDocument';
 import { EditorAiChatWidget, type EditorAiChatWidgetRef } from './components/EditorAiChatWidget';
 import { Chapter, EbookProperties, ChatMessage } from '@/types/editor';
 import { useSidebar } from './context/SidebarContext';
+
+import dynamic from 'next/dynamic';
 
 const INITIAL_PROPERTIES: EbookProperties = {
   tema: 'Tecnologia & Programação',
@@ -15,18 +16,23 @@ const INITIAL_PROPERTIES: EbookProperties = {
   cores: 'Tema Dark (Azul e Cinza)',
 };
 
-function EbookEditorInner({ bookId }: { bookId?: string }) {
+const EditorBlockNote = dynamic(() => import('./components/EditorBlockNote'), {
+  ssr: false,
+  loading: () => <div className="min-h-[500px] animate-pulse bg-slate-50 rounded" />,
+});
+
+function EbookEditorInner({ bookId, chapterId }: { bookId?: string; chapterId?: string }) {
   const { books, activeBookId, setActiveBookId, chapters, activeChapterId, setActiveChapterId, setChapters, setBookTitle } = useSidebar();
   const chatWidgetRef = useRef<EditorAiChatWidgetRef | null>(null);
 
   useEffect(() => {
     if (bookId) {
-      const parsedId = Number(bookId);
-      if (!isNaN(parsedId)) {
-        if (activeBookId !== parsedId) {
-          setActiveBookId(parsedId);
+      const parsedBookId = Number(bookId);
+      if (!isNaN(parsedBookId)) {
+        if (activeBookId !== parsedBookId) {
+          setActiveBookId(parsedBookId);
         }
-        const currentBook = books.find((b) => b.id === parsedId);
+        const currentBook = books.find((b) => b.id === parsedBookId);
         if (currentBook) {
           setTitle(currentBook.title);
           if (currentBook.metadata) {
@@ -37,13 +43,20 @@ function EbookEditorInner({ bookId }: { bookId?: string }) {
               linguagem: currentBook.metadata?.linguagem || prev.linguagem,
             }));
           }
-          if (currentBook.chapters.length > 0 && activeChapterId === null) {
-            setActiveChapterId(currentBook.chapters[0].id);
-          }
         }
       }
     }
-  }, [bookId, activeBookId, books, setActiveBookId, activeChapterId, setActiveChapterId]);
+  }, [bookId, activeBookId, books, setActiveBookId]);
+
+  useEffect(() => {
+    if (chapterId) {
+      const parsedChapterId = Number(chapterId);
+      
+      if (!isNaN(parsedChapterId) && activeChapterId !== parsedChapterId) {
+        setActiveChapterId(parsedChapterId);
+      }
+    }
+  }, [chapterId, activeChapterId, setActiveChapterId]);
 
   const [title, setTitle] = useState('O Guia Definitivo de Arquitetura de Software');
   const [properties, setProperties] = useState<EbookProperties>(INITIAL_PROPERTIES);
@@ -82,10 +95,33 @@ function EbookEditorInner({ bookId }: { bookId?: string }) {
           chapterTitle={activeChapter?.title}
           onExport={handleExport}
         />
-        <EditorDocument
-          chapterTitle={activeChapter?.title}
-          onChapterTitleChange={handleChapterTitleChange}
-        />
+        
+        <div
+          id="document-scroll-canvas"
+          className="flex-1 overflow-y-auto w-full flex flex-col items-center py-12 scroll-smooth"
+        >
+          <article className="w-full max-w-[794px] min-h-[1123px] bg-white shadow-xl flex flex-col px-16 py-20 relative border border-slate-200/60 mb-12 rounded-sm">
+            <h1
+              className="text-4xl font-extrabold text-slate-900 mb-8 outline-none focus:ring-0 empty:before:content-[attr(data-placeholder)] empty:before:text-slate-300 empty:before:pointer-events-none"
+              contentEditable
+              suppressContentEditableWarning
+              data-placeholder="Título do Capítulo..."
+              onBlur={(e) => handleChapterTitleChange(e.currentTarget.textContent || '')}
+            >
+              {activeChapter?.title}
+            </h1>
+
+            {/* key força remontar o editor ao trocar de capítulo */}
+            <div className="flex-1 -mx-[54px]">
+              <EditorBlockNote
+                key={chapterId}
+                //initialContent={chapterContent}
+                //onContentChange={onChapterContentChange}
+              />
+            </div>
+          </article>
+        </div>
+
       </main>
 
       {/* AI Chat Widget - Floating button + expandable panel */}
@@ -98,6 +134,6 @@ function EbookEditorInner({ bookId }: { bookId?: string }) {
   );
 }
 
-export function EbookEditor({ bookId }: { bookId?: string }) {
-  return <EbookEditorInner bookId={bookId} />;
+export function EbookEditor({ bookId, chapterId }: { bookId?: string; chapterId?: string }) {
+  return <EbookEditorInner bookId={bookId} chapterId={chapterId} />;
 }

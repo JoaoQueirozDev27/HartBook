@@ -58,8 +58,6 @@ export default function EditorBlockNote({
     dictionary: pt, // menus e slash commands em português
   });
 
-  console.log(editor)
-
   const getSlashItems = async (query: string) => {
     const allowedTitles = ALLOWED_SLASH_KEYS.map(
       (key) => editor.dictionary.slash_menu[key]?.title,
