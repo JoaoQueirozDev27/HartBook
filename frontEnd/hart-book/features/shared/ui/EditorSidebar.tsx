@@ -12,10 +12,8 @@ export function EditorSidebar() {
   const {
     books,
     activeBookId,
-    setActiveBookId,
     activeChapterId,
     bookTitle,
-    setActiveChapterId,
     activeView,
     setActiveView,
     handleAddBook,
@@ -287,10 +285,6 @@ export function EditorSidebar() {
                   {/* Item Raiz do Livro */}
                   <div
                     onClick={() => {
-                      setActiveBookId(book.id);
-                      if (book.chapters.length > 0) {
-                        setActiveChapterId(book.chapters[0].id);
-                      }
                       if (!isExpanded) {
                         toggleBookExpanded(book.id);
                       }
@@ -368,8 +362,6 @@ export function EditorSidebar() {
                             <div
                               key={chapter.id}
                               onClick={() => {
-                                setActiveBookId(book.id);
-                                setActiveChapterId(chapter.id);
                                 router.push(routes.editor(book.id, chapter.id));
                               }}
                               className={`group relative flex items-center justify-between text-sm px-2.5 py-1.5 rounded-lg cursor-pointer transition-all active:scale-[0.98] ${
