@@ -18,6 +18,7 @@ import {
   FormattingToolbar,
   FormattingToolbarController,
   BlockTypeSelect,
+  blockTypeSelectItems,
   BasicTextStyleButton,
   CreateLinkButton,
 } from '@blocknote/react';
@@ -34,6 +35,16 @@ const ALLOWED_SLASH_KEYS: SlashMenuKey[] = [
   'quote',
   'image',
   'divider'
+];
+
+const ALLOWED_BLOCK_TYPES = [
+  'Parágrafo',      // Parágrafo
+  'Título',        // Título 1
+  'Título 2',      // Título 2
+  'Título 3',      // Título 3
+  'Lista com Marcadores',    // Lista com bullets
+  'Lista Numerada',  // Lista numerada
+  'Citação',          // Citação
 ];
 
 interface EditorBlockNoteProps {
@@ -80,6 +91,12 @@ export default function EditorBlockNote({
     );
   };
 
+  const blockTypeItems = blockTypeSelectItems(editor).filter(
+                            (item) => ALLOWED_BLOCK_TYPES.includes(item.name)
+                          )
+
+  console.log();
+
   return (
     <BlockNoteView
       editor={editor}
@@ -91,7 +108,8 @@ export default function EditorBlockNote({
       <FormattingToolbarController
         formattingToolbar={() => (
           <FormattingToolbar>
-            <BlockTypeSelect key="blockType" />
+            <BlockTypeSelect key="blockType" items={blockTypeItems}/>
+
             <BasicTextStyleButton basicTextStyle="bold" key="bold" />
             <BasicTextStyleButton basicTextStyle="italic" key="italic" />
             <BasicTextStyleButton basicTextStyle="underline" key="underline" />
