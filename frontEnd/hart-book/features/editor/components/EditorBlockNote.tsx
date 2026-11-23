@@ -5,6 +5,7 @@ import type { PartialBlock } from '@blocknote/core';
 import { pt } from '@blocknote/core/locales';
 import {
   SuggestionMenuController,
+  TextAlignButton,
   getDefaultReactSlashMenuItems,
   useCreateBlockNote,
 } from '@blocknote/react';
@@ -12,6 +13,14 @@ import { BlockNoteView } from '@blocknote/mantine';
 import '@blocknote/core/fonts/inter.css';
 import '@blocknote/mantine/style.css';
 import { filterSuggestionItems } from '@blocknote/core';
+
+import {
+  FormattingToolbar,
+  FormattingToolbarController,
+  BlockTypeSelect,
+  BasicTextStyleButton,
+  CreateLinkButton,
+} from '@blocknote/react';
 
 type SlashMenuKey = keyof typeof pt.slash_menu;
 
@@ -77,7 +86,20 @@ export default function EditorBlockNote({
       theme="light"
       slashMenu={false}
       onChange={() => onContentChange?.(JSON.stringify(editor.document))}
+      formattingToolbar={false}
     >
+      <FormattingToolbarController
+        formattingToolbar={() => (
+          <FormattingToolbar>
+            <BlockTypeSelect key="blockType" />
+            <BasicTextStyleButton basicTextStyle="bold" key="bold" />
+            <BasicTextStyleButton basicTextStyle="italic" key="italic" />
+            <BasicTextStyleButton basicTextStyle="underline" key="underline" />
+            <CreateLinkButton key="link" />
+          </FormattingToolbar>
+        )}
+      />
+
       <SuggestionMenuController triggerCharacter="/" getItems={getSlashItems} />
     </BlockNoteView>
   );
