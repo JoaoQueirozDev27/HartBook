@@ -7,6 +7,7 @@ import { Chapter, EbookProperties, ChatMessage } from '@/types/editor';
 import { useSidebar } from './context/SidebarContext';
 
 import dynamic from 'next/dynamic';
+import TitleElement from './components/TitleElement';
 
 const INITIAL_PROPERTIES: EbookProperties = {
   tema: 'Tecnologia & Programação',
@@ -76,15 +77,7 @@ function EbookEditorInner({ bookId, chapterId }: { bookId?: string; chapterId?: 
 
   const activeChapter = chapters.find((c) => c.id === activeChapterId) || chapters[0];
 
-  //TODO: Alterar o título do capítulo no banco de dados ao alterar o título no editor
-  const handleChapterTitleChange = useCallback((newTitle: string) => {
-    if (!newTitle.trim()) return;
-
-    setChapters((prev: Chapter[]) =>
-      prev.map((chap: Chapter) => (chap.id === activeChapterId ? { ...chap, title: newTitle } : chap))
-    );
-
-  }, [activeChapterId, setChapters]);
+  
 
   //chat
   const handleSendMessage = useCallback((text: string) => {
@@ -111,21 +104,7 @@ function EbookEditorInner({ bookId, chapterId }: { bookId?: string; chapterId?: 
           className="flex-1 overflow-y-auto w-full flex flex-col items-center py-12 scroll-smooth"
         >
           <article className="w-full max-w-[794px] min-h-[1123px] bg-white shadow-xl flex flex-col px-16 py-20 relative border border-slate-200/60 mb-12 rounded-sm">
-            <h1
-              className="text-4xl font-extrabold text-slate-900 mb-8 outline-none focus:ring-0 empty:before:content-[attr(data-placeholder)] empty:before:text-slate-300 empty:before:pointer-events-none"
-              contentEditable
-              suppressContentEditableWarning
-              data-placeholder="Título do Capítulo..."
-              onBlur={(e) => handleChapterTitleChange(e.currentTarget.textContent || '')}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') {
-                  e.preventDefault(); // Evita criar nova linha no contentEditable
-                  e.currentTarget.blur(); // Dispara onBlur para salvar
-                }
-              }}
-            >
-              {activeChapter?.title}
-            </h1>
+            <TitleElement text={activeChapter?.title || 'Sem título'} />
 
             {/* key força remontar o editor ao trocar de capítulo */}
             <div className="flex-1 -mx-[54px]">
