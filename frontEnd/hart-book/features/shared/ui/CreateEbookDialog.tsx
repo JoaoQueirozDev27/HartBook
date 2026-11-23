@@ -15,6 +15,7 @@ import {
 } from '@/features/shared/ui';
 import { useSidebar } from '@/features/editor/context/SidebarContext';
 import { createEbookSchema, CreateEbookFormData } from '@/schemas/ebook.schema';
+import { routes } from '@/lib/routes';
 
 export interface CreateEbookDialogProps {
   open: boolean;
@@ -80,7 +81,7 @@ export function CreateEbookDialog({
       if (onSuccess) {
         onSuccess(newBookId);
       } else {
-        router.push('/editor/' + newBookId);
+        router.push(routes.editor(newBookId, 1));
       }
     } catch (err) {
       console.error('Erro ao criar ebook:', err);
