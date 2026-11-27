@@ -22,7 +22,7 @@ const EditorBlockNote = dynamic(() => import('./components/EditorBlockNote'), {
   loading: () => <div className="min-h-[500px] animate-pulse bg-slate-50 rounded" />,
 });
 
-function EbookEditorInner({ bookId, chapterId }: { bookId?: string; chapterId?: string }) {
+export function EbookEditor({ bookId, chapterId }: { bookId?: string; chapterId?: string }) {
   const { books, activeBookId, setActiveBookId, chapters, activeChapterId, setActiveChapterId, setChapters, setBookTitle } = useSidebar();
   const chatWidgetRef = useRef<EditorAiChatWidgetRef | null>(null);
 
@@ -77,8 +77,6 @@ function EbookEditorInner({ bookId, chapterId }: { bookId?: string; chapterId?: 
 
   const activeChapter = chapters.find((c) => c.id === activeChapterId) || chapters[0];
 
-  
-
   //chat
   const handleSendMessage = useCallback((text: string) => {
     const userMsg: ChatMessage = { id: Date.now(), role: 'user', text };
@@ -126,9 +124,5 @@ function EbookEditorInner({ bookId, chapterId }: { bookId?: string; chapterId?: 
         onSendMessage={handleSendMessage}
       />
     </div>
-  );
-}
-
-export function EbookEditor({ bookId, chapterId }: { bookId?: string; chapterId?: string }) {
-  return <EbookEditorInner bookId={bookId} chapterId={chapterId} />;
+  )
 }
