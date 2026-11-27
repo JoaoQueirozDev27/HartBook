@@ -1,0 +1,1 @@
+package com.hartbook.hartbook.organization.domain; import com.hartbook.hartbook.shared.validation.Validators; public record Organization(long id,String name){ public Organization{name=Validators.required(name,"name"); Validators.max(name,200,"name");} }
