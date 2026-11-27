@@ -2,11 +2,13 @@
 
 import { useActionState } from 'react';
 import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { Icons } from '../shared/ui/icons';
 import { Input, Button, Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, Label } from '../shared/ui';
 import { registerUser, type RegisterActionResult } from './handlers/register-handler';
 
 export default function RegisterElement() {
+  const router = useRouter();
   const [state, formAction, isPending] = useActionState(registerUser, {
     success: false,
     message: '',
@@ -15,14 +17,12 @@ export default function RegisterElement() {
   const submitError = !state.success && state.message ? state.message : null;
   const isSubmitting = isPending;
 
-  // Handle successful registration - redirect after state update
+  // Handle successful registration - save to localStorage and redirect
   useEffect(() => {
-    console.log('[Client] State changed:', { success: state.success, message: 'message' in state ? state.message : undefined });
-    
     if (state.success) {
-      // Save IDs to localStorage (commented out for now)
-      // localStorage.setItem('userId', state.userId);
-      // localStorage.setItem('organizationId', state.organizationId);
+      // Save IDs to localStorage
+      localStorage.setItem('userId', state.userId);
+      localStorage.setItem('organizationId', state.organizationId);
       
       console.log('[Client] Registration successful:', {
         userId: state.userId,
@@ -30,10 +30,10 @@ export default function RegisterElement() {
         data: state.data,
       });
       
-      // Redirect to editor or dashboard
-      // window.location.href = '/editor';
+      // Redirect to /inicio
+      router.push('/inicio');
     }
-  }, [state]);
+  }, [state.success, router]);
 
   return (
     <div className="min-h-screen bg-slate-50 flex items-center justify-center px-4 py-12 selection:bg-indigo-100">
