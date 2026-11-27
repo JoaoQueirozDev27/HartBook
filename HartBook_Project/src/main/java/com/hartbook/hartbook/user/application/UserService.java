@@ -73,4 +73,25 @@ public class UserService {
 
         dao.atualizarUsuario(userAtualizado);
     }
+
+    public User login(String email, String password) {
+        if (email == null || email.isBlank()) {
+            throw new IllegalArgumentException("Email is required");
+        }
+
+        if (password == null || password.isBlank()) {
+            throw new IllegalArgumentException("Password is required");
+        }
+
+        User user = dao.buscarPorEmail(email);
+        String passwordHash = PasswordHasher.hash(password);
+
+        if (!passwordHash.equals(user.passwordHash())) {
+            throw new IllegalArgumentException("Invalid email or password");
+        }
+
+        return user;
+    }
+
+    
 }

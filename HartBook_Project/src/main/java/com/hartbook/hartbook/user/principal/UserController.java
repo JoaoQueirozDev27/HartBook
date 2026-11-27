@@ -26,6 +26,7 @@ public class UserController {
     public record UserResponse(long id, String name, String email) { }
     public record DeleteUserRequest(long id,String password) {}
     public record UpdateUserRequest(String name,String email,String password) {}
+    public record LoginRequest(String email, String password) { }
 
     @PostMapping
     public ResponseEntity<UserResponse> create(@RequestBody CreateUserRequest request) {
@@ -59,5 +60,12 @@ public class UserController {
         );
 
         return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<UserResponse> login(@RequestBody LoginRequest request) {
+        User user = service.login(request.email(), request.password());
+        UserResponse response = new UserResponse(user.id(), user.name(), user.email());
+        return ResponseEntity.ok(response);
     }
 }
