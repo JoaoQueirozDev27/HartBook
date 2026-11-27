@@ -35,8 +35,6 @@ export async function registerUser(
 
   // #endregion
 
-  //ALÉM DE CRIAR A CONTA, DEVEMOS CRIAR A ORGANIZACAO E ATRIBUIR O USUARIO A ELA
-
   // #region Create user via API
 
   const userResponse = await fetch(`${apiUrl}/users`, {
@@ -80,16 +78,33 @@ export async function registerUser(
       message: errorData.message ?? 'Erro ao criar organização. Tente novamente.',
     };
   }
-  
+  // #endregion
+
   const orgData = await orgResponse.json();
   const organizationId = String(orgData.id);
 
-  // TODO: Implementar atribuição do usuário à organização criada
-  // await fetch(`${apiUrl}/organizations/${organizationId}/members`, {
-  //   method: 'POST',
-  //   headers: { 'Content-Type': 'application/json' },
-  //   body: JSON.stringify({ userId }),
-  // });
+  // Assign user to organization
+  try {
+    const numericUserId = Number(userId);
+    const assignResponse = await fetch(`${apiUrl}/organizations/${organizationId}/users`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        userId: numericUserId,
+      }),
+    });
+
+    if (!assignResponse.ok) {
+      const errorData = await assignResponse.json().catch(() => ({}));
+      console.warn('[Server] Failed to assign user to organization:', errorData);
+      // Don't fail registration if assignment fails - log and continue
+    } else {
+      console.log('[Server] User assigned to organization successfully');
+    }
+  } catch (assignError) {
+    console.warn('[Server] Error assigning user to organization:', assignError);
+    // Don't fail registration if assignment fails - log and continue
+  }
 
   console.log('[Server] Registration completed:', { userId, organizationId, data: validationResult.data });
 
