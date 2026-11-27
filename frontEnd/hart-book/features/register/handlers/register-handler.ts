@@ -10,6 +10,8 @@ export async function registerUser(
   prevState: RegisterActionResult,
   formData: FormData
 ): Promise<RegisterActionResult> {
+  const apiUrl = process.env.API_URL as string;
+  
   // #regionExtract form data
   const rawData = {
     name: formData.get('name') as string,
@@ -35,9 +37,7 @@ export async function registerUser(
 
   //ALÉM DE CRIAR A CONTA, DEVEMOS CRIAR A ORGANIZACAO E ATRIBUIR O USUARIO A ELA
 
-  // Create user via API
-  const apiUrl = process.env.API_URL as string;
-  console.log('API URL:', apiUrl); // Debugging line to check the API URL
+  // #region Create user via API
 
   const userResponse = await fetch(`${apiUrl}/users`, {
     method: 'POST',
@@ -56,17 +56,42 @@ export async function registerUser(
       message: errorData.message ?? 'Erro ao criar usuário. Tente novamente.',
     };
   }
-
+  // #endregion
+  
   const userData = await userResponse.json();
-  console.log('User created:', userData); // Debugging line to check the created user data
-  const userId = userData.id ?? userData.userId;
+  const userId = userData.id;
 
-  // TODO: Implementar criação de organização e atribuição do usuário a ela
-  // Nome da organização será o primeiro nome do usuário, por exemplo, "Pedro Silva" -> "Pedro's Organization"
-  // const orgResponse = await fetch(`${apiUrl}/organizations`, { ... });
+  // #region Create organization
+  const firstName = validationResult.data.name.split(' ')[0];
+  const organizationName = `${firstName}'s Organization`;
 
-  // For now, use a mock organizationId until the org creation endpoint is implemented
-  const organizationId = `org_${userId}`;
+  const orgResponse = await fetch(`${apiUrl}/organizations`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: organizationName,
+    }),
+  });
+
+  if (!orgResponse.ok) {
+    const errorData = await orgResponse.json().catch(() => ({}));
+    return {
+      success: false,
+      message: errorData.message ?? 'Erro ao criar organização. Tente novamente.',
+    };
+  }
+  
+  const orgData = await orgResponse.json();
+  const organizationId = String(orgData.id);
+
+  // TODO: Implementar atribuição do usuário à organização criada
+  // await fetch(`${apiUrl}/organizations/${organizationId}/members`, {
+  //   method: 'POST',
+  //   headers: { 'Content-Type': 'application/json' },
+  //   body: JSON.stringify({ userId }),
+  // });
+
+  console.log('[Server] Registration completed:', { userId, organizationId, data: validationResult.data });
 
   return {
     success: true,

@@ -17,12 +17,14 @@ export default function RegisterElement() {
 
   // Handle successful registration - redirect after state update
   useEffect(() => {
+    console.log('[Client] State changed:', { success: state.success, message: 'message' in state ? state.message : undefined });
+    
     if (state.success) {
       // Save IDs to localStorage (commented out for now)
       // localStorage.setItem('userId', state.userId);
       // localStorage.setItem('organizationId', state.organizationId);
       
-      console.log('Registration successful:', {
+      console.log('[Client] Registration successful:', {
         userId: state.userId,
         organizationId: state.organizationId,
         data: state.data,
@@ -31,7 +33,7 @@ export default function RegisterElement() {
       // Redirect to editor or dashboard
       // window.location.href = '/editor';
     }
-  }, [state.success]);
+  }, [state]);
 
   return (
     <div className="min-h-screen bg-slate-50 flex items-center justify-center px-4 py-12 selection:bg-indigo-100">
