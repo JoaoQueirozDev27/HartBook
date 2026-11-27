@@ -10,6 +10,14 @@ function AuthLayoutContent({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { setActiveView, setActiveBookId, setActiveChapterId } = useSidebar();
 
+  //Verifica se o usuário está logado, caso contrário redireciona para a página de login
+  useEffect(() => {
+    const isLoggedIn = localStorage.getItem('userId') !== null;
+    if (!isLoggedIn && pathname !== '/login') {
+      window.location.href = '/login';
+    }
+  }, [pathname]);
+
   // Sincroniza a view ativa com a rota atual
   useEffect(() => {
     if (pathname === '/inicio') {
