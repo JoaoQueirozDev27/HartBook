@@ -1,69 +1,37 @@
 'use client';
 
-import { useState } from 'react';
+import { useActionState } from 'react';
+import { useEffect } from 'react';
 import { Icons } from '../shared/ui/icons';
 import { Input, Button, Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, Label } from '../shared/ui';
-import { registerSchema, type RegisterFormData } from './register-schema';
+import { registerUser, type RegisterActionResult } from './handlers/register-handler';
 
 export default function RegisterElement() {
-  const [formData, setFormData] = useState<RegisterFormData>({
-    name: '',
-    email: '',
-    password: '',
-    confirmPassword: '',
-  });
-  const [errors, setErrors] = useState<Partial<RegisterFormData>>({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [state, formAction, isPending] = useActionState(registerUser, {
+    success: false,
+    message: '',
+  } as RegisterActionResult);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-    
-    // Clear error when user starts typing
-    if (errors[name as keyof RegisterFormData]) {
-      setErrors((prev) => ({ ...prev, [name]: undefined }));
-    }
-  };
+  const submitError = !state.success && state.message ? state.message : null;
+  const isSubmitting = isPending;
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitError(null);
-
-    const result = registerSchema.safeParse(formData);
-    if (!result.success) {
-      const fieldErrors: Partial<RegisterFormData> = {};
-      result.error.issues.forEach((err) => {
-        if (err.path[0]) {
-          fieldErrors[err.path[0] as keyof RegisterFormData] = err.message;
-        }
+  // Handle successful registration - redirect after state update
+  useEffect(() => {
+    if (state.success) {
+      // Save IDs to localStorage (commented out for now)
+      // localStorage.setItem('userId', state.userId);
+      // localStorage.setItem('organizationId', state.organizationId);
+      
+      console.log('Registration successful:', {
+        userId: state.userId,
+        organizationId: state.organizationId,
+        data: state.data,
       });
-      setErrors(fieldErrors);
-      return;
-    }
-
-    setIsSubmitting(true);
-
-    try {
-      // Simulate API call
-      // await new Promise((resolve) => setTimeout(resolve, 1500));
       
-      // TODO: Replace with actual API call
-      // const response = await fetch('/api/auth/register', {
-      //   method: 'POST',
-      //   headers: { 'Content-Type': 'application/json' },
-      //   body: JSON.stringify(formData),
-      // });
-      
-      console.log('Registration successful:', formData);
       // Redirect to editor or dashboard
-      window.location.href = '/editor';
-    } catch (error) {
-      setSubmitError('Erro ao criar conta. Tente novamente.');
-    } finally {
-      setIsSubmitting(false);
+      // window.location.href = '/editor';
     }
-  };
+  }, [state.success]);
 
   return (
     <div className="min-h-screen bg-slate-50 flex items-center justify-center px-4 py-12 selection:bg-indigo-100">
@@ -87,16 +55,13 @@ export default function RegisterElement() {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+          <form action={formAction} className="space-y-5" noValidate>
             <Input
               id="name"
               name="name"
               type="text"
               label="Nome"
               placeholder="Seu nome completo"
-              value={formData.name}
-              onChange={handleChange}
-              error={errors.name}
               autoComplete="name"
               autoFocus
               disabled={isSubmitting}
@@ -108,9 +73,6 @@ export default function RegisterElement() {
               type="email"
               label="Email"
               placeholder="seu@email.com"
-              value={formData.email}
-              onChange={handleChange}
-              error={errors.email}
               autoComplete="email"
               disabled={isSubmitting}
             />
@@ -121,9 +83,6 @@ export default function RegisterElement() {
               type="password"
               label="Senha"
               placeholder="••••••••"
-              value={formData.password}
-              onChange={handleChange}
-              error={errors.password}
               autoComplete="new-password"
               disabled={isSubmitting}
             />
@@ -134,9 +93,6 @@ export default function RegisterElement() {
               type="password"
               label="Confirmar senha"
               placeholder="••••••••"
-              value={formData.confirmPassword}
-              onChange={handleChange}
-              error={errors.confirmPassword}
               autoComplete="new-password"
               disabled={isSubmitting}
             />
