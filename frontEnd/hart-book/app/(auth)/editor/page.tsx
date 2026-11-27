@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
 
 export default function EditorRootPage() {
-  redirect('/editor/1');
+  redirect('/inicio');
 }
