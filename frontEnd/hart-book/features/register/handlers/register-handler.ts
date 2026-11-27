@@ -35,36 +35,43 @@ export async function registerUser(
 
   //ALÉM DE CRIAR A CONTA, DEVEMOS CRIAR A ORGANIZACAO E ATRIBUIR O USUARIO A ELA
 
-  // TODO: Implementar chamada real para API de backend do usuário
-  // const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/auth/register`, {
-  //   method: 'POST',
-  //   headers: { 'Content-Type': 'application/json' },
-  //   body: JSON.stringify(validationResult.data),
-  // });
+  // Create user via API
+  const apiUrl = process.env.API_URL as string;
+  console.log('API URL:', apiUrl); // Debugging line to check the API URL
+
+  const userResponse = await fetch(`${apiUrl}/users`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: validationResult.data.name,
+      email: validationResult.data.email,
+      password: validationResult.data.password,
+    }),
+  });
+
+  if (!userResponse.ok) {
+    const errorData = await userResponse.json().catch(() => ({}));
+    return {
+      success: false,
+      message: errorData.message ?? 'Erro ao criar usuário. Tente novamente.',
+    };
+  }
+
+  const userData = await userResponse.json();
+  console.log('User created:', userData); // Debugging line to check the created user data
+  const userId = userData.id ?? userData.userId;
 
   // TODO: Implementar criação de organização e atribuição do usuário a ela
   // Nome da organização será o primeiro nome do usuário, por exemplo, "Pedro Silva" -> "Pedro's Organization"
+  // const orgResponse = await fetch(`${apiUrl}/organizations`, { ... });
 
-  // Simulate successful registration for now
-  console.log('Registration successful:', validationResult.data);
-
-  // Simulated IDs - in production these would come from the backend
-  // const userId = response.userId;
-  // const organizationId = response.organizationId;
-  
-  // Save to localStorage for persistence (commented out for now)
-  // if (typeof window !== 'undefined') {
-  //   localStorage.setItem('userId', userId);
-  //   localStorage.setItem('organizationId', organizationId);
-  // }
-
-  const mockUserId = `user_${Date.now()}`;
-  const mockOrganizationId = `org_${Date.now()}`;
+  // For now, use a mock organizationId until the org creation endpoint is implemented
+  const organizationId = `org_${userId}`;
 
   return {
     success: true,
-    userId: mockUserId,
-    organizationId: mockOrganizationId,
+    userId,
+    organizationId,
     data: validationResult.data,
   };
 }
