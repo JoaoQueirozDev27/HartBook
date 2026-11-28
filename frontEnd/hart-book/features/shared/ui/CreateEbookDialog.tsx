@@ -63,7 +63,6 @@ export function CreateEbookDialog({
     e.preventDefault();
     const result = createEbookSchema.safeParse(formData);
 
-    
     if (!result.success) {
       const fieldErrors: Partial<Record<keyof CreateEbookFormData, string>> = {};
       
@@ -76,9 +75,8 @@ export function CreateEbookDialog({
       setErrors(fieldErrors);
       return;
     }
-    
-    console.log(result.data);
 
+    
     setIsSubmitting(true);
     try {
       const newBookId = handleAddBook(result.data);
@@ -123,9 +121,9 @@ export function CreateEbookDialog({
           <Input
             label="Tema"
             placeholder="Ex: Engenharia de Software & Microsserviços"
-            value={formData.customTheme}
-            onChange={(e) => handleChange('customTheme', e.target.value)}
-            error={errors.customTheme}
+            value={formData.theme}
+            onChange={(e) => handleChange('theme', e.target.value)}
+            error={errors.theme}
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

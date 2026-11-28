@@ -3,8 +3,8 @@ import { z } from 'zod';
 // Form schema - campos que o usuário preenche no formulário
 export const createEbookSchema = z.object({
   title: z.string().trim().min(1, 'O título é obrigatório').max(120, 'O título não pode ultrapassar 120 caracteres'),
-  theme: z.string().trim().optional(),
-  customTheme: z.string().trim().min(1, 'O tema é obrigatório'),
+  theme: z.string().trim().min(1, 'O tema é obrigatório'),
+  customTheme: z.string().trim().optional(),
   targetAudience: z.string().trim().min(1, 'O público-alvo é obrigatório'),
   languageType: z.string().trim().min(1, 'A linguagem é obrigatória'),
   rules: z.string().trim().optional(),
