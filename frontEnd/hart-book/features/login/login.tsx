@@ -1,9 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useActionState } from 'react';
 import { Icons } from '../shared/ui/icons';
 import { Input, Button, Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, Label } from '../shared/ui';
 import { loginSchema, type LoginFormData } from './login-schema';
+import { loginUser, type LoginActionResult } from './handlers/login-handler';
 
 export default function LoginElement() {
   const [formData, setFormData] = useState<LoginFormData>({
@@ -11,12 +12,16 @@ export default function LoginElement() {
     password: '',
   });
   const [errors, setErrors] = useState<Partial<LoginFormData>>({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [actionState, actionDispatch, isPending] = useActionState(loginUser, { success: false, message: '' } as LoginActionResult);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    // Clear field error when user types
+    if (errors[name as keyof LoginFormData]) {
+      setErrors((prev) => ({ ...prev, [name]: undefined }));
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -35,26 +40,18 @@ export default function LoginElement() {
       return;
     }
 
-    setIsSubmitting(true);
+    // Use Server Action via useActionState
+    const formDataToSubmit = new FormData();
+    formDataToSubmit.append('email', formData.email);
+    formDataToSubmit.append('password', formData.password);
+    
+    await actionDispatch(formDataToSubmit);
 
-    try {
-      // Simulate API call
-      //await new Promise((resolve) => setTimeout(resolve, 1500));
-      
-      // TODO: Replace with actual API call
-      // const response = await fetch('/api/auth/login', {
-      //   method: 'POST',
-      //   headers: { 'Content-Type': 'application/json' },
-      //   body: JSON.stringify(formData),
-      // });
-      
-      console.log('Login successful:', formData);
-      // Redirect to editor or dashboard
+    if (actionState.success) {
+      console.log('Login successful:', actionState.user);
       window.location.href = '/editor';
-    } catch (error) {
-      setSubmitError('Erro ao fazer login. Verifique suas credenciais e tente novamente.');
-    } finally {
-      setIsSubmitting(false);
+    } else {
+      setSubmitError(actionState.message);
     }
   };
 
@@ -92,7 +89,7 @@ export default function LoginElement() {
               error={errors.email}
               autoComplete="email"
               autoFocus
-              disabled={isSubmitting}
+              disabled={isPending}
             />
 
             <Input
@@ -105,7 +102,7 @@ export default function LoginElement() {
               onChange={handleChange}
               error={errors.password}
               autoComplete="current-password"
-              disabled={isSubmitting}
+              disabled={isPending}
             />
 
             {/* <div className="flex items-center justify-between">
@@ -125,8 +122,8 @@ export default function LoginElement() {
               type="submit"
               className="w-full"
               size="lg"
-              loading={isSubmitting}
-              disabled={isSubmitting}
+              loading={isPending}
+              disabled={isPending}
             >
               Acessar
             </Button>
