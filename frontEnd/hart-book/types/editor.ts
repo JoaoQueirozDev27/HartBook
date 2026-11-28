@@ -1,3 +1,7 @@
+import type { CreateEbookFormData } from '@/schemas/ebook.schema';
+
+export type EbookMetadata = CreateEbookFormData;
+
 export interface Chapter {
   id: number;
   title: string;
@@ -23,11 +27,4 @@ export interface EbookWorkspace {
   name: string;
   plan: string;
   avatarLetter: string;
-}
-
-export interface EbookMetadata {
-  title: string;
-  tema: string;
-  publico: string;
-  linguagem: string;
 }

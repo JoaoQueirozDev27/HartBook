@@ -25,9 +25,12 @@ export interface CreateEbookDialogProps {
 
 const INITIAL_FORM: CreateEbookFormData = {
   title: '',
-  tema: '',
-  publico: '',
-  linguagem: '',
+  theme: '',
+  customTheme: '',
+  targetAudience: '',
+  languageType: '',
+  rules: '',
+  observations: '',
 };
 
 export function CreateEbookDialog({
@@ -118,27 +121,26 @@ export function CreateEbookDialog({
           <Input
             label="Tema"
             placeholder="Ex: Engenharia de Software & Microsserviços"
-            value={formData.tema}
-            onChange={(e) => handleChange('tema', e.target.value)}
-            error={errors.tema}
+            value={formData.theme}
+            onChange={(e) => handleChange('theme', e.target.value)}
+            error={errors.theme}
           />
-
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Input
               label="Público-alvo"
               placeholder="Ex: Desenvolvedores Sêniores"
-              value={formData.publico}
-              onChange={(e) => handleChange('publico', e.target.value)}
-              error={errors.publico}
+              value={formData.targetAudience}
+              onChange={(e) => handleChange('targetAudience', e.target.value)}
+              error={errors.targetAudience}
             />
 
             <Input
               label="Linguagem Utilizada"
               placeholder="Ex: Técnica e Didática"
-              value={formData.linguagem}
-              onChange={(e) => handleChange('linguagem', e.target.value)}
-              error={errors.linguagem}
+              value={formData.languageType}
+              onChange={(e) => handleChange('languageType', e.target.value)}
+              error={errors.languageType}
             />
           </div>
 
