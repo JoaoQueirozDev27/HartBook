@@ -1,0 +1,1 @@
+export { fetchUserProfile, type UserProfile } from './user';

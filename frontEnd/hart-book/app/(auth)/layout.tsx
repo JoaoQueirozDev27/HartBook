@@ -5,12 +5,13 @@ import { useEffect, Suspense } from 'react';
 import { SidebarProvider } from '@/features/editor/context/SidebarContext';
 import { useSidebar } from '@/features/editor/context/SidebarContext';
 import { EditorSidebar } from '@/features/shared/ui';
+import { UserProvider } from '@/features/shared/context/UserContext';
 
 function AuthLayoutContent({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { setActiveView, setActiveBookId, setActiveChapterId } = useSidebar();
 
-  //Verifica se o usuário está logado, caso contrário redireciona para a página de login
+  // Verifica se o usuário está logado, caso contrário redireciona para a página de login
   useEffect(() => {
     const isLoggedIn = localStorage.getItem('userId') !== null;
     if (!isLoggedIn && pathname !== '/login') {
@@ -48,12 +49,14 @@ function AuthLayoutContent({ children }: { children: React.ReactNode }) {
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <SidebarProvider>
-      <Suspense fallback={null}>
-        <AuthLayoutContent>
-          {children}
-        </AuthLayoutContent>
-      </Suspense>
-    </SidebarProvider>
+    <UserProvider>
+      <SidebarProvider>
+        <Suspense fallback={null}>
+          <AuthLayoutContent>
+            {children}
+          </AuthLayoutContent>
+        </Suspense>
+      </SidebarProvider>
+    </UserProvider>
   );
 }

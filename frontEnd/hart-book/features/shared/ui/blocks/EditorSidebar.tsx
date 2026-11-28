@@ -1,11 +1,12 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, Suspense } from 'react';
 import { useRouter } from 'next/navigation';
 import { Icons } from '@/features/shared/ui/icons';
 import { useSidebar } from '@/features/editor/context/SidebarContext';
-import { CreateEbookDialog } from './CreateEbookDialog';
+import { CreateEbookDialog } from '../CreateEbookDialog';
 import { routes } from '@/lib/routes';
+import { SidebarProfile } from './SidebarProfile';
 
 export function EditorSidebar() {
   const router = useRouter();
@@ -434,32 +435,9 @@ export function EditorSidebar() {
 
       {/* 5. Rodapé: Status de Salvamento na Nuvem & Perfil */}
       <div className="mt-auto shrink-0 p-3 border-t border-slate-200/60 bg-white/50 backdrop-blur-xs flex flex-col gap-2">
-        <div className="flex items-center justify-between text-xs text-slate-500 px-1">
-          <div className="flex items-center gap-1.5">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-            </span>
-            <span className="text-xs font-medium text-slate-500">Salvo na nuvem</span>
-          </div>
-          <span className="text-xs text-slate-400 font-medium">v1.2.0</span>
-        </div>
-
-        {/* Perfil do Usuário */}
-        <div className="flex items-center justify-between p-1.5 rounded-xl hover:bg-slate-200/50 transition-colors cursor-pointer">
-          <div className="flex items-center gap-2 overflow-hidden">
-            <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-slate-700 to-slate-900 text-white font-semibold text-xs flex items-center justify-center shrink-0 shadow-xs">
-              P
-            </div>
-            <div className="flex flex-col min-w-0">
-              <span className="text-xs font-semibold text-slate-800 truncate leading-tight">
-                Pedro
-              </span>
-              <span className="text-xs text-slate-400 truncate">pedro@hartbook.com</span>
-            </div>
-          </div>
-          <Icons.Settings className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-        </div>
+      <Suspense>
+        <SidebarProfile />
+      </Suspense>
       </div>
       <CreateEbookDialog open={isCreateOpen} onOpenChange={setIsCreateOpen} />
     </aside>

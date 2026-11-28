@@ -14,24 +14,6 @@ const mockBooks = [
     coverImage: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&h=400&fit=crop',
     lastEdited: '2 horas atrás',
   },
-  {
-    id: '2',
-    title: 'React Patterns Avançados',
-    coverImage: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=400&h=400&fit=crop',
-    lastEdited: 'Ontem',
-  },
-  {
-    id: '3',
-    title: 'Clean Architecture na Prática',
-    coverImage: 'https://images.unsplash.com/photo-1532012197267-da84d127e765?w=400&h=400&fit=crop',
-    lastEdited: '3 dias atrás',
-  },
-  {
-    id: '4',
-    title: 'Testes Automatizados com Vitest',
-    coverImage: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400&h=400&fit=crop',
-    lastEdited: '1 semana atrás',
-  },
 ];
 
 export default function InicioPage() {
