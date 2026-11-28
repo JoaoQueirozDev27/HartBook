@@ -24,8 +24,9 @@ public class UserController {
 
     public record CreateUserRequest(String name, String email, String password) { }
     public record UserResponse(long id, String name, String email) { }
-    public record DeleteUserRequest(long id,String password) {}
-    public record UpdateUserRequest(String name,String email,String password) {}
+    public record UserLoginResponse(long id, String name, String email, long organizationId) { }
+    public record DeleteUserRequest(long id) {}
+    public record UpdateUserRequest(String name, String email) { }
     public record LoginRequest(String email, String password) { }
 
     @PostMapping
@@ -42,30 +43,40 @@ public class UserController {
     }
 
     @DeleteMapping
-    public ResponseEntity<Void> deletarUsuario(DeleteUserRequest request) {
-        service.deletarUsuario(request.id,request.password);
+    public ResponseEntity<Void> deletarUsuario(
+            @RequestBody DeleteUserRequest request) {
+
+        service.deletarUsuario(request.id());
+
         return ResponseEntity.noContent().build();
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Void> atualizarUsuario(
+public ResponseEntity<Void> atualizarUsuario(
         @PathVariable long id,
         @RequestBody UpdateUserRequest request) {
 
-        service.atualizarUsuario(
+    service.atualizarUsuario(
         id,
         request.name(),
-        request.email(),
-        request.password()
-        );
+        request.email()
+    );
 
-        return ResponseEntity.noContent().build();
-    }
+    return ResponseEntity.noContent().build();
+}
 
     @PostMapping("/login")
-    public ResponseEntity<UserResponse> login(@RequestBody LoginRequest request) {
+    public ResponseEntity<UserLoginResponse> login(@RequestBody LoginRequest request) {
         User user = service.login(request.email(), request.password());
-        UserResponse response = new UserResponse(user.id(), user.name(), user.email());
+        long organizationId = service.buscarOrganizationIdPorUsuario(user.id());
+
+        UserLoginResponse response = new UserLoginResponse(
+            user.id(),
+            user.name(),
+            user.email(),
+            organizationId
+        );
+
         return ResponseEntity.ok(response);
     }
 }

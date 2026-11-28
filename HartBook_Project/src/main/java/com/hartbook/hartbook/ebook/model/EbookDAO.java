@@ -138,32 +138,80 @@ public class EbookDAO {
     }
 
     public Chapter inserirCapitulo(Chapter chapter) {
-        String sql = """
-                INSERT INTO chapters(
-                    ebook_id, title, content, position
-                )
-                VALUES(?,?,?,?)
-                RETURNING id
+    String sqlBuscar = """
+            SELECT id
+            FROM chapters
+            WHERE ebook_id = ? AND position = ?
+            """;
+
+    Object[] parametrosBusca = new Object[2];
+    parametrosBusca[0] = chapter.ebookId();
+    parametrosBusca[1] = chapter.position();
+
+    Long idExistente = null;
+
+    try {
+        idExistente = jdbc.queryForObject(
+            sqlBuscar,
+            parametrosBusca,
+            Long.class
+        );
+    } catch (EmptyResultDataAccessException e) {
+        // Não existe capítulo nessa posição; será inserido.
+    }
+
+    if (idExistente != null) {
+        String sqlAtualizar = """
+                UPDATE chapters
+                SET title = ?, content = ?
+                WHERE id = ?
                 """;
 
-        Object[] obj = new Object[4];
+        Object[] parametrosAtualizacao = new Object[3];
+        parametrosAtualizacao[0] = chapter.title();
+        parametrosAtualizacao[1] = chapter.content();
+        parametrosAtualizacao[2] = idExistente;
 
-        obj[0] = chapter.ebookId();
-        obj[1] = chapter.title();
-        obj[2] = chapter.content();
-        obj[3] = chapter.position();
-
-        Long id = jdbc.queryForObject(sql, obj, Long.class);
+        jdbc.update(sqlAtualizar, parametrosAtualizacao);
 
         return new Chapter(
-                id,
-                chapter.ebookId(),
-                chapter.title(),
-                chapter.content(),
-                chapter.position()
+            idExistente,
+            chapter.ebookId(),
+            chapter.title(),
+            chapter.content(),
+            chapter.position()
         );
     }
 
+    String sqlInserir = """
+            INSERT INTO chapters(
+                ebook_id, title, content, position
+            )
+            VALUES(?,?,?,?)
+            RETURNING id
+            """;
+
+    Object[] parametrosInsercao = new Object[4];
+    parametrosInsercao[0] = chapter.ebookId();
+    parametrosInsercao[1] = chapter.title();
+    parametrosInsercao[2] = chapter.content();
+    parametrosInsercao[3] = chapter.position();
+
+    Long id = jdbc.queryForObject(
+        sqlInserir,
+        parametrosInsercao,
+        Long.class
+    );
+
+    return new Chapter(
+        id,
+        chapter.ebookId(),
+        chapter.title(),
+        chapter.content(),
+        chapter.position()
+    );
+}
+    
     public List<Chapter> buscarCapitulos(long ebookId) {
         String sql = """
                 SELECT * FROM chapters

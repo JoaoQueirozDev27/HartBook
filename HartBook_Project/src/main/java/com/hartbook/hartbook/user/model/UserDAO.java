@@ -106,5 +106,17 @@ public class UserDAO {
     }
     }
 
-   
+    public long buscarOrganizationIdPorUsuario(long userId) {
+    String sql = """
+        SELECT organization_id
+        FROM organization_users
+        WHERE user_id = ?
+        """;
+
+    try {
+        return jdbc.queryForObject(sql, Long.class, userId);
+    } catch (org.springframework.dao.EmptyResultDataAccessException e) {
+        throw new ResourceNotFoundException("Organization not found for user");
+    }
+}
 }

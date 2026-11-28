@@ -70,60 +70,45 @@ public class EbookService {
     }
 
     public Chapter adicionarCapitulo(
-            long ebookId,
-            long userId,
-            String password,
-            String title,
-            String content,
-            int position) {
+        long ebookId,
+        String title,
+        String content,
+        int position) {
 
-        if (ebookId <= 0 || userId <= 0) {
-            throw new IllegalArgumentException("Invalid ID");
-        }
+    if (ebookId <= 0) {
+        throw new IllegalArgumentException("Invalid ID");
+    }
 
-        if (password == null || password.isBlank()) {
-            throw new IllegalArgumentException("Password is required");
-        }
+    if (title == null || title.isBlank()) {
+        throw new IllegalArgumentException(
+                "Chapter title cannot be empty"
+        );
+    }
 
-        if (title == null || title.isBlank()) {
-            throw new IllegalArgumentException("Chapter title cannot be empty");
-        }
+    if (content == null || content.isBlank()) {
+        throw new IllegalArgumentException(
+                "Chapter content cannot be empty"
+        );
+    }
 
-        if (content == null || content.isBlank()) {
-            throw new IllegalArgumentException("Chapter content cannot be empty");
-        }
+    if (position <= 0) {
+        throw new IllegalArgumentException(
+                "Invalid chapter position"
+        );
+    }
 
-        if (position <= 0) {
-            throw new IllegalArgumentException("Invalid chapter position");
-        }
+    dao.buscarEbook(ebookId);
 
-        dao.buscarEbook(ebookId);
-
-        User user = userService.find(userId);
-
-        String passwordHash = PasswordHasher.hash(password);
-
-        if (!passwordHash.equals(user.passwordHash())) {
-            throw new IllegalArgumentException("Invalid password");
-        }
-
-        if (!dao.usuarioPertenceAoEbook(ebookId, userId)) {
-            throw new IllegalArgumentException(
-                "User does not have access to this ebook"
-            );
-        }
-
-        Chapter chapter = new Chapter(
+    Chapter chapter = new Chapter(
             0,
             ebookId,
             title,
             content,
             position
-        );
+    );
 
-        return dao.inserirCapitulo(chapter);
-    }
-        
+    return dao.inserirCapitulo(chapter);
+}
 }
 
 

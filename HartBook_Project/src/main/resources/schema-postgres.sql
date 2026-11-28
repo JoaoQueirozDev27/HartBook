@@ -23,8 +23,8 @@ CREATE TABLE IF NOT EXISTS ebooks (
     theme VARCHAR(100) NOT NULL,
     custom_theme VARCHAR(255),
     rules TEXT,
-    target_audience VARCHAR(255),
-    language_type VARCHAR(100),
+    target_audience TEXT,
+    language_type TEXT,
     observations TEXT,
     status VARCHAR(50) NOT NULL DEFAULT 'DRAFT',
     CONSTRAINT chk_custom_theme CHECK (

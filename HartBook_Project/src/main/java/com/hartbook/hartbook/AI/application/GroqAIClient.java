@@ -43,19 +43,20 @@ public class GroqAIClient implements AIClient {
 
         try {
             Map<String, Object> body = Map.of(
-                    "model", model,
-                    "messages", List.of(
-                            Map.of(
-                                    "role", "system",
-                                    "content", "Você é um escritor profissional especializado em ebooks. Siga rigorosamente as instruções recebidas."
-                            ),
-                            Map.of(
-                                    "role", "user",
-                                    "content", prompt
-                            )
-                    ),
-                    "temperature", 0.3
-            );
+    "model", model,
+    "messages", List.of(
+        Map.of(
+            "role", "system",
+            "content", "Você é um escritor profissional especializado em ebooks. Siga rigorosamente as instruções recebidas."
+        ),
+        Map.of(
+            "role", "user",
+            "content", prompt
+        )
+    ),
+    "temperature", 0.3,
+    "max_tokens", 8192
+);
 
             String json = mapper.writeValueAsString(body);
 

@@ -43,11 +43,9 @@ public class EbookController {
     ) { }
 
     public record AddChapterRequest(
-    long userId,
-    String password,
-    String title,
-    String content,
-    int position
+        String title,
+        String content,
+        int position
     ) {
     }
 
@@ -90,12 +88,10 @@ public ResponseEntity<Chapter> adicionarCapitulo(
         @RequestBody AddChapterRequest request) {
 
     Chapter chapter = service.adicionarCapitulo(
-        ebookId,
-        request.userId(),
-        request.password(),
-        request.title(),
-        request.content(),
-        request.position()
+            ebookId,
+            request.title(),
+            request.content(),
+            request.position()
     );
 
     return ResponseEntity.status(HttpStatus.CREATED).body(chapter);

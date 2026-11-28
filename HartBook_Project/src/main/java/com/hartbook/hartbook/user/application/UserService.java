@@ -27,53 +27,34 @@ public class UserService {
 
     public User find(long id) { return dao.buscarUsuario(id); }
 
-    public void deletarUsuario(long id, String password) {
-        User user = dao.buscarUsuario(id);
+    public void deletarUsuario(long id) {
+    dao.deletarUsuario(id);
+}
 
-        String passwordHash = PasswordHasher.hash(password);
-
-        if (!passwordHash.equals(user.passwordHash())) {
-            throw new IllegalArgumentException("Invalid password");
-        }
-
-        dao.deletarUsuario(id);
+public void atualizarUsuario(long id, String name, String email) {
+    if (id <= 0) {
+        throw new IllegalArgumentException("Invalid user ID");
     }
 
-    public void atualizarUsuario(long id, String name, String email, String password) {
-        if (id <= 0) {
-            throw new IllegalArgumentException("Invalid user ID");
-        }
-
-        if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Name cannot be empty");
-        }
-
-        if (email == null || email.isBlank()) {
-            throw new IllegalArgumentException("Email cannot be empty");
-        }
-
-        if (password == null || password.isBlank()) {
-            throw new IllegalArgumentException("Password is required");
-        }
-
-        User userAtual = dao.buscarUsuario(id);
-
-        String passwordHash = PasswordHasher.hash(password);
-
-        if (!passwordHash.equals(userAtual.passwordHash())) {
-            throw new IllegalArgumentException("Invalid password");
-        }
-
-        User userAtualizado = new User(
-            userAtual.id(),
-            name,
-            email,
-            userAtual.passwordHash()
-        );
-
-        dao.atualizarUsuario(userAtualizado);
+    if (name == null || name.isBlank()) {
+        throw new IllegalArgumentException("Name cannot be empty");
     }
 
+    if (email == null || email.isBlank()) {
+        throw new IllegalArgumentException("Email cannot be empty");
+    }
+
+    User userAtual = dao.buscarUsuario(id);
+
+    User userAtualizado = new User(
+        userAtual.id(),
+        name,
+        email,
+        userAtual.passwordHash()
+    );
+
+    dao.atualizarUsuario(userAtualizado);
+}
     public User login(String email, String password) {
         if (email == null || email.isBlank()) {
             throw new IllegalArgumentException("Email is required");
@@ -93,5 +74,7 @@ public class UserService {
         return user;
     }
 
-    
+    public long buscarOrganizationIdPorUsuario(long userId) {
+    return dao.buscarOrganizationIdPorUsuario(userId);
+    }
 }
