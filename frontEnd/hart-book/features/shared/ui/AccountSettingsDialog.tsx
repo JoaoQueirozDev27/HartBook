@@ -8,7 +8,7 @@ import {
   Icons,
 } from '@/features/shared/ui';
 import { useUser } from '@/features/shared/context/UserContext';
-import { deleteUserAccount } from '@/features/shared/api/user';
+import { deleteUser } from '@/features/shared/api/delete-user';
 import { updateUser } from '@/features/shared/api/update-user';
 import { updateAccountSchema, type UpdateAccountFormData } from '@/schemas/user.schema';
 
@@ -134,9 +134,9 @@ export function AccountSettingsDialog({ open, onOpenChange, anchorRef }: Account
     setDangerError(null);
     setIsDeleting(true);
     try {
-      const deleted = await deleteUserAccount(user.id);
-      if (!deleted) {
-        setDangerError('Não foi possível excluir a conta. Tente novamente.');
+      const response = await deleteUser(user.id);
+      if (!response.success) {
+        setDangerError(response.error ?? 'Não foi possível excluir a conta. Tente novamente.');
         return;
       }
       logout();
