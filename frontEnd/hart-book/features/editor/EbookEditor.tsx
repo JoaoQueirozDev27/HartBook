@@ -40,9 +40,9 @@ export function EbookEditor({ bookId, chapterId }: { bookId?: string; chapterId?
           if (currentBook.metadata) {
             setProperties((prev) => ({
               ...prev,
-              tema: currentBook.metadata?.tema || prev.tema,
-              publico: currentBook.metadata?.publico || prev.publico,
-              linguagem: currentBook.metadata?.linguagem || prev.linguagem,
+              tema: currentBook.metadata?.customTheme || prev.tema,
+              publico: currentBook.metadata?.targetAudience || prev.publico,
+              linguagem: currentBook.metadata?.languageType || prev.linguagem,
             }));
           }
         }

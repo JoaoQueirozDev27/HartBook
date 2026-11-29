@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useState, useCallback, ReactNode } from 'react';
 import { Chapter, EbookMetadata } from '@/types/editor';
 import { useRouter } from 'next/navigation';
+import { EbookResponse } from '@/schemas/ebook.schema';
 
 export interface Book {
   id: number;
@@ -26,7 +27,7 @@ interface SidebarContextType {
   setActiveChapterId: React.Dispatch<React.SetStateAction<number | null>>;
   setBookTitle: React.Dispatch<React.SetStateAction<string>>;
   setActiveView: React.Dispatch<React.SetStateAction<ActiveView>>;
-  handleAddBook: (metadata?: EbookMetadata) => number;
+  handleAddBook: (ebook: EbookResponse) => number;
   handleDeleteBook: (id: number) => void;
   handleAddChapter: (targetBookId?: number) => void;
   handleDeleteChapter: (id: number, targetBookId?: number) => void;
@@ -99,25 +100,26 @@ export function SidebarProvider({ children, initialChapters = [] }: SidebarProvi
   }, [activeBookId]);
 
   // Adicionar novo Ebook
-  const handleAddBook = useCallback((meta?: EbookMetadata): number => {
-    let createdId = 1;
-    setBooks((prev) => {
-      const newBookId = prev.length > 0 ? Math.max(...prev.map((b) => b.id)) + 1 : 1;
-      createdId = newBookId;
-      const initialBookChapters: Chapter[] = [
-        { id: 1, title: 'Capítulo 1: Introdução' },
-      ];
-      const newBook: Book = {
-        id: newBookId,
-        title: meta?.title?.trim() || ('Novo Ebook ' + newBookId),
-        chapters: initialBookChapters,
-        metadata: meta,
-      };
-      setActiveBookId(newBookId);
-      setActiveChapterId(1);
-      return [...prev, newBook];
-    });
-    return createdId;
+  const handleAddBook = useCallback((ebook: EbookResponse): number => {
+    const newBook: Book = {
+      id: ebook.id,
+      title: ebook.title,
+      chapters: [{ id: 1, title: 'Capítulo 1: Introdução' }],
+      metadata: {
+        title: ebook.title,
+        theme: ebook.theme,
+        customTheme: ebook.customTheme,
+        targetAudience: ebook.targetAudience,
+        languageType: ebook.languageType,
+        rules: ebook.rules ?? undefined,
+        observations: ebook.observations ?? undefined,
+      },
+    };
+
+    setBooks((prev) => [...prev, newBook]);
+    setActiveBookId(ebook.id);
+    setActiveChapterId(1);
+    return ebook.id;
   }, []);
 
   const handleDeleteBook = useCallback((bookIdToDelete: number) => {

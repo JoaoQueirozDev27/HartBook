@@ -16,6 +16,7 @@ import {
 import { useSidebar } from '@/features/editor/context/SidebarContext';
 import { createEbookSchema, CreateEbookFormData } from '@/schemas/ebook.schema';
 import { routes } from '@/lib/routes';
+import { createEbook } from '@/features/editor/handlers/create-ebook';
 
 export interface CreateEbookDialogProps {
   open: boolean;
@@ -44,6 +45,7 @@ export function CreateEbookDialog({
   const [formData, setFormData] = React.useState<CreateEbookFormData>(INITIAL_FORM);
   const [errors, setErrors] = React.useState<Partial<Record<keyof CreateEbookFormData, string>>>({});
   const [isSubmitting, setIsSubmitting] = React.useState(false);
+  const [submitError, setSubmitError] = React.useState<string | null>(null);
 
   const handleChange = (field: keyof CreateEbookFormData, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -59,39 +61,64 @@ export function CreateEbookDialog({
     onOpenChange(false);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const result = createEbookSchema.safeParse(formData);
+  const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
+  setSubmitError(null);
 
-    if (!result.success) {
-      const fieldErrors: Partial<Record<keyof CreateEbookFormData, string>> = {};
-      
-      result.error.issues.forEach((issue) => {
-        const field = issue.path[0] as keyof CreateEbookFormData;
-        if (field && !fieldErrors[field]) {
-          fieldErrors[field] = issue.message;
-        }
-      });
-      setErrors(fieldErrors);
+  const result = createEbookSchema.safeParse(formData);
+  if (!result.success) {
+    const fieldErrors: Partial<Record<keyof CreateEbookFormData, string>> = {};
+    result.error.issues.forEach((issue) => {
+      const field = issue.path[0] as keyof CreateEbookFormData;
+      if (field && !fieldErrors[field]) fieldErrors[field] = issue.message;
+    });
+    setErrors(fieldErrors);
+    return;
+  }
+
+  const resetAndClose = () => {
+    setFormData(INITIAL_FORM);
+    setErrors({});
+    setSubmitError(null);
+    onOpenChange(false);
+  };
+
+  const handleClose = () => {
+    if (isSubmitting) return;
+    resetAndClose();
+  };
+
+  const userId = localStorage.getItem('userId');
+  const organizationId = localStorage.getItem('organizationId');
+  if (!userId || !organizationId) {
+    setSubmitError('Sessão inválida. Faça login novamente.');
+    return;
+  }
+
+  setIsSubmitting(true);
+  try {
+    const response = await createEbook(result.data, userId, organizationId);
+
+    if (!response.success) {
+      setSubmitError(response.message);
       return;
     }
 
-    
-    setIsSubmitting(true);
-    try {
-      const newBookId = handleAddBook(result.data);
-      handleClose();
-      if (onSuccess) {
-        onSuccess(newBookId);
-      } else {
-        router.push(routes.editor(newBookId, 1));
-      }
-    } catch (err) {
-      console.error('Erro ao criar ebook:', err);
-    } finally {
-      setIsSubmitting(false);
+    const newBookId = handleAddBook(response.ebook);
+    resetAndClose(); // não use handleClose aqui: ele retorna cedo enquanto isSubmitting é true
+
+    if (onSuccess) {
+      onSuccess(newBookId);
+    } else {
+      router.push(routes.editor(newBookId, 1));
     }
-  };
+  } catch (err) {
+    console.error('Erro ao criar ebook:', err);
+    setSubmitError('Erro inesperado. Tente novamente.');
+  } finally {
+    setIsSubmitting(false);
+  }
+};
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
@@ -121,9 +148,9 @@ export function CreateEbookDialog({
           <Input
             label="Tema"
             placeholder="Ex: Engenharia de Software & Microsserviços"
-            value={formData.theme}
-            onChange={(e) => handleChange('theme', e.target.value)}
-            error={errors.theme}
+            value={formData.customTheme}
+            onChange={(e) => handleChange('customTheme', e.target.value)}
+            error={errors.customTheme}
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -144,6 +171,11 @@ export function CreateEbookDialog({
             />
           </div>
 
+          {submitError && (
+            <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm" role="alert">
+              {submitError}
+            </div>
+          )}
 
           <DialogFooter>
             <Button
