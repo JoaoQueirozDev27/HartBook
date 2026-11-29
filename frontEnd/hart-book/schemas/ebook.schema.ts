@@ -67,3 +67,9 @@ export const chapterResponseSchema = z.object({
 });
 
 export type ChapterResponse = z.infer<typeof chapterResponseSchema>;
+
+export const updateChapterApiSchema = z.object({
+  content: z.string(),
+});
+
+export type UpdateChapterApiRequest = z.infer<typeof updateChapterApiSchema>;

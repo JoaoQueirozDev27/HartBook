@@ -96,7 +96,10 @@ export default function EditorBlockNote({
       editor={editor}
       theme="light"
       slashMenu={false}
-      onChange={() => onContentChange?.(JSON.stringify(editor.document))}
+      onChange={async () => {
+        const markdown = await editor.blocksToMarkdownLossy(editor.document);
+        onContentChange?.(markdown);
+      }}
       formattingToolbar={false}
     >
 

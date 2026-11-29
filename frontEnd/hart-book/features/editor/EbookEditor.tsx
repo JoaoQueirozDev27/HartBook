@@ -8,6 +8,7 @@ import { useSidebar } from './context/SidebarContext';
 
 import dynamic from 'next/dynamic';
 import TitleElement from './components/TitleElement';
+import { SaveStatus, useChapterAutosave } from './hooks/useChapterAutoSave';
 
 const INITIAL_PROPERTIES: EbookProperties = {
   tema: 'Tecnologia & Programação',
@@ -15,6 +16,14 @@ const INITIAL_PROPERTIES: EbookProperties = {
   linguagem: 'Técnica / Didática',
   regras: 'Sem jargões desnecessários, focar em exemplos reais.',
   cores: 'Tema Dark (Azul e Cinza)',
+};
+
+const STATUS_TEXT: Record<SaveStatus, string> = {
+  idle: 'Salvo automaticamente',
+  pending: 'Alterações não salvas...',
+  saving: 'Salvando...',
+  saved: 'Salvo',
+  error: 'Erro ao salvar. Tentaremos novamente',
 };
 
 const EditorBlockNote = dynamic(() => import('./components/EditorBlockNote'), {
@@ -87,6 +96,28 @@ export function EbookEditor({ bookId, chapterId }: { bookId?: string; chapterId?
     alert('Exportação iniciada! Gerando arquivos PDF, EPUB e MOBI a partir da sua obra.');
   }, []);
 
+  // const onChapterContentChange = () => {
+  //   //Implementar debounce
+  //   //Após delay, enviar ao banco o id do capítulo e do ebook, para atualizar o conteúdo
+  //   //É necessário atualizar um estado com o conteúdo antigo ou inicial. Ao atualizar, enviaremos tudo ao banco.
+  //   //Implementar isso utilizando o optimistic UI, para que o usuário não perceba a demora do envio ao banco.
+
+  // }
+
+  const handleOptimisticUpdate = useCallback(
+    (chapId: number, content: string) => {
+      setChapters((prev) => prev.map((c) => (c.id === chapId ? { ...c, content } : c)));
+    },
+    [setChapters]
+  );
+
+  const { onContentChange: onChapterContentChange, status: saveStatus } = useChapterAutosave({
+    ebookId: activeBookId,
+    chapterId: activeChapterId,
+    initialContent: activeChapter?.content,
+    onOptimisticUpdate: handleOptimisticUpdate,
+  });
+
   return (
     <div className="flex h-screen w-full bg-white font-sans text-slate-900 overflow-hidden selection:bg-indigo-100 relative">
       {/* Área Central: Navbar e Documento A4 */}
@@ -109,7 +140,7 @@ export function EbookEditor({ bookId, chapterId }: { bookId?: string; chapterId?
               <EditorBlockNote
                 key={chapterId}
                 //initialContent={chapterContent}
-                //onContentChange={onChapterContentChange}
+                onContentChange={onChapterContentChange}
               />
             </div>
           </article>
