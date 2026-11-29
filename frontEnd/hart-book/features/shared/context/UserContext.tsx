@@ -40,6 +40,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
     localStorage.removeItem('userId');
     localStorage.removeItem('organizationId');
     setUser(null);
+    window.location.href = '/'; // redireciona para a landing page
   };
 
   return (
