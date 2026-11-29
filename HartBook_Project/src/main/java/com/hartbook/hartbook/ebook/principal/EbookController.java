@@ -13,6 +13,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -95,5 +96,20 @@ public ResponseEntity<Chapter> adicionarCapitulo(
     );
 
     return ResponseEntity.status(HttpStatus.CREATED).body(chapter);
+}
+
+    @DeleteMapping("/{id}")
+public ResponseEntity<Void> excluirEbook(@PathVariable long id) {
+    service.excluirEbook(id);
+    return ResponseEntity.noContent().build();
+}
+
+@DeleteMapping("/{ebookId}/chapters/{chapterId}")
+public ResponseEntity<Void> excluirCapitulo(
+        @PathVariable long ebookId,
+        @PathVariable long chapterId) {
+
+    service.excluirCapitulo(ebookId, chapterId);
+    return ResponseEntity.noContent().build();
 }
 }

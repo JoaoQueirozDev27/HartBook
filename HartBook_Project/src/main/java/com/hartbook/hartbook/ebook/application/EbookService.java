@@ -108,6 +108,24 @@ public class EbookService {
     );
 
     return dao.inserirCapitulo(chapter);
+}   
+    public void excluirEbook(long ebookId) {
+    if (ebookId <= 0) {
+        throw new IllegalArgumentException("Invalid ID");
+    }
+
+    dao.excluirEbook(ebookId);
+}
+
+public void excluirCapitulo(long ebookId, long chapterId) {
+    if (ebookId <= 0 || chapterId <= 0) {
+        throw new IllegalArgumentException("Invalid ID");
+    }
+
+    // Verifica se o ebook existe.
+    dao.buscarEbook(ebookId);
+
+    dao.excluirCapitulo(ebookId, chapterId);
 }
 }
 

@@ -314,4 +314,41 @@ public class EbookDAO {
 
     return jdbc.queryForObject(sql, obj, Integer.class);
 }
+    @Transactional
+public void excluirEbook(long ebookId) {
+    // Garante que o ebook existe.
+    buscarEbook(ebookId);
+
+    String sqlExcluirCapitulos =
+            "DELETE FROM chapters WHERE ebook_id = ?";
+    String sqlExcluirCores =
+            "DELETE FROM ebook_color_schemes WHERE ebook_id = ?";
+    String sqlExcluirEbook =
+            "DELETE FROM ebooks WHERE id = ?";
+
+    Object[] parametros = new Object[1];
+    parametros[0] = ebookId;
+
+    jdbc.update(sqlExcluirCapitulos, parametros);
+    jdbc.update(sqlExcluirCores, parametros);
+    jdbc.update(sqlExcluirEbook, parametros);
+}
+
+@Transactional
+public void excluirCapitulo(long ebookId, long chapterId) {
+    String sql = """
+            DELETE FROM chapters
+            WHERE id = ? AND ebook_id = ?
+            """;
+
+    Object[] parametros = new Object[2];
+    parametros[0] = chapterId;
+    parametros[1] = ebookId;
+
+    int linhasAfetadas = jdbc.update(sql, parametros);
+
+    if (linhasAfetadas == 0) {
+        throw new ResourceNotFoundException("Chapter not found");
+    }
+}
 }
