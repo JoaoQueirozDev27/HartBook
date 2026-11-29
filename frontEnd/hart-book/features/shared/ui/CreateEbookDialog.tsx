@@ -110,7 +110,7 @@ export function CreateEbookDialog({
     if (onSuccess) {
       onSuccess(newBookId);
     } else {
-      router.push(routes.editor(newBookId, 1));
+      router.push(routes.editor(newBookId, response.chapter.id));
     }
   } catch (err) {
     console.error('Erro ao criar ebook:', err);

@@ -50,3 +50,20 @@ export const ebookResponseSchema = z.object({
 });
 
 export type EbookResponse = z.infer<typeof ebookResponseSchema>;
+
+export const createChapterApiSchema = z.object({
+  title: z.string().min(1),
+  content: z.string(),
+  position: z.number().int().min(0),
+});
+
+export type CreateChapterApiRequest = z.infer<typeof createChapterApiSchema>;
+
+export const chapterResponseSchema = z.object({
+  id: z.number().int().positive(),
+  title: z.string(),
+  content: z.string(),
+  position: z.number().int().min(0),
+});
+
+export type ChapterResponse = z.infer<typeof chapterResponseSchema>;
