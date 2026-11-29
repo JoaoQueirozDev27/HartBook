@@ -1,19 +1,29 @@
 'use client';
 
-import { useState, useActionState } from 'react';
+import { useState, useActionState, useEffect } from 'react';
 import { Icons } from '../shared/ui/icons';
 import { Input, Button, Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, Label } from '../shared/ui';
 import { loginSchema, type LoginFormData } from './login-schema';
 import { loginUser, type LoginActionResult } from './handlers/login-handler';
 
 export default function LoginElement() {
-  const [formData, setFormData] = useState<LoginFormData>({
-    email: '',
-    password: '',
-  });
+  const [formData, setFormData] = useState<LoginFormData>({ email: '', password: '' });
   const [errors, setErrors] = useState<Partial<LoginFormData>>({});
-  const [submitError, setSubmitError] = useState<string | null>(null);
-  const [actionState, actionDispatch, isPending] = useActionState(loginUser, { success: false, message: '' } as LoginActionResult);
+
+  const [state, formAction, isPending] = useActionState(loginUser, {
+    success: false,
+    message: '',
+  } as LoginActionResult);
+
+  const submitError = !state.success && state.message ? state.message : null;
+
+  useEffect(() => {
+    if (state.success) {
+      localStorage.setItem('userId', state.user.id);
+      localStorage.setItem('organizationId', String(state.user.organizationId));
+      window.location.href = '/inicio';
+    }
+  }, [state]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -24,34 +34,16 @@ export default function LoginElement() {
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitError(null);
-
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     const result = loginSchema.safeParse(formData);
     if (!result.success) {
+      e.preventDefault(); // impede a action de rodar
       const fieldErrors: Partial<LoginFormData> = {};
-      result.error.issues.forEach((err) => {
-        if (err.path[0]) {
-          fieldErrors[err.path[0] as keyof LoginFormData] = err.message;
-        }
+      result.error.issues.forEach((issue) => {
+        const field = issue.path[0] as keyof LoginFormData | undefined;
+        if (field && !fieldErrors[field]) fieldErrors[field] = issue.message;
       });
       setErrors(fieldErrors);
-      return;
-    }
-
-    // Use Server Action via useActionState
-    const formDataToSubmit = new FormData();
-    formDataToSubmit.append('email', formData.email);
-    formDataToSubmit.append('password', formData.password);
-    
-    await actionDispatch(formDataToSubmit);
-
-    if (actionState.success) {
-      console.log('Login successful:', actionState.user);
-      window.location.href = '/editor';
-    } else {
-      setSubmitError(actionState.message);
     }
   };
 
@@ -77,7 +69,7 @@ export default function LoginElement() {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+          <form action={formAction} onSubmit={handleSubmit} className="space-y-5" noValidate>
             <Input
               id="email"
               name="email"

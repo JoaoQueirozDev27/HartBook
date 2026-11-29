@@ -3,7 +3,7 @@
 import { loginSchema, type LoginFormData } from '../login-schema';
 
 export type LoginActionResult =
-  | { success: true; user: { id: string; name: string; email: string } }
+  | { success: true; user: { id: string; name: string; email: string, organizationId: number } }
   | { success: false; message: string };
 
 const getApiUrl = (): string => {
@@ -57,6 +57,7 @@ export async function loginUser(
         id: String(userData.id),
         name: userData.name,
         email: userData.email,
+        organizationId: Number(userData.organizationId),
       },
     };
   } catch (error) {
