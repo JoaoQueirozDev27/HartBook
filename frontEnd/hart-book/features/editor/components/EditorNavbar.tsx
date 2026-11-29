@@ -13,7 +13,7 @@ export function EditorNavbar({
   bookTitle,
   chapterTitle,
   onExport,
-  statusText = 'Salvo automaticamente',
+  statusText,
 }: EditorNavbarProps) {
   return (
     <header className="h-14 flex items-center justify-between px-6 sticky top-0 bg-slate-100/90 backdrop-blur-md z-10 border-b border-slate-200/80">

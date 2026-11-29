@@ -5,10 +5,11 @@ import { EditorNavbar } from './components/EditorNavbar';
 import { EditorAiChatWidget, type EditorAiChatWidgetRef } from './components/EditorAiChatWidget';
 import { Chapter, EbookProperties, ChatMessage } from '@/types/editor';
 import { useSidebar } from './context/SidebarContext';
+import { useChapterAutosave, type ChapterPatch, type SaveStatus } from './hooks/useChapterAutoSave';
+
 
 import dynamic from 'next/dynamic';
 import TitleElement from './components/TitleElement';
-import { SaveStatus, useChapterAutosave } from './hooks/useChapterAutoSave';
 
 const INITIAL_PROPERTIES: EbookProperties = {
   tema: 'Tecnologia & Programação',
@@ -96,25 +97,17 @@ export function EbookEditor({ bookId, chapterId }: { bookId?: string; chapterId?
     alert('Exportação iniciada! Gerando arquivos PDF, EPUB e MOBI a partir da sua obra.');
   }, []);
 
-  // const onChapterContentChange = () => {
-  //   //Implementar debounce
-  //   //Após delay, enviar ao banco o id do capítulo e do ebook, para atualizar o conteúdo
-  //   //É necessário atualizar um estado com o conteúdo antigo ou inicial. Ao atualizar, enviaremos tudo ao banco.
-  //   //Implementar isso utilizando o optimistic UI, para que o usuário não perceba a demora do envio ao banco.
-
-  // }
-
   const handleOptimisticUpdate = useCallback(
-    (chapId: number, content: string) => {
-      setChapters((prev) => prev.map((c) => (c.id === chapId ? { ...c, content } : c)));
+    (chapId: number, patch: ChapterPatch) => {
+      setChapters((prev) => prev.map((c) => (c.id === chapId ? { ...c, ...patch } : c)));
     },
     [setChapters]
   );
 
-  const { onContentChange: onChapterContentChange, status: saveStatus } = useChapterAutosave({
+  const { saveTitle, saveContent, status: saveStatus } = useChapterAutosave({
     ebookId: activeBookId,
     chapterId: activeChapterId,
-    initialContent: activeChapter?.content,
+    chapter: activeChapter,
     onOptimisticUpdate: handleOptimisticUpdate,
   });
 
@@ -126,6 +119,7 @@ export function EbookEditor({ bookId, chapterId }: { bookId?: string; chapterId?
           bookTitle={title}
           chapterTitle={activeChapter?.title}
           onExport={handleExport}
+          statusText={STATUS_TEXT[saveStatus]}
         />
         
         <div
@@ -133,14 +127,14 @@ export function EbookEditor({ bookId, chapterId }: { bookId?: string; chapterId?
           className="flex-1 overflow-y-auto w-full flex flex-col items-center py-12 scroll-smooth"
         >
           <article className="w-full max-w-[794px] min-h-[1123px] bg-white shadow-xl flex flex-col px-16 py-20 relative border border-slate-200/60 mb-12 rounded-sm">
-            <TitleElement text={activeChapter?.title || 'Sem título'} />
+            <TitleElement text={activeChapter?.title || 'Sem título'} onTitleChange={saveTitle} />
 
             {/* key força remontar o editor ao trocar de capítulo */}
             <div className="flex-1 -mx-[54px]">
               <EditorBlockNote
                 key={chapterId}
                 //initialContent={chapterContent}
-                onContentChange={onChapterContentChange}
+                onContentChange={saveContent}
               />
             </div>
           </article>

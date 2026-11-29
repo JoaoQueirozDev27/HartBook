@@ -1,50 +1,54 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { updateChapterContent } from '../handlers/update-chapter-content';
+import type { Chapter } from '@/types/editor';
+import { updateChapter } from '../handlers/update-chapter';
 
 export type SaveStatus = 'idle' | 'pending' | 'saving' | 'saved' | 'error';
+
+interface ChapterDraft {
+  title: string;
+  content: string;
+}
+
+export type ChapterPatch = Partial<ChapterDraft>;
 
 interface SaveJob {
   ebookId: number;
   chapterId: number;
-  content: string;
+  draft: ChapterDraft;
 }
 
 interface UseChapterAutosaveOptions {
   ebookId: number | null;
   chapterId: number | null;
-  /** Conteúdo vindo do banco; serve de baseline para não salvar à toa */
-  initialContent?: string;
+  /** Capítulo atual vindo do estado/banco: serve de baseline */
+  chapter?: Chapter;
   delay?: number;
   /** Optimistic UI: atualiza o estado local imediatamente */
-  onOptimisticUpdate?: (chapterId: number, content: string) => void;
+  onOptimisticUpdate?: (chapterId: number, patch: ChapterPatch) => void;
 }
 
 const keyOf = (ebookId: number, chapterId: number) => `${ebookId}:${chapterId}`;
+const isSame = (a?: ChapterDraft, b?: ChapterDraft) =>
+  !!a && !!b && a.title === b.title && a.content === b.content;
 
 export function useChapterAutosave({
   ebookId,
   chapterId,
-  initialContent,
+  chapter,
   delay = 1500,
   onOptimisticUpdate,
 }: UseChapterAutosaveOptions) {
   const [status, setStatus] = useState<SaveStatus>('idle');
 
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const pendingRef = useRef<SaveJob | null>(null);          // último conteúdo ainda não enviado
-  const lastSavedRef = useRef<Map<string, string>>(new Map()); // última versão confirmada por capítulo
+  const pendingRef = useRef<SaveJob | null>(null);
   const isSavingRef = useRef(false);
-
-  // Baseline: o conteúdo inicial conta como "já salvo"
-  useEffect(() => {
-    if (ebookId === null || chapterId === null) return;
-    const key = keyOf(ebookId, chapterId);
-    if (!lastSavedRef.current.has(key)) {
-      lastSavedRef.current.set(key, initialContent ?? '');
-    }
-  }, [ebookId, chapterId, initialContent]);
+  const draftsRef = useRef<Map<string, ChapterDraft>>(new Map());    // versão local mais recente
+  const lastSavedRef = useRef<Map<string, ChapterDraft>>(new Map()); // última versão confirmada
+  const chapterRef = useRef(chapter);
+  chapterRef.current = chapter;
 
   const clearTimer = () => {
     if (timerRef.current) {
@@ -53,8 +57,8 @@ export function useChapterAutosave({
     }
   };
 
-  // Envia o pendente. Salvamentos são serializados: nunca há 2 requests em paralelo,
-  // e se chegar conteúdo novo durante um envio, o loop envia logo em seguida.
+  // Salvamentos serializados: nunca 2 requests em paralelo.
+  // Se chegar algo novo durante um envio, o loop envia logo em seguida.
   const flush = useCallback(async () => {
     clearTimer();
     if (isSavingRef.current) return;
@@ -66,18 +70,17 @@ export function useChapterAutosave({
         pendingRef.current = null;
 
         const key = keyOf(job.ebookId, job.chapterId);
-        if (lastSavedRef.current.get(key) === job.content) continue;
+        if (isSame(lastSavedRef.current.get(key), job.draft)) continue;
 
         setStatus('saving');
-        const result = await updateChapterContent(job.ebookId, job.chapterId, job.content);
+        const result = await updateChapter(job.ebookId, job.chapterId, job.draft);
 
         if (!result.success) {
-          // Mantém para retry, a menos que já exista algo mais novo
-          if (!pendingRef.current) pendingRef.current = job;
+          if (!pendingRef.current) pendingRef.current = job; // mantém para retry
           setStatus('error');
           return;
         }
-        lastSavedRef.current.set(key, job.content);
+        lastSavedRef.current.set(key, job.draft);
       }
       setStatus('saved');
     } catch {
@@ -87,26 +90,43 @@ export function useChapterAutosave({
     }
   }, []);
 
-  const onContentChange = useCallback(
-    (content: string) => {
+  const update = useCallback(
+    (patch: ChapterPatch, immediate = false) => {
       if (ebookId === null || chapterId === null) return;
+      const key = keyOf(ebookId, chapterId);
 
-      // Sem mudança real em relação ao último salvo (ex.: onChange disparado no load)
-      if (lastSavedRef.current.get(keyOf(ebookId, chapterId)) === content) {
+      const base: ChapterDraft = draftsRef.current.get(key) ?? {
+        title: chapterRef.current?.title ?? '',
+        content: chapterRef.current?.content ?? '',
+      };
+      if (!lastSavedRef.current.has(key)) lastSavedRef.current.set(key, base);
+
+      const draft = { ...base, ...patch };
+      draftsRef.current.set(key, draft);
+
+      // Nada mudou de fato (ex.: onChange disparado no load)
+      if (isSame(lastSavedRef.current.get(key), draft)) {
         pendingRef.current = null;
         clearTimer();
         return;
       }
 
-      onOptimisticUpdate?.(chapterId, content);
-      pendingRef.current = { ebookId, chapterId, content };
+      onOptimisticUpdate?.(chapterId, patch);
+      pendingRef.current = { ebookId, chapterId, draft };
       setStatus('pending');
 
       clearTimer();
-      timerRef.current = setTimeout(() => void flush(), delay);
+      if (immediate) {
+        void flush();
+      } else {
+        timerRef.current = setTimeout(() => void flush(), delay);
+      }
     },
     [ebookId, chapterId, delay, flush, onOptimisticUpdate]
   );
+
+  const saveTitle = useCallback((title: string) => update({ title }, true), [update]);
+  const saveContent = useCallback((content: string) => update({ content }), [update]);
 
   // Ao trocar de capítulo ou desmontar: envia o que estiver pendente
   useEffect(() => {
@@ -115,18 +135,17 @@ export function useChapterAutosave({
     };
   }, [ebookId, chapterId, flush]);
 
-  // Ao esconder/fechar a aba: tenta enviar também
   useEffect(() => {
-    const handleVisibility = () => {
+    const handleHide = () => {
       if (document.visibilityState === 'hidden') void flush();
     };
-    document.addEventListener('visibilitychange', handleVisibility);
-    window.addEventListener('pagehide', handleVisibility);
+    document.addEventListener('visibilitychange', handleHide);
+    window.addEventListener('pagehide', handleHide);
     return () => {
-      document.removeEventListener('visibilitychange', handleVisibility);
-      window.removeEventListener('pagehide', handleVisibility);
+      document.removeEventListener('visibilitychange', handleHide);
+      window.removeEventListener('pagehide', handleHide);
     };
   }, [flush]);
 
-  return { onContentChange, status, retry: flush };
+  return { saveTitle, saveContent, status, retry: flush };
 }
