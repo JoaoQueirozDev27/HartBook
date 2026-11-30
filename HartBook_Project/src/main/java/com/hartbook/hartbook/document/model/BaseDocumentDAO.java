@@ -48,4 +48,22 @@ public class BaseDocumentDAO {
         }
         return conteudos;
     }
+
+    public void excluirPorEbook(long ebookId) {
+    List<BaseDocument> documentos = buscarPorEbook(ebookId);
+
+    try {
+        for (BaseDocument documento : documentos) {
+            Files.deleteIfExists(Paths.get(documento.filePath()));
+        }
+    } catch (IOException e) {
+        throw new IllegalStateException(
+                "Could not delete base document files",
+                e
+        );
+    }
+
+    String sql = "DELETE FROM base_documents WHERE ebook_id = ?";
+    jdbc.update(sql, ebookId);
+    }
 }

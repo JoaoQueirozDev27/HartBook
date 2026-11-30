@@ -14,6 +14,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.hartbook.hartbook.document.model.BaseDocumentDAO;
 import com.hartbook.hartbook.ebook.domain.*;
 import com.hartbook.hartbook.shared.exception.ResourceNotFoundException;
 
@@ -22,6 +23,9 @@ public class EbookDAO {
 
     @Autowired
     private DataSource dataSource;
+
+    @Autowired
+    private BaseDocumentDAO documentos;
 
     private JdbcTemplate jdbc;
 
@@ -316,22 +320,23 @@ public class EbookDAO {
 }
     @Transactional
 public void excluirEbook(long ebookId) {
-    // Garante que o ebook existe.
     buscarEbook(ebookId);
+    documentos.excluirPorEbook(ebookId);
+    jdbc.update(
+            "DELETE FROM chapters WHERE ebook_id = ?",
+            ebookId
+    );
 
-    String sqlExcluirCapitulos =
-            "DELETE FROM chapters WHERE ebook_id = ?";
-    String sqlExcluirCores =
-            "DELETE FROM ebook_color_schemes WHERE ebook_id = ?";
-    String sqlExcluirEbook =
-            "DELETE FROM ebooks WHERE id = ?";
+    jdbc.update(
+            "DELETE FROM ebook_color_schemes WHERE ebook_id = ?",
+            ebookId
+    );
 
-    Object[] parametros = new Object[1];
-    parametros[0] = ebookId;
-
-    jdbc.update(sqlExcluirCapitulos, parametros);
-    jdbc.update(sqlExcluirCores, parametros);
-    jdbc.update(sqlExcluirEbook, parametros);
+    // Por último, exclui o ebook.
+    jdbc.update(
+            "DELETE FROM ebooks WHERE id = ?",
+            ebookId
+    );
 }
 
 @Transactional
