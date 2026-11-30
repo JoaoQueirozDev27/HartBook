@@ -110,26 +110,23 @@ public class EbookDAO {
     }
 
     public List<Ebook> buscarPorOrganizacao(long organizationId) {
-        String sql = """
-                SELECT * FROM ebooks
-                WHERE organization_id = ?
-                ORDER BY id
-                """;
+    String sql = """
+            SELECT * FROM ebooks
+            WHERE organization_id = ?
+            ORDER BY id
+            """;
 
-        Object[] obj = new Object[1];
-        obj[0] = organizationId;
+    List<Map<String, Object>> registros =
+            jdbc.queryForList(sql, organizationId);
 
-        List<Map<String, Object>> registros =
-                jdbc.queryForList(sql, obj);
+    List<Ebook> ebooks = new ArrayList<>();
 
-        List<Ebook> ebooks = new ArrayList<>();
-
-        for (Map<String, Object> registro : registros) {
-            ebooks.add(converterEbook(registro));
-        }
-
-        return ebooks;
+    for (Map<String, Object> registro : registros) {
+        ebooks.add(converterEbook(registro));
     }
+
+    return ebooks;
+}
 
     public void atualizarStatus(long id, EbookStatus status) {
         String sql = "UPDATE ebooks SET status = ? WHERE id = ?";

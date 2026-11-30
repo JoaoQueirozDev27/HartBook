@@ -112,4 +112,10 @@ public ResponseEntity<Void> excluirCapitulo(
     service.excluirCapitulo(ebookId, chapterId);
     return ResponseEntity.noContent().build();
 }
+
+@GetMapping("/byOrganization/{id}")
+public List<Ebook> byOrganization(@PathVariable long id) {
+    return service.byOrganization(id);
+}
+
 }
