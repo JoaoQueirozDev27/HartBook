@@ -36,6 +36,9 @@ export function EbookEditor({ bookId, chapterId }: { bookId?: string; chapterId?
   const { books, activeBookId, setActiveBookId, chapters, activeChapterId, setActiveChapterId, setChapters, setBookTitle } = useSidebar();
   const chatWidgetRef = useRef<EditorAiChatWidgetRef | null>(null);
 
+  console.log(chapters, activeChapterId, 'chapters, activeChapterId');
+  console.log(chapters.find((c) => c.id === activeChapterId)?.content || '')
+
   // #region: Efeitos para sincronizar bookId e chapterId com o estado global
   useEffect(() => {
     if (bookId) {
@@ -111,6 +114,9 @@ export function EbookEditor({ bookId, chapterId }: { bookId?: string; chapterId?
     onOptimisticUpdate: handleOptimisticUpdate,
   });
 
+  const targetChapterId = chapterId ? Number(chapterId) : activeChapterId;
+  const currentChapter = chapters.find((c) => c.id === targetChapterId);
+
   return (
     <div className="flex h-screen w-full bg-white font-sans text-slate-900 overflow-hidden selection:bg-indigo-100 relative">
       {/* Área Central: Navbar e Documento A4 */}
@@ -131,11 +137,15 @@ export function EbookEditor({ bookId, chapterId }: { bookId?: string; chapterId?
 
             {/* key força remontar o editor ao trocar de capítulo */}
             <div className="flex-1 -mx-[54px]">
-              <EditorBlockNote
-                key={chapterId}
-                //initialContent={mockContent}
-                onContentChange={saveContent}
-              />
+              {currentChapter ? (
+                <EditorBlockNote
+                  key={currentChapter.id}
+                  initialContent={currentChapter.content ?? ''}
+                  onContentChange={saveContent}
+                />
+              ) : (
+                <div className="min-h-[500px] animate-pulse bg-slate-50 rounded" />
+              )}
             </div>
           </article>
         </div>
