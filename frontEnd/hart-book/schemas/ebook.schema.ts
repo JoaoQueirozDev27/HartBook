@@ -71,6 +71,7 @@ export type ChapterResponse = z.infer<typeof chapterResponseSchema>;
 export const updateChapterApiSchema = z.object({
   title: z.string().trim().min(1),
   content: z.string(),
+  position: z.number().int().nonnegative().optional(),
 });
 
 export type UpdateChapterApiRequest = z.infer<typeof updateChapterApiSchema>;

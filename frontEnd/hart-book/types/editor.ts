@@ -6,6 +6,7 @@ export interface Chapter {
   id: number;
   title: string;
   content?: string;
+  position?: number | undefined;
 }
 
 export interface EbookProperties {

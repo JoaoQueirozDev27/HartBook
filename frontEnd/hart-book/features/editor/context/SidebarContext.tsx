@@ -59,7 +59,7 @@ const ebookToBook = (ebook: EbookResponse, chapters: Chapter[] = []): Book => ({
   },
 });
 
-const toChapter = (c: ChapterResponse): Chapter => ({ id: c.id, title: c.title, content: c.content });
+const toChapter = (c: ChapterResponse): Chapter => ({ id: c.id, title: c.title, content: c.content, position: c.position });
 
 const SidebarContext = createContext<SidebarContextType | null>(null);
 

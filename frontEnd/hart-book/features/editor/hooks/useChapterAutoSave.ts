@@ -9,6 +9,7 @@ export type SaveStatus = 'idle' | 'pending' | 'saving' | 'saved' | 'error';
 interface ChapterDraft {
   title: string;
   content: string;
+  position?: number | undefined;
 }
 
 export type ChapterPatch = Partial<ChapterDraft>;
@@ -73,7 +74,10 @@ export function useChapterAutosave({
         if (isSame(lastSavedRef.current.get(key), job.draft)) continue;
 
         setStatus('saving');
-        const result = await updateChapter(job.ebookId, job.chapterId, job.draft);
+        const result = await updateChapter(job.ebookId, job.chapterId, {
+          ...job.draft,
+          position: chapterRef.current?.position,
+        });
 
         if (!result.success) {
           if (!pendingRef.current) pendingRef.current = job; // mantém para retry

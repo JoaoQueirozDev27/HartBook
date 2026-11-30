@@ -36,9 +36,6 @@ export function EbookEditor({ bookId, chapterId }: { bookId?: string; chapterId?
   const { books, activeBookId, setActiveBookId, chapters, activeChapterId, setActiveChapterId, setChapters, setBookTitle } = useSidebar();
   const chatWidgetRef = useRef<EditorAiChatWidgetRef | null>(null);
 
-  console.log(chapters, activeChapterId, 'chapters, activeChapterId');
-  console.log(chapters.find((c) => c.id === activeChapterId)?.content || '')
-
   // #region: Efeitos para sincronizar bookId e chapterId com o estado global
   useEffect(() => {
     if (bookId) {
@@ -88,7 +85,7 @@ export function EbookEditor({ bookId, chapterId }: { bookId?: string; chapterId?
     },
   ]);
 
-  const activeChapter = chapters.find((c) => c.id === activeChapterId) || chapters[0];
+  const activeChapter = chapters.find((c) => c.id === activeChapterId) || chapters[0];  
 
   //chat
   const handleSendMessage = useCallback((text: string) => {
