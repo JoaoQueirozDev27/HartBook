@@ -29,20 +29,20 @@ export function EditorNavbar({
 
       <div className="flex items-center gap-3">
         <span className="text-xs text-slate-400 font-medium hidden sm:block">{statusText}</span>
-        <button
+        {/* <button
           type="button"
           onClick={onExport}
           className="text-sm px-4 py-1.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 active:scale-[0.98] transition-all font-medium shadow-xs flex items-center gap-1.5 cursor-pointer"
         >
           Exportar
-        </button>
-        <button
+        </button> */}
+        {/* <button
           type="button"
           className="p-1.5 hover:bg-slate-200/70 rounded-lg text-slate-500 transition-colors cursor-pointer active:scale-95"
           title="Mais opções"
         >
           <Icons.MoreHorizontal className="w-4 h-4" />
-        </button>
+        </button> */}
       </div>
     </header>
   );

@@ -411,7 +411,7 @@ export function EditorSidebar() {
                               </div>
 
                               {/* Ações de Hover (Duplicar e Excluir capítulo) */}
-                              <div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity duration-150 shrink-0">
+                              {/* <div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity duration-150 shrink-0">
                                 <button
                                   type="button"
                                   onClick={(e) => {
@@ -437,7 +437,7 @@ export function EditorSidebar() {
                                     <Icons.Trash className="w-3 h-3" />
                                   </button>
                                 )}
-                              </div>
+                              </div> */}
                             </div>
                           );
                         })
