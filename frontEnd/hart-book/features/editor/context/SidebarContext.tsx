@@ -43,6 +43,8 @@ interface SidebarContextType {
 
 import { getEbooksByOrganization } from '@/features/editor/handlers/get-ebooks';
 import { getChaptersByEbook } from '@/features/editor/handlers/get-chapters';
+import { updateChapter } from '../handlers/update-chapter';
+import { createChapter } from '../handlers/create-chapter';
 
 const ebookToBook = (ebook: EbookResponse, chapters: Chapter[] = []): Book => ({
   id: ebook.id,
@@ -71,13 +73,6 @@ interface SidebarProviderProps {
 export function SidebarProvider({ children }: SidebarProviderProps) {
   const router = useRouter();
 
-  // const [books, setBooks] = useState<Book[]>([
-  //   {
-  //     id: 1,
-  //     title: 'O Guia Definitivo de Arquitetura de Software',
-  //     chapters: defaultInitialChapters,
-  //   },
-  // ]);
   const [activeBookId, setActiveBookId] = useState<number | null>(null);
   const [activeChapterId, setActiveChapterId] = useState<number | null>(null);
   const [activeView, setActiveView] = useState<ActiveView>('books');
@@ -211,26 +206,55 @@ export function SidebarProvider({ children }: SidebarProviderProps) {
   }, [books]);
 
   // Adicionar capítulo a um livro
-  const handleAddChapter = useCallback((targetBookId?: number) => {
+const handleAddChapter = useCallback(async (targetBookId?: number) => {
+
     const bookId = targetBookId ?? activeBookId;
     if (bookId === null) return;
+
+    const targetBook = books.find((b) => b.id === bookId);
+
+    const existingChapters = targetBook?.chapters ?? [];
+    const nextPosition =
+      existingChapters.length > 0
+        ? Math.max(...existingChapters.map((c) => c.position ?? 0)) + 1
+        : 1;
+
+    const title = `Capítulo ${nextPosition}`;
+
+    // Chama o backend (ex.: updateChapter ou um createChapter dedicado)
+    const result = await createChapter(bookId, {
+      title,
+      content: 'Substitua este conteúdo pelo seu capítulo.',
+      position: nextPosition,
+    });
+
+    console.log('Resultado da criação do capítulo:', result);
+    if (!result.success) {
+      console.error(result.message);
+      return;
+    }
+
+    const newChapId =
+      existingChapters.length > 0
+        ? Math.max(...existingChapters.map((c) => c.id)) + 1
+        : 1;
+
+    const newChapter: Chapter = {
+      id: result.newChapterId ?? newChapId, // idealmente usar o id retornado pelo backend, se a API devolver
+      title,
+      position: nextPosition,
+      content: 'Substitua este conteúdo pelo seu capítulo.',
+    };
+
     setBooks((prevBooks) =>
-      prevBooks.map((b) => {
-        if (b.id === bookId) {
-          const newChapId = b.chapters.length > 0 ? Math.max(...b.chapters.map((c) => c.id)) + 1 : 1;
-          const newChapter: Chapter = {
-            id: newChapId,
-            title: `Capítulo ${newChapId}`,
-          };
-          if (b.id === activeBookId) {
-            setActiveChapterId(newChapId);
-          }
-          return { ...b, chapters: [...b.chapters, newChapter] };
-        }
-        return b;
-      })
+      prevBooks.map((b) =>
+        b.id === bookId ? { ...b, chapters: [...b.chapters, newChapter] } : b
+      )
     );
-  }, [activeBookId]);
+    if (bookId === activeBookId) {
+      setActiveChapterId(newChapter.id);
+    }
+  }, [activeBookId, books]);
 
   const handleDeleteChapter = useCallback((id: number, targetBookId?: number) => {
     const bookId = targetBookId ?? activeBookId;
