@@ -4,6 +4,7 @@ import React, { createContext, useContext, useState, useCallback, ReactNode, use
 import { Chapter, EbookMetadata } from '@/types/editor';
 import { useRouter } from 'next/navigation';
 import { EbookResponse, ChapterResponse } from '@/schemas/ebook.schema';
+import { deleteEbook } from '../handlers/delete-ebook';
 
 export interface Book {
   id: number;
@@ -185,11 +186,18 @@ export function SidebarProvider({ children }: SidebarProviderProps) {
     return ebook.id;
   }, []);
 
-  const handleDeleteBook = useCallback((bookIdToDelete: number) => {
+  const handleDeleteBook = useCallback(async (bookIdToDelete: number) => {
+    if (books.length <= 1) return;
+
+    const result = await deleteEbook(bookIdToDelete);
+    if (!result.success) {
+      console.error(result.message);
+      return;
+    }
+
     setBooks((prev) => {
       if (prev.length <= 1) return prev;
-      const updated = prev.filter((b) => b.id !== bookIdToDelete);
-      return updated;
+      return prev.filter((b) => b.id !== bookIdToDelete);
     });
     setActiveBookId((prevActive) => {
       if (prevActive === bookIdToDelete) {

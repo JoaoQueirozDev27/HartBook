@@ -112,7 +112,6 @@ export function EbookEditor({ bookId, chapterId }: { bookId?: string; chapterId?
   });
 
   const targetChapterId = activeChapterId ?? (chapterId ? Number(chapterId) : null);
-  console.log('EbookEditor: targetChapterId:', targetChapterId, 'activeChapterId:', activeChapterId, 'chapterId prop:', chapterId);
   const currentChapter = chapters.find((c) => c.id === targetChapterId);
 
   return (
