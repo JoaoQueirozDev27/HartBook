@@ -1,9 +1,9 @@
 'use client';
 
-import React, { createContext, useContext, useState, useCallback, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useCallback, ReactNode, useEffect, useRef, } from 'react';
 import { Chapter, EbookMetadata } from '@/types/editor';
 import { useRouter } from 'next/navigation';
-import { EbookResponse } from '@/schemas/ebook.schema';
+import { EbookResponse, ChapterResponse } from '@/schemas/ebook.schema';
 
 export interface Book {
   id: number;
@@ -27,7 +27,6 @@ interface SidebarContextType {
   setActiveChapterId: React.Dispatch<React.SetStateAction<number | null>>;
   setBookTitle: React.Dispatch<React.SetStateAction<string>>;
   setActiveView: React.Dispatch<React.SetStateAction<ActiveView>>;
-  handleAddBook: (ebook: EbookResponse) => number;
   handleDeleteBook: (id: number) => void;
   handleAddChapter: (targetBookId?: number) => void;
   handleDeleteChapter: (id: number, targetBookId?: number) => void;
@@ -35,7 +34,32 @@ interface SidebarContextType {
   isCollapsed: boolean;
   setIsCollapsed: React.Dispatch<React.SetStateAction<boolean>>;
   toggleSidebar: () => void;
+  isLoadingBooks: boolean;
+  booksError: string | null;
+  loadingChapterIds: number[];
+  loadChapters: (bookId: number) => Promise<Chapter[]>;
+  handleAddBook: (ebook: EbookResponse, firstChapter: ChapterResponse) => number; // nova assinatura
 }
+
+import { getEbooksByOrganization } from '@/features/editor/handlers/get-ebooks';
+import { getChaptersByEbook } from '@/features/editor/handlers/get-chapters';
+
+const ebookToBook = (ebook: EbookResponse, chapters: Chapter[] = []): Book => ({
+  id: ebook.id,
+  title: ebook.title,
+  chapters,
+  metadata: {
+    title: ebook.title,
+    theme: ebook.theme,
+    customTheme: ebook.customTheme,
+    targetAudience: ebook.targetAudience,
+    languageType: ebook.languageType,
+    rules: ebook.rules ?? undefined,
+    observations: ebook.observations ?? undefined,
+  },
+});
+
+const toChapter = (c: ChapterResponse): Chapter => ({ id: c.id, title: c.title, content: c.content });
 
 const SidebarContext = createContext<SidebarContextType | null>(null);
 
@@ -44,25 +68,82 @@ interface SidebarProviderProps {
   initialChapters?: Chapter[];
 }
 
-export function SidebarProvider({ children, initialChapters = [] }: SidebarProviderProps) {
+export function SidebarProvider({ children }: SidebarProviderProps) {
   const router = useRouter();
-  const defaultInitialChapters: Chapter[] = initialChapters.length > 0 ? initialChapters : [
-    { id: 1, title: 'Introdução à Arquitetura' },
-    { id: 2, title: 'Padrões de Projeto' },
-    { id: 3, title: 'Microsserviços' },
-  ];
 
-  const [books, setBooks] = useState<Book[]>([
-    {
-      id: 1,
-      title: 'O Guia Definitivo de Arquitetura de Software',
-      chapters: defaultInitialChapters,
-    },
-  ]);
+  // const [books, setBooks] = useState<Book[]>([
+  //   {
+  //     id: 1,
+  //     title: 'O Guia Definitivo de Arquitetura de Software',
+  //     chapters: defaultInitialChapters,
+  //   },
+  // ]);
   const [activeBookId, setActiveBookId] = useState<number | null>(null);
   const [activeChapterId, setActiveChapterId] = useState<number | null>(null);
   const [activeView, setActiveView] = useState<ActiveView>('books');
   const [isCollapsed, setIsCollapsed] = useState<boolean>(false);
+
+  const [books, setBooks] = useState<Book[]>([]);
+  const [isLoadingBooks, setIsLoadingBooks] = useState(true);
+  const [booksError, setBooksError] = useState<string | null>(null);
+  const [loadingChapterIds, setLoadingChapterIds] = useState<number[]>([]);
+
+  const chaptersRequestsRef = useRef<Map<number, Promise<Chapter[]>>>(new Map());
+
+  // Livros da organização
+  useEffect(() => {
+    const organizationId = localStorage.getItem('organizationId');
+    if (!organizationId) {
+      setIsLoadingBooks(false);
+      return;
+    }
+
+    let cancelled = false;
+    getEbooksByOrganization(organizationId).then((result) => {
+      if (cancelled) return;
+      if (result.success) {
+        // Mantém capítulos já carregados (ex.: livro criado antes do fetch terminar)
+        setBooks((prev) =>
+          result.ebooks.map((ebook) =>
+            ebookToBook(ebook, prev.find((b) => b.id === ebook.id)?.chapters ?? [])
+          )
+        );
+      } else {
+        setBooksError(result.message);
+      }
+      setIsLoadingBooks(false);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Capítulos
+  const loadChapters = useCallback((bookId: number): Promise<Chapter[]> => {
+    const cached = chaptersRequestsRef.current.get(bookId);
+    if (cached) return cached;
+
+    setLoadingChapterIds((prev) => [...prev, bookId]);
+
+    const request = getChaptersByEbook(bookId)
+      .then((result) => {
+        if (!result.success) {
+          console.error('[Sidebar] Falha ao carregar capítulos:', result.message);
+          chaptersRequestsRef.current.delete(bookId); // permite nova tentativa
+          return [];
+        }
+        const chapters = result.chapters.map(toChapter);
+        setBooks((prev) => prev.map((b) => (b.id === bookId ? { ...b, chapters } : b)));
+        return chapters;
+      })
+      .finally(() => {
+        setLoadingChapterIds((prev) => prev.filter((id) => id !== bookId));
+      });
+
+    chaptersRequestsRef.current.set(bookId, request);
+    return request;
+  }, []);
 
   // Livro ativo
   const activeBook = activeBookId !== null ? books.find((b) => b.id === activeBookId) : null;
@@ -100,25 +181,12 @@ export function SidebarProvider({ children, initialChapters = [] }: SidebarProvi
   }, [activeBookId]);
 
   // Adicionar novo Ebook
-  const handleAddBook = useCallback((ebook: EbookResponse): number => {
-    const newBook: Book = {
-      id: ebook.id,
-      title: ebook.title,
-      chapters: [{ id: 1, title: 'Capítulo 1: Introdução' }],
-      metadata: {
-        title: ebook.title,
-        theme: ebook.theme,
-        customTheme: ebook.customTheme,
-        targetAudience: ebook.targetAudience,
-        languageType: ebook.languageType,
-        rules: ebook.rules ?? undefined,
-        observations: ebook.observations ?? undefined,
-      },
-    };
-
-    setBooks((prev) => [...prev, newBook]);
+  const handleAddBook = useCallback((ebook: EbookResponse, firstChapter: ChapterResponse): number => {
+    const chapters = [toChapter(firstChapter)];
+    chaptersRequestsRef.current.set(ebook.id, Promise.resolve(chapters)); // já carregado
+    setBooks((prev) => [...prev, ebookToBook(ebook, chapters)]);
     setActiveBookId(ebook.id);
-    setActiveChapterId(1);
+    setActiveChapterId(firstChapter.id);
     return ebook.id;
   }, []);
 
@@ -230,6 +298,10 @@ export function SidebarProvider({ children, initialChapters = [] }: SidebarProvi
         isCollapsed,
         setIsCollapsed,
         toggleSidebar,
+        isLoadingBooks,
+        booksError,
+        loadingChapterIds,
+        loadChapters,
       }}
     >
       {children}

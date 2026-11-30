@@ -56,12 +56,12 @@ export async function createEbook(
         organizationId: orgId,
         title: validationResult.data.title,
         theme: DEFAULT_THEME,
-        customTheme: validationResult.data.customTheme || null,
+        customTheme: validationResult.data.customTheme || '',
         colorScheme: DEFAULT_COLOR_SCHEME,
-        rules: validationResult.data.rules || null,
+        rules: validationResult.data.rules || '',
         targetAudience: validationResult.data.targetAudience,
         languageType: validationResult.data.languageType,
-        observations: validationResult.data.observations || null,
+        observations: validationResult.data.observations || '',
     };
 
     console.log('[Server] Prepared API request:', apiRequest);
@@ -95,16 +95,18 @@ export async function createEbook(
 
         const chapterRequest: CreateChapterApiRequest = {
             title: DEFAULT_FIRST_CHAPTER_TITLE,
-            content: '',
-            position: 0,
+            content: 'Substitua este texto por o conteúdo do primeiro capítulo.',
+            position: 1,
         };
 
+        
         const chapterValidation = createChapterApiSchema.safeParse(chapterRequest);
         if (!chapterValidation.success) {
             console.error('[Server] Chapter request validation failed:', chapterValidation.error);
             return { success: false, message: 'Erro interno ao preparar primeiro capítulo.' };
         }
-
+        
+        console.log('[Server] Creating first chapter with data:', chapterRequest);
         const chapterResponse = await fetch(`${apiUrl}/ebooks/${responseValidation.data.id}/chapters`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },

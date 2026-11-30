@@ -133,7 +133,7 @@ export function EbookEditor({ bookId, chapterId }: { bookId?: string; chapterId?
             <div className="flex-1 -mx-[54px]">
               <EditorBlockNote
                 key={chapterId}
-                //initialContent={chapterContent}
+                //initialContent={mockContent}
                 onContentChange={saveContent}
               />
             </div>

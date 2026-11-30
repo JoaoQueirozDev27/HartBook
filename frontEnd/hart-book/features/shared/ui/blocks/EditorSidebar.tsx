@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo, Suspense } from 'react';
+import React, { useState, useMemo, Suspense, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Icons } from '@/features/shared/ui/icons';
 import { useSidebar } from '@/features/editor/context/SidebarContext';
@@ -11,6 +11,10 @@ import { SidebarProfile } from './SidebarProfile';
 export function EditorSidebar() {
   const router = useRouter();
   const {
+    isLoadingBooks, 
+    booksError, 
+    loadingChapterIds, 
+    loadChapters,
     books,
     activeBookId,
     activeChapterId,
@@ -27,12 +31,16 @@ export function EditorSidebar() {
   } = useSidebar();
 
   // Guarda o estado de expansão de cada livro pelo seu ID (por padrão, o livro ativo começa aberto)
-  const [expandedBooks, setExpandedBooks] = useState<Record<number, boolean>>(() => {
-    if (activeBookId === null) return {};
-    return { [activeBookId]: true };
-  });
+  const [expandedBooks, setExpandedBooks] = useState<Record<number, boolean>>({});
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState<string>('');
+
+  // Carrega os capítulos de qualquer livro expandido (chamadas repetidas são no-op)
+  useEffect(() => {
+    books.forEach((book) => {
+      if (expandedBooks[book.id]) void loadChapters(book.id);
+    });
+  }, [books, expandedBooks, loadChapters]);
 
   const toggleBookExpanded = (bookId: number) => {
     setExpandedBooks((prev) => ({
@@ -42,7 +50,7 @@ export function EditorSidebar() {
   };
 
   const isBookOpen = (bookId: number) => {
-    return expandedBooks[bookId] ?? true;
+    return expandedBooks[bookId] ?? false;
   };
 
   // Filtro de busca aplicado a livros e capítulos
@@ -272,24 +280,36 @@ export function EditorSidebar() {
 
         {/* Lista de Livros */}
         <div className="space-y-2">
-          {filteredBooks.length === 0 ? (
+          {isLoadingBooks ? (
+            <div className="space-y-2" aria-busy="true">
+              {[0, 1, 2].map((i) => (
+                <div key={i} className="h-8 rounded-lg bg-slate-200/60 animate-pulse" />
+              ))}
+            </div>
+          ) : booksError ? (
+            <div className="py-4 px-2 text-center text-xs text-rose-600">{booksError}</div>
+          ) : filteredBooks.length === 0 ? (
             <div className="py-4 px-2 text-center text-xs text-slate-400 italic">
-              Nenhum livro encontrado
+              {searchQuery ? 'Nenhum livro encontrado' : 'Você ainda não criou nenhum livro'}
             </div>
           ) : (
             filteredBooks.map((book) => {
               const isSelectedBook = activeBookId === book.id;
               const isExpanded = isBookOpen(book.id);
+              const isLoadingChapters = loadingChapterIds.includes(book.id);
 
               return (
                 <div key={book.id} className="space-y-1">
                   {/* Item Raiz do Livro */}
                   <div
-                    onClick={() => {
+                    onClick={async () => {
                       if (!isExpanded) {
                         toggleBookExpanded(book.id);
                       }
-                      router.push(routes.editor(book.id, book.chapters[0]?.id));
+                      // Se os capítulos ainda não chegaram, espera antes de navegar (evita 404)
+                      const firstChapterId =
+                        book.chapters[0]?.id ?? (await loadChapters(book.id))[0]?.id;
+                      router.push(routes.editor(book.id, firstChapterId));
                     }}
                     className={`flex items-center justify-between px-2 py-1.5 rounded-lg cursor-pointer transition-all active:scale-[0.99] group ${
                       isSelectedBook
@@ -318,18 +338,18 @@ export function EditorSidebar() {
                           isSelectedBook ? 'text-indigo-600' : 'text-slate-400 group-hover:text-slate-600'
                         }`}
                       />
-                      <span
-                        className="text-sm truncate"
-                        title={book.title || 'Sem título...'}
-                      >
+                      <span className="text-sm truncate" title={book.title || 'Sem título...'}>
                         {book.title || 'Sem título...'}
                       </span>
                     </div>
 
                     <div className="flex items-center gap-1 shrink-0">
-                      <span className="text-xs text-slate-400 font-medium group-hover:text-slate-600">
-                        {book.chapters.length} cap.
-                      </span>
+                      {/* Só mostra o contador depois que os capítulos foram carregados */}
+                      {book.chapters.length > 0 && (
+                        <span className="text-xs text-slate-400 font-medium group-hover:text-slate-600">
+                          {book.chapters.length} cap.
+                        </span>
+                      )}
 
                       {/* Excluir Ebook (quando houver mais de 1) */}
                       {books.length > 1 && (
@@ -352,9 +372,17 @@ export function EditorSidebar() {
                   {isExpanded && (
                     <div className="ml-3.5 pl-2.5 border-l border-slate-200/70 space-y-0.5">
                       {book.chapters.length === 0 ? (
-                        <div className="py-2 px-2 text-xs text-slate-400 italic">
-                          Nenhum capítulo neste livro
-                        </div>
+                        isLoadingChapters ? (
+                          <div className="space-y-1 py-1" aria-busy="true">
+                            {[0, 1].map((i) => (
+                              <div key={i} className="h-7 rounded-lg bg-slate-200/50 animate-pulse" />
+                            ))}
+                          </div>
+                        ) : (
+                          <div className="py-2 px-2 text-xs text-slate-400 italic">
+                            Nenhum capítulo neste livro
+                          </div>
+                        )
                       ) : (
                         book.chapters.map((chapter) => {
                           const isActive = isSelectedBook && activeChapterId === chapter.id;

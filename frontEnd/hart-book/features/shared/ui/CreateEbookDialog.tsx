@@ -104,8 +104,9 @@ export function CreateEbookDialog({
       return;
     }
 
-    const newBookId = handleAddBook(response.ebook);
-    resetAndClose(); // não use handleClose aqui: ele retorna cedo enquanto isSubmitting é true
+    const newBookId = handleAddBook(response.ebook, response.chapter);    
+  
+    resetAndClose(); 
 
     if (onSuccess) {
       onSuccess(newBookId);

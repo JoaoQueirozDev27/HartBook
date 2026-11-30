@@ -61,7 +61,7 @@ export function BookCard({ title, coverImage, lastEdited, onClick, className = '
       <CardContent className="px-4 pb-4 pt-3">
         <h3 className="font-medium text-slate-950 truncate group-hover:text-indigo-600 transition-colors duration-200 tracking-tight leading-snug">{title}</h3>
         {lastEdited && (
-          <p className="text-xs text-slate-400 mt-1.5 tracking-wide">Editado {lastEdited}</p>
+          <p className="text-xs text-slate-400 mt-1.5 tracking-wide">{lastEdited}</p>
         )}
       </CardContent>
     </Card>

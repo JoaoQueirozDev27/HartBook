@@ -1,28 +1,42 @@
 'use client';
 
-import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { CreateEbookDialog } from '@/features/shared/ui';
 import { BookCard, EmptyBookCard } from '@/features/home/components/BookCard';
 import { Icons } from '@/features/shared/ui/icons';
 import { Card, CardContent } from '@/features/shared/ui/Card';
 
-const mockBooks = [
-  {
-    id: '1',
-    title: 'O Guia Completo de TypeScript',
-    coverImage: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&h=400&fit=crop',
-    lastEdited: '2 horas atrás',
-  },
-];
+import { useEffect, useState } from 'react';
+import type { EbookResponse } from '@/schemas/ebook.schema';
+import { getEbooksByOrganization } from '@/features/editor/handlers/get-ebooks';
+
+const DEFAULT_IMAGE = 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&h=400&fit=crop';
 
 export default function InicioPage() {
   const router = useRouter();
   const [isCreateOpen, setIsCreateOpen] = useState(false);
 
+  const [ebooks, setEbooks] = useState<EbookResponse[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const organizationId = localStorage.getItem('organizationId');
+    if (!organizationId) {
+      setIsLoading(false);
+      return;
+    }
+
+    getEbooksByOrganization(organizationId).then((result) => {
+      if (result.success) setEbooks(result.ebooks);
+      else setLoadError(result.message);
+      setIsLoading(false);
+    });
+  }, []);
+
   const navigateToEditor = (bookId?: string | number) => {
     if (bookId) {
-      router.push('/editor/' + bookId);
+      router.push('/editor/' + bookId + '/1');
     } else {
       router.push('/editor/1');
     }
@@ -44,7 +58,7 @@ export default function InicioPage() {
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
           <div>
             <h2 id="books-heading" className="text-2xl font-semibold text-slate-950 tracking-tight">Meus livros</h2>
-            <p className="mt-1 text-sm text-slate-500">{mockBooks.length} livro{mockBooks.length !== 1 ? 's' : ''} criado{mockBooks.length !== 1 ? 's' : ''}</p>
+            <p className="mt-1 text-sm text-slate-500">{ebooks.length} livro{ebooks.length !== 1 ? 's' : ''} criado{ebooks.length !== 1 ? 's' : ''}</p>
           </div>
           <button
             className="btn-primary inline-flex items-center gap-2 px-5 py-2.5 bg-indigo-600 text-white rounded-xl text-sm font-medium
@@ -64,12 +78,12 @@ export default function InicioPage() {
 
         {/* Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" role="list">
-          {mockBooks.map((book, index) => (
+          {ebooks.map((book, index) => (
             <BookCard
               key={book.id}
               title={book.title}
-              coverImage={book.coverImage}
-              lastEdited={book.lastEdited}
+              coverImage={DEFAULT_IMAGE}
+              lastEdited={book.customTheme || 'Tema não definido'}
               onClick={() => navigateToEditor(book.id)}
               className="book-card"
               style={{
@@ -83,13 +97,13 @@ export default function InicioPage() {
             className="book-card"
             style={{
               opacity: 0,
-              animation: `fadeInUp 0.5s ease-out ${0.15 + mockBooks.length * 0.08}s forwards`,
+              animation: `fadeInUp 0.5s ease-out ${0.15 + ebooks.length * 0.08}s forwards`,
             }}
           />
         </div>
 
         {/* Empty State */}
-        {mockBooks.length === 0 && (
+        {ebooks.length === 0 && (
           <Card
             className="book-card bg-white/60 backdrop-blur-xl backdrop-saturate-150 border-slate-200/50 py-16 px-8 text-center"
             style={{ opacity: 0, animation: 'fadeInUp 0.6s ease-out 0.3s forwards' }}
